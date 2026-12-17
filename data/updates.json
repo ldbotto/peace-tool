@@ -1,7 +1,9 @@
 {
   "contact": "centre@icbdsr.org",
+  "defaults": {"region": "", "reduction": 0},
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
+    {"find": "Weezing", "replace": "Wheezing"},
     {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"}
   ],
   "orUpdates": [

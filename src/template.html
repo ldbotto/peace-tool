@@ -21,6 +21,7 @@ header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .brand h1{margin:0;font-size:26px;letter-spacing:.06em;color:var(--accent)}
 .brand .sub{color:var(--muted);font-size:14px}
+.byline{color:var(--muted);font-size:13px;margin-top:4px}
 nav{display:flex;gap:2px;margin-top:12px;flex-wrap:wrap}
 nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
 nav button:hover{color:var(--ink)}
@@ -102,6 +103,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <h1>PEACE</h1>
     <div class="sub">Population Estimates of Attributable Fraction for Congenital Conditions Everywhere</div>
   </div>
+  <div class="byline">Lorenzo Botto, MD and Pierpaolo Mastroiacovo, MD – International Center on Birth Defects, ICBDSR, 2027</div>
   <nav role="tablist" id="tabs">
     <button role="tab" data-tab="inputs" aria-selected="true">1 · Population inputs</button>
     <button role="tab" data-tab="results">2 · Results by risk factor</button>
@@ -130,7 +132,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <li>Enter how common each outcome is in your population (step 3) and how common each risk factor is among pregnant women (steps 4–5). Leave any value you don’t have at its default.</li>
         <li>Open <b>Results by risk factor</b> to see how many cases each risk factor accounts for, and how many could be prevented if exposure fell.</li>
       </ol>
-      <span class="muted">The defaults are an illustrative example: a fictional country with 1,000,000 births, using published prevalence figures. Replace them with local data wherever you can.</span>
+      <span class="muted">The defaults are an illustrative example (1,000,000 births and published prevalence figures). Replace them with local data wherever you can.</span>
     </div>
   </div>
   <div class="grid2">
@@ -138,7 +140,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <div class="panel">
         <h2>Population</h2>
         <label class="field">1. Country or region
-          <input type="text" id="in-region">
+          <input type="text" id="in-region" placeholder="e.g. the name of your country or region">
           <span class="hint">The population you are describing: a country, region, state or city. It is used only to label results and downloads.</span>
         </label>
         <label class="field">2. Total births in time period
@@ -272,7 +274,11 @@ const CONTACT = UPDATES.contact || "";
 (function applyUpdates(){
   const fix = t => (UPDATES.replaceText||[]).reduce((s,r)=>s.split(r.find).join(r.replace), String(t??""));
   DATA.faq.forEach(f=>{ f.q=fix(f.q); f.a=fix(f.a); });
-  DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); });
+  DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); r.rows.forEach(x=>x.label=fix(x.label)); });
+  DATA.outcomes.forEach(o=>o.name=fix(o.name));
+  const D = UPDATES.defaults||{};
+  if ("region" in D) DATA.region = D.region;
+  if ("reduction" in D) DATA.riskFactors.forEach(r=>r.reduction = D.reduction);
   DATA.outcomeRefs = DATA.outcomeRefs.map(fix);
   (UPDATES.orUpdates||[]).forEach(u=>{
     const R = DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
@@ -435,7 +441,7 @@ function renderResults(){
   const topAtt = [...C.rows].sort((a,b)=>b.att-a.att)[0];
   const prevTot = C.rows.reduce((s,r)=>s+r.prevented,0);
   $("#kpis").innerHTML = `
-    <div class="kpi"><div class="k">${esc(S.region)} · births</div><div class="v">${nf0.format(S.births)}</div></div>
+    <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" · births":"Births"}</div><div class="v">${nf0.format(S.births)}</div></div>
     <div class="kpi"><div class="k">${esc(C.R.name.trim())} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%</div></div>
     <div class="kpi"><div class="k">Highest PAF</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
     <div class="kpi"><div class="k">Most attributable cases</div><div class="v">${fN(topAtt.att)} <small>${esc(topAtt.name)}</small></div></div>
@@ -567,7 +573,7 @@ function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1"
 function buildAbout(){
   $("#faq").innerHTML = DATA.faq.filter(f=>f.a).map(f=>`<dt>${esc(f.q)}</dt><dd>${f.a.split(/\s*\|\s*/).filter(Boolean).map(p=>`<p style="margin:4px 0">${linkify(p)}</p>`).join("")}</dd>`).join("");
 }
-function updateFoot(){ $("#foot").innerHTML = `PEACE · ${esc(S.region)} · Defaults from ${esc(DATA.source)} (P. Mastroiacovo, ICBD; L. Botto, University of Utah). Estimates assume causal, unconfounded associations.${CONTACT?` · Contact: <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:""}`; }
+function updateFoot(){ $("#foot").innerHTML = `PEACE · International Center on Birth Defects (ICBD), ICBDSR (<a href="https://www.icbdsr.org" target="_blank" rel="noopener">www.icbdsr.org</a>) · Lorenzo Botto and Pierpaolo Mastroiacovo, ICBD and University of Utah Pediatrics${CONTACT?` · Contact: <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:""}<br><span class="small">Estimates assume causal, unconfounded associations.</span>`; }
 
 function renderAll(){
   syncSegs();
