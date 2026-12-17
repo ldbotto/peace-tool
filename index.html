@@ -114,6 +114,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 </header>
 
 <main>
+<noscript><div class="note" style="font-size:15px">PEACE needs JavaScript to fill in its tables and charts. Open this file in a web browser such as Chrome, Edge, Firefox or Safari. Previews inside Box, email or other apps often turn JavaScript off.</div></noscript>
 <!-- ============ INPUTS ============ -->
 <section class="tab active" id="tab-inputs" data-print="no">
   <div class="panel">
@@ -1305,6 +1306,10 @@ const UPDATES = {
   ]
 }
 ;
+if (typeof DATA==="undefined" || typeof UPDATES==="undefined"){
+  document.querySelector("main").innerHTML = '<div class="note" style="font-size:15px">This is the PEACE source template, which has no data yet. Open <b>peace_app.html</b> (or <b>index.html</b>) instead. To rebuild it, run <code>bash scripts/build.sh</code>.</div>';
+  throw new Error("PEACE template opened without data");
+}
 (function(){
 "use strict";
 // ---------- post-workbook corrections (data/updates.json) ----------
