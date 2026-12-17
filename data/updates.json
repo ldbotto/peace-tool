@@ -4,8 +4,23 @@
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
     {"find": "Weezing", "replace": "Wheezing"},
-    {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"}
+    {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"},
+    {"find": "If you know how high the relative risk is (commonly estimated via a relative risk) and how common", "replace": "If you know how much the exposure raises the risk (the relative risk) and how common"},
+    {"find": " -- smoking is a good example (see the worksheet) as is obesity", "replace": " -- smoking is a good example, as is obesity"},
+    {"find": "caual l relationship", "replace": "causal relationship"},
+    {"find": "(more about this later.", "replace": "(more about this later)."},
+    {"find": "Miettinien", "replace": "Miettinen"},
+    {"find": "confonding", "replace": "confounding"},
+    {"find": "metanalysis", "replace": "meta-analysis"},
+    {"find": "a population with  a certain", "replace": "a population with a certain"},
+    {"find": "'bias' factor'  field on the data entry dashboard", "replace": "'bias factor' field on the Population inputs tab"}
   ],
+  "faqAnswers": {
+    "Ok, so how do I start?": "Start with the Population inputs tab. Because the tool tailors the estimates to your population, you will need some homework: how common each risk factor is among pregnant women, and how common each outcome is (for example, birth defects or low birth weight). If you do not have good local data, keep the default values, which come from the literature. You can change them at any time.",
+    "After inputting the population data, what next?": "Open Results by risk factor. Pick smoking, diabetes or obesity at the top to see, in numbers and in a chart, how many cases of each outcome are attributable to that risk factor. Compare risk factors shows all three side by side.",
+    "What is the modeling scenario section?": "The prevention scenario, at the top of Results by risk factor, shows the effect of lowering how common an exposure is. For example, you can see how many cases of orofacial clefts or stillbirth could be prevented if smoking in pregnancy fell by a certain percent (say 50%) after a smoking cessation programme. These are simple (frequentist) calculations, but they compare closely with more complex (Bayesian) estimates from the literature.",
+    "How do I actually use this tool?": "Work through the tabs from left to right: Start here explains the ideas, Population inputs takes your numbers, and Results by risk factor shows what they mean. Each input has a short explanation underneath it. You can download results as a spreadsheet (CSV), print them, or save your inputs to a file and load them again later."
+  },
   "orUpdates": [
     {
       "riskFactor": "smoking",

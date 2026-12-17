@@ -56,7 +56,8 @@ Re-extracting needs R with `xml2` and `jsonlite`.
 - **Contact address:** `centre@icbdsr.org` replaces the workbook's old address in the FAQ and footer.
 - **Smoking → sudden infant death:** the odds ratio is now 2.25 (95% CI 2.03–2.50), from Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. *Leg Med (Tokyo).* 2013;15(3):115–121. doi:10.1016/j.legalmed.2012.10.007. The workbook value (3.39, CI 3.78–4.08) lay outside its own CI. The row is marked "updated" in the odds-ratio tab.
 - **Obesity exposure note:** the source text said "prevalence of smoking" where it meant obesity.
-- **Spelling:** "Weezing" is corrected to "Wheezing".
+- **Spelling:** "Weezing" is corrected to "Wheezing", along with a few typos in the FAQ.
+- **FAQ:** answers that described the Excel workbook (worksheets, dashboards, cell comments) now describe the web app.
 - **Defaults:** the region starts blank (the workbook used a fictional "Republic of Loa"), and the prevention scenario starts at a 0% reduction for every risk factor.
 
 Inputs saved before this change that still hold the old sudden-infant-death values pick up the new defaults automatically.
