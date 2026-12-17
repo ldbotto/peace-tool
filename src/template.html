@@ -60,6 +60,11 @@ td.num-in{width:120px} td.num-in input{padding:4px 6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
 .kpi .k{font-size:12px;color:var(--muted)} .kpi .v{font-size:22px;font-weight:650;margin-top:2px}
+.kpi-groups{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:12px}
+.kpi-group{background:var(--accent-soft);border-radius:var(--radius);padding:10px 12px}
+.kpi-gh{font-weight:700;font-size:12.5px;color:var(--accent);text-transform:uppercase;letter-spacing:.04em;margin-bottom:8px}
+.kpi-gh .muted{text-transform:none;letter-spacing:0;font-weight:500}
+.kpi-pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .kpi .v small{font-size:13px;font-weight:500;color:var(--muted)}
 .slider-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .slider-row input[type=range]{flex:1;min-width:200px;accent-color:var(--accent2)}
@@ -516,15 +521,20 @@ function renderResults(){
   slider.value = st.reduction; $("#red-val").textContent = st.reduction+"%";
   $("#red-text").textContent = `→ exposure prevalence falls from ${(C.p*100).toFixed(1)}% to ${(C.p2*100).toFixed(1)}%`;
   $$("#metric-seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===S.metric));
-  const top = [...C.rows].sort((a,b)=>b.paf-a.paf)[0];
-  const topAtt = [...C.rows].sort((a,b)=>b.att-a.att)[0];
-  const prevTot = C.rows.reduce((s,r)=>s+r.prevented,0);
+  const rfLow = esc(C.R.name.trim().toLowerCase());
+  const groups = byGroup(C.rows);
+  const grpKpis = groups.map(({g,rows})=>{
+    const top = [...rows].sort((a,b)=>b.paf-a.paf)[0], topAtt = [...rows].sort((a,b)=>b.att-a.att)[0];
+    return `<div class="kpi-group"><div class="kpi-gh">${esc(g.label)} <span class="muted">· ${rows.length} outcomes</span></div>
+      <div class="kpi-pair">
+        <div class="kpi"><div class="k">Largest share of cases due to ${rfLow}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
+        <div class="kpi"><div class="k">Most cases due to ${rfLow}</div><div class="v">${fN(topAtt.att)} <small>${esc(topAtt.name)}</small></div></div>
+      </div></div>`; }).join("");
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" · births":"Births"}</div><div class="v">${nf0.format(S.births)}</div></div>
     <div class="kpi"><div class="k">${esc(C.R.name.trim())} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%</div></div>
-    <div class="kpi"><div class="k">Largest share of cases due to ${esc(C.R.name.trim().toLowerCase())}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
-    <div class="kpi"><div class="k">Most cases due to ${esc(C.R.name.trim().toLowerCase())}</div><div class="v">${fN(topAtt.att)} <small>${esc(topAtt.name)}</small></div></div>
-    <div class="kpi"><div class="k">Outcomes assessed</div><div class="v">${C.rows.length}</div></div>`;
+    <div class="kpi"><div class="k">Outcomes assessed</div><div class="v">${C.rows.length}</div></div>
+    <div class="kpi-groups">${grpKpis}</div>`;
 
   const rfn = C.R.name.trim().toLowerCase();
   $("#chart-title").textContent = S.metric==="paf" ? `Share of cases due to ${rfn} (attributable fraction)` : `Number of cases due to ${rfn} (attributable cases)`;
