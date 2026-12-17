@@ -1,0 +1,1020 @@
+{
+  "source": "peace_tool_2026_open.xlsx",
+  "region": "Republic of Loa",
+  "births": 1000000,
+  "outcomes": [
+    {
+      "row": 8,
+      "name": "Infertility",
+      "prev": 1000
+    },
+    {
+      "row": 9,
+      "name": "Ectopic pregnancy",
+      "prev": 197
+    },
+    {
+      "row": 10,
+      "name": "Placenta previa",
+      "prev": 46
+    },
+    {
+      "row": 11,
+      "name": "Abruptio placentae",
+      "prev": 60
+    },
+    {
+      "row": 12,
+      "name": "Gestational diabetes",
+      "prev": 300
+    },
+    {
+      "row": 13,
+      "name": "Pre-eclampsia",
+      "prev": 360
+    },
+    {
+      "row": 14,
+      "name": "Depression during pregnancy",
+      "prev": 2260
+    },
+    {
+      "row": 15,
+      "name": "Depression post-partum",
+      "prev": 990
+    },
+    {
+      "row": 16,
+      "name": "Spontaneous abortion",
+      "prev": 1300
+    },
+    {
+      "row": 17,
+      "name": "Stillbirth",
+      "prev": 31
+    },
+    {
+      "row": 18,
+      "name": "Perinatal death",
+      "prev": 48
+    },
+    {
+      "row": 19,
+      "name": "Infant death",
+      "prev": 30
+    },
+    {
+      "row": 20,
+      "name": "Preterm birth",
+      "prev": 860
+    },
+    {
+      "row": 21,
+      "name": "Small for gestational age",
+      "prev": 1000
+    },
+    {
+      "row": 22,
+      "name": "Large for gestational age",
+      "prev": 1000
+    },
+    {
+      "row": 23,
+      "name": "Macrosomia > 4,000 g",
+      "prev": 780
+    },
+    {
+      "row": 24,
+      "name": "Macrosomia > 4,500 g",
+      "prev": 128
+    },
+    {
+      "row": 25,
+      "name": "All major congenital malformations",
+      "prev": 300
+    },
+    {
+      "row": 26,
+      "name": "Anencephaly",
+      "prev": 3.78
+    },
+    {
+      "row": 27,
+      "name": "Spina bifida",
+      "prev": 5.03
+    },
+    {
+      "row": 28,
+      "name": "Neural tube defects",
+      "prev": 10.06
+    },
+    {
+      "row": 29,
+      "name": "Hydrocephaly",
+      "prev": 5.71
+    },
+    {
+      "row": 30,
+      "name": "Eye defect",
+      "prev": 3.71
+    },
+    {
+      "row": 31,
+      "name": "Cardiovascular defect",
+      "prev": 124.2
+    },
+    {
+      "row": 32,
+      "name": "d-transposition of the great arteries",
+      "prev": 2.4
+    },
+    {
+      "row": 33,
+      "name": "Ventricular septal defects",
+      "prev": 42.1
+    },
+    {
+      "row": 34,
+      "name": "Atrial septal defects",
+      "prev": 16.5
+    },
+    {
+      "row": 35,
+      "name": "Atrioventricular septal defects",
+      "prev": 9.4
+    },
+    {
+      "row": 36,
+      "name": "Tetralogy of Fallot",
+      "prev": 2.8
+    },
+    {
+      "row": 37,
+      "name": "Aortic valve stenosis",
+      "prev": 5
+    },
+    {
+      "row": 38,
+      "name": "Hypoplastic left heart S.",
+      "prev": 2.8
+    },
+    {
+      "row": 39,
+      "name": "Patent ductus arteriosus",
+      "prev": 4.1
+    },
+    {
+      "row": 40,
+      "name": "Coarctation of aorta",
+      "prev": 3.2
+    },
+    {
+      "row": 41,
+      "name": "Outflow tract defects",
+      "prev": 15.9
+    },
+    {
+      "row": 42,
+      "name": "Conotruncal defects",
+      "prev": 7.4
+    },
+    {
+      "row": 43,
+      "name": "Cleft palate",
+      "prev": 6.12
+    },
+    {
+      "row": 44,
+      "name": "Cleft lip, w/out palate",
+      "prev": 9.57
+    },
+    {
+      "row": 45,
+      "name": "Anorectal atresia",
+      "prev": 2.92
+    },
+    {
+      "row": 46,
+      "name": "Cryptorchidism",
+      "prev": 43
+    },
+    {
+      "row": 47,
+      "name": "Clubfoot",
+      "prev": 10.29
+    },
+    {
+      "row": 48,
+      "name": "Limb deficiency",
+      "prev": 5.54
+    },
+    {
+      "row": 49,
+      "name": "Craniosynostosis",
+      "prev": 6
+    },
+    {
+      "row": 50,
+      "name": "Gastroschisis",
+      "prev": 3.1
+    },
+    {
+      "row": 51,
+      "name": "Sudden infant death",
+      "prev": 10.55
+    },
+    {
+      "row": 52,
+      "name": "Asthma / Wheezing",
+      "prev": 4000
+    },
+    {
+      "row": 53,
+      "name": "Asthma",
+      "prev": 1500
+    },
+    {
+      "row": 54,
+      "name": "Wheezing",
+      "prev": 3000
+    },
+    {
+      "row": 55,
+      "name": "Overweight / Obesity",
+      "prev": 1959
+    },
+    {
+      "row": 56,
+      "name": "Overweight",
+      "prev": 3180
+    },
+    {
+      "row": 57,
+      "name": "Obesity",
+      "prev": 1690
+    },
+    {
+      "row": 58,
+      "name": "Acute lymphoblastic leukemia",
+      "prev": 0.319
+    },
+    {
+      "row": 59,
+      "name": "Non-Hodgkin lymphoma",
+      "prev": 0.104
+    }
+  ],
+  "outcomeRefs": ["Smoking:  Enter reference of prevalence of smoking pre-pregnancy or at beginning of pregnancy in your country. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729.  Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"", "Pre-gestational diabetes: Enter reference of prevalence at beginning of pregnancy. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729.  Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"", "Obesity: Enter reference of prevalence of smoking pre-pregnancy or at beginning of pregnancy in your country. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729. Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"", "Prevalence of the outcome, to be used if not good data are available in your country / region", "Female infertility: 10%, the minimum estimate reported in major review", "Ectopic pregnancy: United States: Based on aggregated data from NHDS and NHAMCS, the estimated total number of ectopic pregnancies in 1992 was 108,800 (95% CI=83,600-134,000) (rate: 19.7 per 1000 reported pregnancies). Reported by: Pregnancy and Infant Health Br, and Statistics and Computer Resources Br, Div of Reproductive Health, National Center for Chronic Disease Prevention and Health Promotion; Ambulatory Care Statistics Br, Div of Health Care Statistics, and Office of Vital and Health Statistics Systems, National Center for Health Statistics, CDC. Centers for Disease Control and Prevention (CDC). Ectopic pregnancy—United States, 1990-1992. MMWR Morb Mortal Wkly Rep. 1995 Jan 27;44(3):46-8. PubMed PMID: 7823895.", "Placenta previa: 31 cohort studies in Faiz AS, Ananth CV. Etiology and risk factors for placenta previa: an overview and meta-analysis of observational studies. J Matern Fetal Neonatal Med. 2003 Mar;13(3):175-90. PubMed PMID: 12820840.", "Abruptio placenta: 6 cohort studies reported by Ananth CV, Smulian JC, Vintzileos AM. Incidence of placental abruption in relation to cigarette smoking and hypertensive disorders during pregnancy: a meta-analysis of observational studies. Obstet Gynecol. 1999 Apr;93(4):622-8. PubMed PMID: 10214847.", "Gestational diabetes :  Schneider S, Bock C, Wetzel M, Maul H, Loerbroks A. The prevalence of gestational diabetes in advanced economies. J Perinat Med. 2012 Sep;40(5):511-20. Review. PubMed PMID: 23120759.", "Pre-eclampsia: Ananth CV, Keyes KM, Wapner RJ. Pre-eclampsia rates in the United States, 1980-2010: age-period-cohort analysis. BMJ. 2013 Nov 7;347:f6564. doi: 10.1136/bmj.f6564. PubMed PMID: 24201165; PubMed Central PMCID: PMC3898425.", "Depression during pregnancy:  Molyneaux E, Poston L, Ashurst-Williams S, Howard LM. Pre-pregnancy obesity and mental disorders during pregnancy and postpartum: A systematic review and meta-analysis. Pregnancy Hypertens. 2014 Jul;4(3):236. doi: 10.1016/j.preghy.2014.03.022. Epub 2014 Jul 9. PubMed PMID: 26104625.", "Depression post-partum:  Molyneaux E, Poston L, Ashurst-Williams S, Howard LM. Pre-pregnancy obesity and mental disorders during pregnancy and postpartum: A systematic review and meta-analysis. Pregnancy Hypertens. 2014 Jul;4(3):236. doi: 10.1016/j.preghy.2014.03.022. Epub 2014 Jul 9. PubMed PMID: 26104625.", "Spontaneous abortion:  Review of 17 follow up studies (80 369 pregnancies) Boivin JF. Risk of spontaneous abortion in women occupationally exposed to anaesthetic gases: a meta-analysis. Occup Environ Med. 1997 Aug;54(8):541-8. PubMed PMID: 9326157; PubMed Central PMCID: PMC1128978.", "Stillbirth:   Variable prevalence according to population, time and definition; see \"Examples of Prevalence\" spreadsheet. Data provided in this spreadsheet for high income countries according to Lawn JE, Blencowe H, Pattinson R, Cousens S, Kumar R, Ibiebele I, Gardosi J, Day LT, Stanton C; Lancet's Stillbirths Series steering committee. Stillbirths: Where? When? Why? How to make the data count? Lancet. 2011 Apr 23;377(9775):1448-63. doi: 10.1016/S0140-6736(10)62187-3. Epub 2011 Apr 13. PubMed PMID: 21496911.", "Perinatal death", "Preterm birth:   Variable prevalence according to population, time and definition; see \"Examples of Prevalence\" spreadsheet. Data provided in this spreadsheet for high income countries according to Blencowe H, Cousens S, Oestergaard MZ, Chou D, Moller AB, Narwal R, Adler A, Vera Garcia C, Rohde S, Say L, Lawn JE. National, regional, and worldwide estimates of preterm birth rates in the year 2010 with time trends since 1990 for selected countries: a systematic analysis and implications. Lancet. 2012 Jun 9;379(9832):2162-72. doi: 10.1016/S0140-6736(12)60820-4. PubMed PMID: 22682464.", "Small for gestational age: according to common definition: 10%", "Large for gestational age: according to common definition: 10%", "Macrosomia (> 4,000 g): data from controls used in the Yu meta-analysis:  Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788.", "Macrosomia (> 4,500 g): data from controls used in the Yu meta-analysis:  Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788.", "All major congenital malformations: commonly estimated birth prevalence based on multiple data sources", "Selected major congenital malformations, excluding those specified below: European Data, Boyd PA, Haeusler M, Barisic I, Loane M, Garne E, Dolk H. Paper 1: The EUROCAT network--organization and processes. Birth Defects Res A Clin Mol Teratol. 2011 Mar;91 Suppl 1:S2-15. doi: 10.1002/bdra.20780. Epub 2011 Mar 7. Review. PubMed PMID: 21384531.", "Cardiovascular defects, all and selected:  Bedard T, Lowry RB, Sibbald B, Harder JR, Trevenen C, Horobec V, Dyck JD. Congenital heart defect case ascertainment by the Alberta Congenital Anomalies Surveillance System. Birth Defects Res A Clin Mol Teratol. 2012 Jun;94(6):449-58. doi: 10.1002/bdra.23007.  Epub 2012 Apr 4. PubMed PMID: 22473636.", "Cryptorchidism and Craniosynostosis: Western Australia Register of Developmental Anomalies, Report February 2015.", "Sudden infant death:  CDC/NCHS, National Vital Statistics System, 2012 data      OR     Lisonkova S, Hutcheon JA, Joseph KS. Sudden infant death syndrome: a re-examination of temporal trends. BMC Pregnancy Childbirth. 2012 Jun 29;12:59. doi: 10.1186/1471-2393-12-59. PubMed PMID: 22747916; PubMed Central PMCID: PMC3437219.", "Wheezing: highly variable according to population, time, definition and age; see \"Examples of Prevalence\" spreadsheet", "Asthma:  highly variable according to population, time, definition and age; see \"Examples of Prevalence\" spreadsheet", "Overweight / obesity: data from controls used in the Yu meta-analysis:  Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788.", "Overweight:   highly variable according to population, time, definition and age; see \"Examples of Prevalence\" spreadsheet. Data provided in this spreadsheet for children /adolescent 2-19 years by Ogden CL, Carroll MD, Kit BK, Flegal KM. Prevalence of childhood and adult obesity in the United States, 2011-2012. Journal of the American Medical Association 2014;311(8):806-814.", "Obesity: highly variable according to population, time, definition and age; see \"Examples of Prevalence\" spreadsheet. Data provided in this spreadsheet for children /adolescent 2-19 years by Ogden CL, Carroll MD, Kit BK, Flegal KM. Prevalence of childhood and adult obesity in the United States, 2011-2012. Journal of the American Medical Association 2014;311(8):806-814.", "Acute lymphoblastic leukemia: Linabery AM, Ross JA. Trends in childhood cancer incidence in the U.S. (1992-2004). Cancer. 2008 Jan 15;112(2):416-32. PubMed PMID: 18074355.", "Non-Hodgkin lymphoma: Linabery AM, Ross JA. Trends in childhood cancer incidence in the U.S. (1992-2004). Cancer. 2008 Jan 15;112(2):416-32. PubMed PMID: 18074355."],
+  "riskFactors": [
+    {
+      "id": "smoking",
+      "label": "Smoking",
+      "name": "Smoking",
+      "prev": 0.272,
+      "bias": 1,
+      "reduction": 0.33,
+      "exposureRef": "Smoking:  Enter reference of prevalence of smoking pre-pregnancy or at beginning of pregnancy in your country. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729.  Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"",
+      "rows": [
+        {
+          "label": "Infertility",
+          "deRow": 8,
+          "or": 1.6,
+          "lo": 1.34,
+          "hi": 1.91,
+          "xl_paf": 0.140302613480055,
+          "xl_att": 14030.2613480055,
+          "xl_prev": 4173.62535412083
+        },
+        {
+          "label": "Ectopic pregnancy",
+          "deRow": 9,
+          "or": 1.77,
+          "lo": 1.31,
+          "hi": 2.22,
+          "xl_paf": 0.173171054372271,
+          "xl_att": 3411.46977113375,
+          "xl_prev": 987.249443732291
+        },
+        {
+          "label": "Placenta previa",
+          "deRow": 10,
+          "or": 1.58,
+          "lo": 1.04,
+          "hi": 2.12,
+          "xl_paf": 0.136263128800442,
+          "xl_att": 626.810392482034,
+          "xl_prev": 187.073871012181
+        },
+        {
+          "label": "Abruptio placentae",
+          "deRow": 11,
+          "or": 1.9,
+          "lo": 1.8,
+          "hi": 2,
+          "xl_paf": 0.196658097686375,
+          "xl_att": 1179.94858611825,
+          "xl_prev": 334.516908203172
+        },
+        {
+          "label": "Spontaneus abortion",
+          "deRow": 16,
+          "or": 1.23,
+          "lo": 1.16,
+          "hi": 1.3,
+          "xl_paf": 0.0588766751995182,
+          "xl_att": 7653.96777593736,
+          "xl_prev": 2424.1985970253
+        },
+        {
+          "label": "Stillbirth",
+          "deRow": 17,
+          "or": 1.47,
+          "lo": 1.37,
+          "hi": 1.57,
+          "xl_paf": 0.113349411264009,
+          "xl_att": 351.383174918428,
+          "xl_prev": 106.808040031842
+        },
+        {
+          "label": "Preterm birth",
+          "deRow": 20,
+          "or": 1.27,
+          "lo": 1.21,
+          "hi": 1.33,
+          "xl_paf": 0.068415561186466,
+          "xl_att": 5883.73826203607,
+          "xl_prev": 1850.57638553684
+        },
+        {
+          "label": "Eye defect",
+          "deRow": 30,
+          "or": 1.25,
+          "lo": 1.11,
+          "hi": 1.4,
+          "xl_paf": 0.0636704119850187,
+          "xl_att": 23.6217228464419,
+          "xl_prev": 7.45549613539715
+        },
+        {
+          "label": "Cardiovascular defect, all",
+          "deRow": 31,
+          "or": 1.11,
+          "lo": 1.02,
+          "hi": 1.21,
+          "xl_paf": 0.0290508000621408,
+          "xl_att": 360.810936771788,
+          "xl_prev": 116.72764016881
+        },
+        {
+          "label": "Atrial septal defects",
+          "deRow": 34,
+          "or": 1.34,
+          "lo": 1.02,
+          "hi": 1.75,
+          "xl_paf": 0.0846514352665495,
+          "xl_att": 139.674868189807,
+          "xl_prev": 43.4033645874166
+        },
+        {
+          "label": "Atrioventricular defect",
+          "deRow": 35,
+          "or": 1.35,
+          "lo": 1.01,
+          "hi": 1.81,
+          "xl_paf": 0.0869247626004383,
+          "xl_att": 81.709276844412,
+          "xl_prev": 25.3473086252999
+        },
+        {
+          "label": "Patent ductus arteriosus",
+          "deRow": 39,
+          "or": 1.21,
+          "lo": 1.01,
+          "hi": 1.44,
+          "xl_paf": 0.0540336007265022,
+          "xl_att": 22.1537762978659,
+          "xl_prev": 7.04127381296409
+        },
+        {
+          "label": "Cleft palate",
+          "deRow": 43,
+          "or": 1.22,
+          "lo": 1.1,
+          "hi": 1.35,
+          "xl_paf": 0.0564613526570048,
+          "xl_att": 34.554347826087,
+          "xl_prev": 10.9633820968751
+        },
+        {
+          "label": "Cleft lip with or without palate",
+          "deRow": 44,
+          "or": 1.34,
+          "lo": 1.25,
+          "hi": 1.44,
+          "xl_paf": 0.0846514352665495,
+          "xl_att": 81.0114235500879,
+          "xl_prev": 25.1739514607016
+        },
+        {
+          "label": "Anorectal atresia",
+          "deRow": 45,
+          "or": 1.2,
+          "lo": 1.06,
+          "hi": 1.36,
+          "xl_paf": 0.0515933232169954,
+          "xl_att": 15.0652503793627,
+          "xl_prev": 4.7967024155478
+        },
+        {
+          "label": "Cryptorchidism",
+          "deRow": 46,
+          "or": 1.17,
+          "lo": 1.11,
+          "hi": 1.23,
+          "xl_paf": 0.04419636029974,
+          "xl_att": 190.044349288882,
+          "xl_prev": 60.8300710016433
+        },
+        {
+          "label": "Clubfoot",
+          "deRow": 47,
+          "or": 1.26,
+          "lo": 1.1,
+          "hi": 1.47,
+          "xl_paf": 0.0660490137477585,
+          "xl_att": 67.9644351464435,
+          "xl_prev": 21.4136342164298
+        },
+        {
+          "label": "Limb reduction deficiency",
+          "deRow": 48,
+          "or": 1.26,
+          "lo": 1.15,
+          "hi": 1.39,
+          "xl_paf": 0.0660490137477585,
+          "xl_att": 36.5911536162582,
+          "xl_prev": 11.5288176442197
+        },
+        {
+          "label": "Craniosynostosis",
+          "deRow": 49,
+          "or": 1.33,
+          "lo": 1.09,
+          "hi": 1.73,
+          "xl_paf": 0.0823667596535017,
+          "xl_att": 49.420055792101,
+          "xl_prev": 15.3834688986063
+        },
+        {
+          "label": "Gastroschisis",
+          "deRow": 50,
+          "or": 1.5,
+          "lo": 1.28,
+          "hi": 1.76,
+          "xl_paf": 0.119718309859155,
+          "xl_att": 37.112676056338,
+          "xl_prev": 11.2244144535812
+        },
+        {
+          "label": "Sudden infant death",
+          "deRow": 51,
+          "or": 3.39,
+          "lo": 3.78,
+          "hi": 4.08,
+          "xl_paf": 0.393968777271405,
+          "xl_att": 415.637060021332,
+          "xl_prev": 95.5451818775975
+        },
+        {
+          "label": "Weezing",
+          "deRow": 54,
+          "or": 1.36,
+          "lo": 1.19,
+          "hi": 1.55,
+          "xl_paf": 0.0891868259982513,
+          "xl_att": 26756.0477994754,
+          "xl_prev": 8285.88846109303
+        },
+        {
+          "label": "Asthma",
+          "deRow": 53,
+          "or": 1.22,
+          "lo": 1.03,
+          "hi": 1.44,
+          "xl_paf": 0.0564613526570048,
+          "xl_att": 8469.20289855072,
+          "xl_prev": 2687.10345511645
+        },
+        {
+          "label": "Overweight",
+          "deRow": 56,
+          "or": 1.33,
+          "lo": 1.23,
+          "hi": 1.44,
+          "xl_paf": 0.0823667596535017,
+          "xl_att": 26192.6295698135,
+          "xl_prev": 8153.23851626133
+        },
+        {
+          "label": "Obesity",
+          "deRow": 57,
+          "or": 1.6,
+          "lo": 1.37,
+          "hi": 1.88,
+          "xl_paf": 0.140302613480055,
+          "xl_att": 23711.1416781293,
+          "xl_prev": 7053.4268484642
+        },
+        {
+          "label": "Acute lymphoblastic leukemia",
+          "deRow": 58,
+          "or": 1.1,
+          "lo": 1.02,
+          "hi": 1.19,
+          "xl_paf": 0.0264797507788162,
+          "xl_att": 0.844704049844238,
+          "xl_prev": 0.2737632745335
+        },
+        {
+          "label": "Non-Hodgkin lymphoma",
+          "deRow": 59,
+          "or": 1.22,
+          "lo": 1.03,
+          "hi": 1.45,
+          "xl_paf": 0.0564613526570048,
+          "xl_att": 0.58719806763285,
+          "xl_prev": 0.18630583955474
+        }
+      ],
+      "refs": ["Infertility: Augood C, Duckitt K, Templeton AA. Smoking and female infertility: a systematic review and meta-analysis. Hum Reprod. 1998 Jun;13(6):1532-9. PubMed PMID: 9688387.", "Ectopic pregnancy:  Castles A, Adams EK, Melvin CL, Kelsch C, Boulton ML. Effects of smoking during pregnancy. Five meta-analyses. Am J Prev Med. 1999 Apr;16(3):208-15. PubMed PMID: 10198660.", "Placenta previa:Faiz AS, Ananth CV. Etiology and risk factors for placenta previa: an overview and meta-analysis of observational studies. J Matern Fetal Neonatal Med. 2003 Mar;13(3):175-90. PubMed PMID: 12820840.", "Abruptio placentae:   Ananth CV, Smulian JC, Vintzileos AM. Incidence of placental abruption in relation to cigarette smoking and hypertensive disorders during pregnancy: a meta-analysis of observational studies. Obstet Gynecol. 1999 Apr;93(4):622-8. PubMed PMID: 10214847.", "Spontaneous abortion: Pineles BL, Park E, Samet JM. Systematic review and meta-analysis of miscarriage and maternal exposure to tobacco smoke during pregnancy. Am J Epidemiol. 2014 Apr 1;179(7):807-23. doi: 10.1093/aje/kwt334. Epub 2014 Feb 10. Review. PubMed PMID: 24518810; PubMed Central PMCID: PMC3969532.", "Stillbirth: Marufu TC, Ahankari A, Coleman T, Lewis S. Maternal smoking and the risk of still birth: systematic review and meta-analysis. BMC Public Health. 2015 Mar 13;15:239. doi: 10.1186/s12889-015-1552-5. PubMed PMID: 25885887; PubMed Central  PMCID: PMC4372174.", "Preterm birth:   Shah NR, Bracken MB. A systematic review and meta-analysis of prospective studies on the association between maternal cigarette smoking and preterm delivery. Am J Obstet Gynecol. 2000 Feb;182(2):465-72. PubMed PMID: 10694353; PubMed Central PMCID: PMC2706697. Data used are those for any smoking, data are also given for light to moderate smoking( <20 sigarettes)  RR= 1.22 (1.13-1.32) and  for heavy smoking RR=1.31 (1.20-1.42)", "Congenital malformations, except CL(P) and CP, heart defects and cryptorchidism: Hackshaw A, Rodeck C, Boniface S. Maternal smoking in pregnancy and birth defects: a systematic review based on 173 687 malformed cases and 11.7 million controls. Hum Reprod Update. 2011 Sep-Oct;17(5):589-604. doi: 10.1093/humupd/dmr022. Epub 2011 Jul 11. Review. PubMed PMID: 21747128; PubMed Central PMCID: PMC3156888.", "Heart Defects:   Lee LJ, Lupo PJ. Maternal smoking during pregnancy and the risk of congenital  heart defects in offspring: a systematic review and metaanalysis. Pediatr Cardiol. 2013 Feb;34(2):398-407. doi: 10.1007/s00246-012-0470-x. Epub 2012 Aug 12. Review. PubMed PMID: 22886364.", "Cleft palate:Little J, Cardy A, Munger RG. Tobacco smoking and oral clefts: a meta-analysis. Bull World Health Organ. 2004 Mar;82(3):213-8. Epub 2004 Apr 16. PubMed PMID: 15112010; PubMed Central PMCID: PMC2585921.", "Cleft lip  w/out cleft palate: Little J, Cardy A, Munger RG. Tobacco smoking and oral clefts: a meta-analysis. Bull World Health Organ. 2004 Mar;82(3):213-8. Epub 2004 Apr 16. PubMed PMID: 15112010; PubMed Central PMCID: PMC2585921.", "Cryptorchidism: Zhang L, Wang XH, Zheng XM, Liu TZ, Zhang WB, Zheng H, Chen MF. Maternal gestational smoking, diabetes, alcohol drinking, pre-pregnancy obesity and the risk of cryptorchidism: a systematic review and meta-analysis of observational studies. PLoS One. 2015 Mar 23;10(3):e0119006. doi: 10.1371/journal.pone.0119006. eCollection 2015. PubMed PMID: 25798927; PubMed Central PMCID: PMC4370654.", "Sudden infant death: Mitchell EA, Milerad J. Smoking and the sudden infant death syndrome. Rev Environ Health. 2006 Apr-Jun;21(2):81-103. Review. PubMed PMID: 16898673.", "Weezing:   Silvestri M, Franchi S, Pistorio A, Petecchia L, Rusconi F. Smoke exposure, wheezing, and asthma development: a systematic review and meta-analysis in unselected birth cohorts. Pediatr Pulmonol. 2015 Apr;50(4):353-62. doi: 10.1002/ppul.23037. Epub 2014 Mar 20. PubMed PMID: 24648197.", "Asthma: Silvestri M, Franchi S, Pistorio A, Petecchia L, Rusconi F. Smoke exposure, wheezing, and asthma development: a systematic review and meta-analysis in unselected birth cohorts. Pediatr Pulmonol. 2015 Apr;50(4):353-62. doi: 10.1002/ppul.23037. Epub 2014 Mar 20. PubMed PMID: 24648197.", "Obesity: Riedel C, Schönberger K, Yang S, Koshy G, Chen YC, Gopinath B, Ziebarth S, von Kries R. Parental smoking and childhood obesity: higher effect estimates for maternal smoking in pregnancy compared with paternal smoking--a meta-analysis. Int J Epidemiol. 2014 Oct;43(5):1593-606. doi: 10.1093/ije/dyu150. Epub 2014 Jul 29. PubMed PMID: 25080528.", "Acute lymphoblastic leukemia: Yan K, Xu X, Liu X, Wang X, Hua S, Wang C, Liu X. The associations between maternal factors during pregnancy and the risk of childhood acute lymphoblastic leukemia: A meta-analysis. Pediatr Blood Cancer. 2015 Jul;62(7):1162-70. doi: 10.1002/pbc.25443. Epub 2015 Mar 1. PubMed PMID: 25728190.", "Non-Hodgkin lymphoma: Antonopoulos CN, Sergentanis TN, Papadopoulou C, Andrie E, Dessypris N, Panagopoulou P, Polychronopoulou S, Pourtsidis A, Athanasiadou-Piperopoulou F, Kalmanti M, Sidi V, Moschovi M, Petridou ET. Maternal smoking during pregnancy and childhood lymphoma: a meta-analysis. Int J Cancer. 2011 Dec 1;129(11):2694-703. doi: 10.1002/ijc.25929. Epub 2011 Mar 25. PubMed PMID: 21225624."]
+    },
+    {
+      "id": "diabetes",
+      "label": "Pre-gestational diabetes (type 1 or 2)",
+      "name": "Pre-gestational Diabetes",
+      "prev": 0.027,
+      "bias": 1,
+      "reduction": 0.3,
+      "exposureRef": "Pre-gestational diabetes: Enter reference of prevalence at beginning of pregnancy. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729.  Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"",
+      "rows": [
+        {
+          "label": "Pre-eclampsia",
+          "deRow": 13,
+          "or": 3.56,
+          "lo": 2.54,
+          "hi": 4.99,
+          "xl_paf": 0.0646513020053876,
+          "xl_att": 2327.44687219395,
+          "xl_prev": 666.009841487648
+        },
+        {
+          "label": "Stillbirth",
+          "deRow": 17,
+          "or": 2.9,
+          "lo": 2.05,
+          "hi": 4.09,
+          "xl_paf": 0.0487967278607438,
+          "xl_att": 151.269856368306,
+          "xl_prev": 43.8078181603535
+        },
+        {
+          "label": "Perinatal death",
+          "deRow": 18,
+          "or": 2.94,
+          "lo": 1.33,
+          "hi": 6.67,
+          "xl_paf": 0.0497728957220776,
+          "xl_att": 238.909899465972,
+          "xl_prev": 69.137957490447
+        },
+        {
+          "label": "Preterm birth",
+          "deRow": 20,
+          "or": 1.42857142857143,
+          "lo": 1.11111111111111,
+          "hi": 1.81818181818182,
+          "xl_paf": 0.0114390622793391,
+          "xl_att": 983.759356023161,
+          "xl_prev": 292.75647932442
+        },
+        {
+          "label": "All major congenital anomalies",
+          "deRow": 25,
+          "or": 4,
+          "lo": 2.7,
+          "hi": 6.25,
+          "xl_paf": 0.0749306197964847,
+          "xl_att": 2247.91859389454,
+          "xl_prev": 638.190194159518
+        },
+        {
+          "label": "Cardiovascular defect",
+          "deRow": 31,
+          "or": 3.8,
+          "lo": 3,
+          "hi": 4.9,
+          "xl_paf": 0.0702863518036445,
+          "xl_att": 872.956489401264,
+          "xl_prev": 248.72444898034
+        },
+        {
+          "label": "d-transposition of the great arteries",
+          "deRow": 32,
+          "or": 4.8,
+          "lo": 2.7,
+          "hi": 8.3,
+          "xl_paf": 0.0930527843279521,
+          "xl_att": 22.3326682387085,
+          "xl_prev": 6.25086345805504
+        },
+        {
+          "label": "Atrioventricular septal defects",
+          "deRow": 35,
+          "or": 10.6,
+          "lo": 4.7,
+          "hi": 20.9,
+          "xl_paf": 0.20584498094028,
+          "xl_att": 193.494282083863,
+          "xl_prev": 49.1335020188574
+        },
+        {
+          "label": "Tetralogy of Fallot",
+          "deRow": 36,
+          "or": 6.5,
+          "lo": 3.3,
+          "hi": 11.8,
+          "xl_paf": 0.12929908576404,
+          "xl_att": 36.2037440139312,
+          "xl_prev": 9.83841949742231
+        },
+        {
+          "label": "Hypoplastic left heart S.",
+          "deRow": 38,
+          "or": 3.7,
+          "lo": 1.5,
+          "hi": 8.9,
+          "xl_paf": 0.0679466865504707,
+          "xl_att": 19.0250722341318,
+          "xl_prev": 5.43040795242718
+        },
+        {
+          "label": "Coarctation of aorta",
+          "deRow": 40,
+          "or": 3.7,
+          "lo": 1.7,
+          "hi": 7.4,
+          "xl_paf": 0.0679466865504707,
+          "xl_att": 21.7429396961506,
+          "xl_prev": 6.20618051705963
+        }
+      ],
+      "refs": ["Pre-eclampsia: Duckitt K, Harrington D. Risk factors for pre-eclampsia at antenatal booking: systematic review of controlled studies. BMJ. 2005 Mar 12;330(7491):565. Epub 2005 Mar 2. Review. PubMed PMID: 15743856; PubMed Central PMCID: PMC554027.", "Perinatal death: Wahabi HA, Alzeidan RA, Esmaeil SA. Pre-pregnancy care for women with pre-gestational diabetes mellitus: a systematic review and meta-analysis. BMC Public Health. 2012 Sep 17;12:792. doi: 10.1186/1471-2458-12-792. Review. PubMed PMID: 22978747; PubMed Central PMCID: PMC3575330.  (updated of BMC Pregnancy and Childbirth 2010, 10:63). Note: OR were derived from estimated effects of preconception care (possibly a better estimate for the purposes of PAF calculation)", "Preterm birth: Wahabi HA, Alzeidan RA, Bawazeer GA, Alansari LA, Esmaeil SA. Preconception care for diabetic women for improving maternal and fetal outcomes: a systematic review and meta-analysis. BMC Pregnancy Childbirth. 2010 Oct 14;10:63. doi: 10.1186/1471-2393-10-63. Review. PubMed PMID: 20946676; PubMed Central PMCID: PMC2972233.", "All major congenital malformations: Wahabi HA, Alzeidan RA, Esmaeil SA. Pre-pregnancy care for women with pre-gestational diabetes mellitus: a systematic review and meta-analysis. BMC Public Health. 2012 Sep 17;12:792. doi: 10.1186/1471-2458-12-792. Review. PubMed PMID: 22978747; PubMed Central PMCID: PMC3575330.  (updated of BMC Pregnancy and Childbirth 2010, 10:63). Note: OR were derived from estimated effects of preconception care (possibly a better estimate for the purposes of PAF calculation)", "Heart defects: Simeone RM, Devine OJ, Marcinkevage JA, Gilboa SM, Razzaghi H, Bardenheier BH, Sharma AJ, Honein MA. Diabetes and congenital heart defects: a systematic review, meta-analysis, and modeling project. Am J Prev Med. 2015 Feb;48(2):195-204. doi: 10.1016/j.amepre.2014.09.002. Epub 2014 Oct 14. PubMed PMID: 25326416; PubMedCentral PMCID: PMC4455032."]
+    },
+    {
+      "id": "obesity",
+      "label": "Obesity (BMI ≥ 30)",
+      "name": "Obesity",
+      "prev": 0.213,
+      "bias": 1,
+      "reduction": 0.05,
+      "exposureRef": "Obesity: Enter reference of prevalence of smoking pre-pregnancy or at beginning of pregnancy in your country. Suggested prevalence in developed countries from: Robbins CL, Zapata LB, Farr SL, Kroelinger CD, Morrow B, Ahluwalia I, D'Angelo DV, Barradas D, Cox S, Goodman D, Williams L, Grigorescu V, Barfield WD; Centers  for Disease Control and Prevention (CDC). Core state preconception health indicators - pregnancy risk assessment monitoring system and behavioral risk factor surveillance system, 2009. MMWR Surveill Summ. 2014 Apr 25;63(3):1-62. PubMed PMID: 24759729. Appreciate prevalence variability in the spreadsheet \"Examples of Prevalence\"",
+      "rows": [
+        {
+          "label": "Gestational diabetes",
+          "deRow": 12,
+          "or": 3.76,
+          "lo": 3.31,
+          "hi": 4.28,
+          "xl_paf": 0.370229488374436,
+          "xl_att": 11106.8846512331,
+          "xl_prev": 356.335721053416
+        },
+        {
+          "label": "Pre-eclampsia",
+          "deRow": 13,
+          "or": 2.68,
+          "lo": 2.39,
+          "hi": 3.01,
+          "xl_paf": 0.263536204560184,
+          "xl_att": 9487.30336416662,
+          "xl_prev": 354.01759486811
+        },
+        {
+          "label": "Maternal depression during pregnancy",
+          "deRow": 14,
+          "or": 1.43,
+          "lo": 1.27,
+          "hi": 1.61,
+          "xl_paf": 0.0839051292151815,
+          "xl_att": 18962.559202631,
+          "xl_prev": 872.234408160315
+        },
+        {
+          "label": "Maternal depression post-partum",
+          "deRow": 15,
+          "or": 1.3,
+          "lo": 1.2,
+          "hi": 1.42,
+          "xl_paf": 0.0600620359056302,
+          "xl_att": 5946.14155465739,
+          "xl_prev": 280.291954627225
+        },
+        {
+          "label": "Spontaneus abortion",
+          "deRow": 16,
+          "or": 1.31,
+          "lo": 1.18,
+          "hi": 1.46,
+          "xl_paf": 0.0619400954944983,
+          "xl_att": 8052.21241428478,
+          "xl_prev": 378.846168813801
+        },
+        {
+          "label": "Stillbirth",
+          "deRow": 17,
+          "or": 1.63,
+          "lo": 1.35,
+          "hi": 1.95,
+          "xl_paf": 0.118313510082085,
+          "xl_att": 366.771881254463,
+          "xl_prev": 16.265109740455
+        },
+        {
+          "label": "Infant death (0-1y)",
+          "deRow": 19,
+          "or": 1.42,
+          "lo": 1.24,
+          "hi": 1.63,
+          "xl_paf": 0.0821140748627761,
+          "xl_att": 246.342224588328,
+          "xl_prev": 11.3523122667981
+        },
+        {
+          "label": "Large for gestational age",
+          "deRow": 22,
+          "or": 2.11,
+          "lo": 1.97,
+          "hi": 2.27,
+          "xl_paf": 0.191219883050395,
+          "xl_att": 19121.9883050395,
+          "xl_prev": 780.738836331759
+        },
+        {
+          "label": "Macrosomia > 4,000 g",
+          "deRow": 23,
+          "or": 2.08,
+          "lo": 1.95,
+          "hi": 2.23,
+          "xl_paf": 0.187018308347696,
+          "xl_att": 14587.4280511203,
+          "xl_prev": 598.562705927938
+        },
+        {
+          "label": "Macrosomia > 4,500 g",
+          "deRow": 24,
+          "or": 3.23,
+          "lo": 2.39,
+          "hi": 4.37,
+          "xl_paf": 0.322029301893572,
+          "xl_att": 4121.97506423772,
+          "xl_prev": 142.015574408162
+        },
+        {
+          "label": "Anencephaly",
+          "deRow": 26,
+          "or": 1.39,
+          "lo": 1.03,
+          "hi": 1.87,
+          "xl_paf": 0.0766986436703075,
+          "xl_att": 28.9920873073762,
+          "xl_prev": 1.34357419259861
+        },
+        {
+          "label": "Spina bifida",
+          "deRow": 27,
+          "or": 2.24,
+          "lo": 1.86,
+          "hi": 2.69,
+          "xl_paf": 0.208935860519571,
+          "xl_att": 105.094737841344,
+          "xl_prev": 4.20071794868967
+        },
+        {
+          "label": "Neural tube defects",
+          "deRow": 28,
+          "or": 1.87,
+          "lo": 1.62,
+          "hi": 2.15,
+          "xl_paf": 0.156338848065063,
+          "xl_att": 157.276881153454,
+          "xl_prev": 6.68668920068305
+        },
+        {
+          "label": "Hydrocephaly",
+          "deRow": 29,
+          "or": 1.68,
+          "lo": 1.19,
+          "hi": 2.36,
+          "xl_paf": 0.126515495615108,
+          "xl_att": 72.2403479962265,
+          "xl_prev": 3.17512636257389
+        },
+        {
+          "label": "Cardiovascular defect, all",
+          "deRow": 31,
+          "or": 1.23,
+          "lo": 1.19,
+          "hi": 1.27,
+          "xl_paf": 0.0467020657966234,
+          "xl_att": 580.039657194063,
+          "xl_prev": 27.7122412937704
+        },
+        {
+          "label": "Atrial septal defects",
+          "deRow": 34,
+          "or": 1.35,
+          "lo": 1.23,
+          "hi": 1.49,
+          "xl_paf": 0.0693778791121865,
+          "xl_att": 114.473500535108,
+          "xl_prev": 5.34512024799199
+        },
+        {
+          "label": "Tetralogy of Fallot",
+          "deRow": 36,
+          "or": 1.28,
+          "lo": 1.09,
+          "hi": 1.5,
+          "xl_paf": 0.056283266014873,
+          "xl_att": 15.7593144841644,
+          "xl_prev": 0.74571500353778
+        },
+        {
+          "label": "Hypoplastic left heart S.",
+          "deRow": 38,
+          "or": 1.51,
+          "lo": 1.23,
+          "hi": 1.86,
+          "xl_paf": 0.0979858022965281,
+          "xl_att": 27.4360246430279,
+          "xl_prev": 1.24347633916416
+        },
+        {
+          "label": "Coarctation of aorta",
+          "deRow": 40,
+          "or": 1.24,
+          "lo": 1.01,
+          "hi": 1.51,
+          "xl_paf": 0.0486338381916432,
+          "xl_att": 15.5628282213258,
+          "xl_prev": 0.74210197094912
+        },
+        {
+          "label": "Outflow tract defects",
+          "deRow": 41,
+          "or": 1.39,
+          "lo": 1.26,
+          "hi": 1.53,
+          "xl_paf": 0.0766986436703075,
+          "xl_att": 121.950843435789,
+          "xl_prev": 5.65154223870842
+        },
+        {
+          "label": "Conotruncal defects",
+          "deRow": 42,
+          "or": 1.22,
+          "lo": 1.07,
+          "hi": 1.4,
+          "xl_paf": 0.0447624324169421,
+          "xl_att": 33.1241999885371,
+          "xl_prev": 1.5856228279931
+        },
+        {
+          "label": "Cleft palate",
+          "deRow": 43,
+          "or": 1.22,
+          "lo": 1.09,
+          "hi": 1.35,
+          "xl_paf": 0.0447624324169421,
+          "xl_att": 27.3946086391686,
+          "xl_prev": 1.31135293342131
+        },
+        {
+          "label": "Cleft lip with or without palate",
+          "deRow": 44,
+          "or": 1.13,
+          "lo": 1.04,
+          "hi": 1.23,
+          "xl_paf": 0.0269439227782697,
+          "xl_att": 25.7853340988041,
+          "xl_prev": 1.2562211787233
+        },
+        {
+          "label": "Anorectal atresia",
+          "deRow": 45,
+          "or": 1.64,
+          "lo": 1.35,
+          "hi": 2,
+          "xl_paf": 0.119966206702337,
+          "xl_att": 35.0301323570825,
+          "xl_prev": 1.55068651182654
+        },
+        {
+          "label": "Asthma / Wheezing",
+          "deRow": 52,
+          "or": 1.49,
+          "lo": 1.22,
+          "hi": 1.83,
+          "xl_paf": 0.094506370147686,
+          "xl_att": 37802.5480590744,
+          "xl_prev": 1719.62409454358
+        },
+        {
+          "label": "Overweight / Obesity",
+          "deRow": 55,
+          "or": 3.06,
+          "lo": 2.68,
+          "hi": 3.49,
+          "xl_paf": 0.304966707905309,
+          "xl_att": 59742.97807865,
+          "xl_prev": 2108.31624997619
+        }
+      ],
+      "refs": ["Gestational diabetes:Torloni MR, Betrán AP, Horta BL, Nakamura MU, Atallah AN, Moron AF, Valente O. Prepregnancy BMI and the risk of gestational diabetes: a systematic review of the literature with meta-analysis. Obes Rev. 2009 Mar;10(2):194-203. doi: 10.1111/j.1467-789X.2008.00541.x. Epub 2008 Nov 24. Review. PubMed PMID: 19055539.", "Pre-eclampsiaWang Z, Wang P, Liu H, He X, Zhang J, Yan H, Xu D, Wang B. Maternal adiposity as an independent risk factor for pre-eclampsia: a meta-analysis of prospective cohort studies. Obes Rev. 2013 Jun;14(6):508-21. doi: 10.1111/obr.12025. Epub 2013 Mar 26. Review. PubMed PMID: 23530552.", "Maternal depression: Molyneaux E, Poston L, Ashurst-Williams S, Howard LM. Pre-pregnancy obesity and mental disorders during pregnancy and postpartum: A systematic review and meta-analysis. Pregnancy Hypertens. 2014 Jul;4(3):236. doi: 10.1016/j.preghy.2014.03.022. Epub 2014 Jul 9. PubMed PMID: 26104625", "Spontaneus abortion Boots C, Stephenson MD. Does obesity increase the risk of miscarriage in spontaneous conception: a systematic review. Semin Reprod Med. 2011 Nov;29(6):507-13. doi: 10.1055/s-0031-1293204. Epub 2011 Dec 8. Review. PubMed PMID: 22161463.", "Stillbirth: Flenady V, Koopmans L, Middleton P, Frøen JF, Smith GC, Gibbons K, Coory M, Gordon A, Ellwood D, McIntyre HD, Fretts R, Ezzati M. Major risk factors for stillbirth in high-income countries: a systematic review and meta-analysis. Lancet. 2011 Apr  6;377(9774):1331-40. doi: 10.1016/S0140-6736(10)62233-7. Review. PubMed PMID: 21496916.", "Infant death: Meehan S, Beck CR, Mair-Jenkins J, Leonardi-Bee J, Puleston R. Maternal obesity and infant mortality: a meta-analysis. Pediatrics. 2014 May;133(5):863-71. doi: 10.1542/peds.2013-1480. Epub 2014 Apr 7. PubMed PMID: 24709933.", "Large for gestational age: Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788.", "Macrosomia > 4,000 g and > 4,500 g : Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788.", "Neural tube defects:   Stothard KJ, Tennant PW, Bell R, Rankin J. Maternal overweight and obesity and the risk of congenital anomalies: a systematic review and meta-analysis. JAMA. 2009 Feb 11;301(6):636-50. doi: 10.1001/jama.2009.113. Review. PubMed PMID: 19211471.", "Hydrocephaly: Stothard KJ, Tennant PW, Bell R, Rankin J. Maternal overweight and obesity and the risk of congenital anomalies: a systematic review and meta-analysis. JAMA. 2009 Feb 11;301(6):636-50. doi: 10.1001/jama.2009.113. Review. PubMed PMID: 19211471.", "Cardiovascular defect, all: Cai GJ, Sun XX, Zhang L, Hong Q. Association between maternal body mass index and congenital heart defects in offspring: a systematic review. Am J Obstet Gynecol. 2014 Aug;211(2):91-117. doi: 10.1016/j.ajog.2014.03.028. Epub 2014 Mar 14. Review. PubMed PMID: 24631708.", "Cleft lip or palate: Blanco R, Colombo A, Suazo J. Maternal obesity is a risk factor for orofacial clefts: a meta-analysis. Br J Oral Maxillofac Surg. 2015 Jun 11. pii: S0266-4356(15)00199-0. doi: 10.1016/j.bjoms.2015.05.017. [Epub ahead of print] PubMed PMID: 26073906.", "Anorectal atresia: Zwink N, Jenetzky E, Brenner H. Parental risk factors and anorectal malformations: systematic review and meta-analysis. Orphanet J Rare Dis. 2011 May 17;6:25. doi: 10.1186/1750-1172-6-25. Review. PubMed PMID: 21586115; PubMed Central PMCID: PMC3121580.", "Asthma: Forno E, Young OM, Kumar R, Simhan H, Celedón JC. Maternal obesity in pregnancy, gestational weight gain, and risk of childhood asthma. Pediatrics. 2014 Aug;134(2):e535-46. doi: 10.1542/peds.2014-0439. Epub 2014 Jul 21. PubMed PMID: 25049351; PubMed Central PMCID: PMC4187236.", "Overweight / obesity: Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013 Apr 16;8(4):e61627. doi: 0.1371/journal.pone.0061627. Print 2013. Review. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788."]
+    }
+  ],
+  "faq": [
+    {
+      "q": "What is PEACE?",
+      "a": "PEACE is a tool to estimate the Population Attributable Fraction (PAF) of some common adverse pregnancy-related outcomes for selected risk factors."
+    },
+    {
+      "q": "What is the population attributable fraction?",
+      "a": "Let's assume that we know for sure that an exposure (e.g., smoking) causes a specific outcome (take low birth weight or cleft lip and palate). If you know how high the relative risk is (commonly estimated via a relative risk) and how common the exposure is, then you can calculate the fraction of cases due to that risk factor in your population. This fraction of cases is the population attributable fraction, or PAF."
+    },
+    {
+      "q": "So what can PEACE do for me?",
+      "a": "PEACE is a tool that customizes the whole calculation of population attributable fraction for your population -- a population with  a certain pattern of risk factor frequency and outcome frequency. You enter your population data (risk factor frequency and outcome frequency) and the tool calculates the number of cases estimated to be due to the exposures in your setting"
+    },
+    {
+      "q": "Why should I care?",
+      "a": "Good question. One reason is prevention. Knowing the burden of disease (cases due to the exposures) in your population provides you a tool for planning interventions. Of course, knowing the cases attributable to an exposure is only one part of strategizing about interventions -- but it is a very important one. A second reason is awareness: it is often the case that the effect of preventable exposure goes unnoticed because there is little or no awareness of the associated burden of disease -- smoking is a good example (see the worksheet) as is obesity, given their frequency in many countries and the wide range of adverse health conditions that they can cause. You can use these figures when talking to policy makers, clinicians, the public, and other stakeholders."
+    },
+    {
+      "q": "Fine, but I don't deal with birth defects: what is there in for me?",
+      "a": "Thanks for asking -- this is a really important point, and gets to the heart of preconception/women's health and its relevance to the next generations. Basically, many risk factors (and all those currently in this tool) have a range of adverse effects: on women, on the fetus (birth defects, intrauterine growth restriction, stillbirth, etc), and on children (infant mortality, asthma, etc). If you are passionate about most any health issue related to woman and child, you should find PEACE a useful tool in your work."
+    },
+    {
+      "q": "Ok, so how do I start?",
+      "a": "Start with the data entry dashboard. Because the tool customizes the estimates to your population, you will need to do some homework to understand the frequency of risk factors in your population, and the frequency of common outcomes (e.g., birth defects, low birth weight, etc). You enter this information in the data entry dashboard. If you do not have good local data, you can use estimates or the default values already in the dashboard, which come from the literature. You can change these at any time."
+    },
+    {
+      "q": "After inputting the population data, what next?",
+      "a": "Once you have put the inputs in the data entry dashboard (or accepted the default values), you can go directly to the individual worksheets (one for each of the risk factors). These worksheets provide you with a numerical and graphical summary of cases attributable to the risk factor.  There is also a 'select result dashboard', with select examples for the main adverse outcomes of selected exposures."
+    },
+    {
+      "q": "What is the modeling scenario section?",
+      "a": "The modeling scenario section (in the right section of each risk factor worksheet) gives you an opportunity to see the effect of reducing the exposure frequency. For example, you can see how many cases of orofacial clefts or stillbirth could be prevented if smoking rates were reduced by a certain percent (say 50%) after smoking cessation interventions. These are simple (frequentist) calculations, but compare closely to more complex (Bayesian) estimations from the literature."
+    },
+    {
+      "q": "How did you get at the relative risk estimates?",
+      "a": "We reviewed the literature for the best estimates. Where available we used data from the most recent and high quality metanalysis or systematic reviews (with high quality taking the precedence over recency). The source of these relative risk estimates is provided or can be requested from the authors. There are assumptions when you use these risk estimates, the main one being that the risk estimates from the literature is valid in your population -- this may or may not be true, but it is a reasonable estimate, at least until it is proven otherwise."
+    },
+    {
+      "q": "How did you compute the attributable fraction, and how accurate are the results?",
+      "a": "Great question. A reliable estimate of PAF requires that underlying assumptions are met (e.g., caual l relationship between exposure and outcome, no confounding) and absence of biases in general (more about this later.  The computation itself depends what data you have available (e.g., exposure rate in the population vs. among cases), and what you are trying to compute (single vs. multilevel exposure, one or multiple risk factors). Here we use population exposure frequencies, which are those more readily available in the literature and surveys. For this reason, we use the Levin formula for the computation. Note that the Levin formula is valid only in the absence of confounding and effect modification, so take that into consideration when interpreting the findings. If you have the data, consider using Miettinen formula or model-based standardization, for example.  There is ample literature on the topic. For a straightforward discussion see Khosravi et al, 2021 (Global Epidemiology :see references below), and for a review plus implementation package in R, see Ferguson and O'Connell 2024, Eur J Epidemiol: see full reference below)."
+    },
+    {
+      "q": "How much should I trust my estimates of risk factor prevalence in my country?",
+      "a": "You are probably the best judge of that. You have a few options. For example, you can try a range of risk factor estimates. Also, if you have a sense of the degree of under- or over-reporting of exposures in surveys, you can incorporate that in the 'bias' factor'  field on the data entry dashboard and the tool will correct the estimates by the bias factor. Also, as noted above, if you have the right data you can use the Miettinien formula or more sophisticated approaches (see references) to reduce the effect of bias and confonding."
+    },
+    {
+      "q": "How do I actually use this tool?",
+      "a": "The most important fields (typically, where you enter or modify data) have instructions as 'Comments'. You can see them by hovering with the cursor on the field. These fields are marked by a small triangle in the top right corner."
+    },
+    {
+      "q": "What if I have questions?",
+      "a": "If you have questions that are not addressed here or in the comment fields, you are welcome to email us at icbd@icbd.org. It may take us a little while to respond if we are away in meetings, but we will."
+    },
+    {
+      "q": "Who came up with this tool?",
+      "a": "We were helped by many comments and much feedback in the pilot phases, so feel free to tell us what you think and how we can make it better. The main developers of this tool are Pierpaolo Mastroiacovo, MD (International Center on Birth Defects, Rome, Italy) and Lorenzo Botto, MD (Division of Medical Genetics, University of Utah, USA). The faults of this version are entirely ours."
+    },
+    {
+      "q": "Can I use this tool for free?",
+      "a": "Absolutely -- we made this tool so it can be used freely and even developed further. We ask in return your comments and suggestions (and any technical improvement that you would like to show us), and perhaps an acknowledgement if you use this tool for reports or publications."
+    },
+    {
+      "q": "Will you be working on other risk factors?",
+      "a": "Yes, we are currently working on other risk factors, and we will be deploying new versions as we finalize each new section."
+    },
+    {
+      "q": "How can I support this effort?",
+      "a": "You can play a signifincant role. You can use it to improve awareness and prevention. You can give us feedback about how it worked for you, and how to make it better. You can share new studies or new data sources, so we can review and perhaps use them in future versions of the tool. Most importantly, disseminating awareness on the possibilities of prevention is the most significant way you can help our common journey to change and health."
+    },
+    {
+      "q": "References cited",
+      "a": "The references used to extract the relative risk estimates are listed below the tables for each risk factor.   | Here are selected references (chosen among many available) on Population Attributable Fraction: | 1. Ferguson J, O'Connell M. Estimating and displaying population attributable fractions using the R package: graphPAF. Eur J Epidemiol. 2024 Jul;39(7):715-742. doi: 10.1007/s10654-024-01129-1. Epub 2024 Jul 6. PMID: 38971917; PMCID: PMC11343908. | https://pubmed.ncbi.nlm.nih.gov/38971917/ | As the authors suggest, this paper can be used as both a review and guide to attributable fraction estimation and as a tutorial on how to use graphPAF for implementation in R. Highly recommended for both reasons. | 2. Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: Time to revise. Glob Epidemiol. 2021 Aug 28;3:100062. doi: 10.1016/j.gloepi.2021.100062. PMID: 37635714; PMCID: PMC10445975. | https://www.sciencedirect.com/science/article/pii/S259011332100016X?via%3Dihub | A less intensive but slightly provocative review of how PAF is taught in textbooks, highlighting common interpretations, assumptions, and shortcoming.  | 2.  |"
+    }
+  ]
+}

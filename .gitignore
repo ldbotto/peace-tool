@@ -1,0 +1,8 @@
+# Excel lock files, OS clutter
+~$*
+.DS_Store
+Thumbs.db
+# workbooks and papers stay out of the repo
+*.xlsx
+*.pdf
+*.docx
