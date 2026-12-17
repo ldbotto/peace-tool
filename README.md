@@ -6,7 +6,9 @@ PEACE estimates how many cases of adverse pregnancy, perinatal, child and congen
 
 ## Use it
 
-Open `peace_app.html` in any browser by double-clicking it. It needs no install and no internet connection, and can be emailed or shared as a single file.
+**Live app:** https://ldbotto.github.io/peace-tool/
+
+Or open `peace_app.html` in any browser by double-clicking it. It needs no install and no internet connection, and can be emailed or shared as a single file.
 
 - **Population inputs:** region, births, risk-factor prevalence with bias factor (real ÷ reported), and outcome prevalence per 10,000. Edits are kept in the browser and can be saved to or loaded from a JSON file.
 - **Results by risk factor:** PAF and attributable cases with 95% CIs, and a prevention-scenario slider showing the cases prevented. Congenital anomalies and other outcomes are shown separately. Results can be exported to CSV or printed.
