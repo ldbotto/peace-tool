@@ -64,6 +64,11 @@ td.num-in{width:120px} td.num-in input{padding:4px 6px}
 .slider-row input[type=range]{flex:1;min-width:200px;accent-color:var(--accent2)}
 .slider-row .val{font-weight:700;font-size:18px;min-width:54px;color:var(--accent2)}
 .warn{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:600;cursor:help}
+.upd{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:600;cursor:help}
+.guide{background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:13px}
+.guide ol{margin:4px 0 0;padding-left:20px} .guide li{margin:2px 0}
+.help{font-weight:400;color:var(--muted);font-size:12px;margin:2px 0 8px;line-height:1.4}
+td .help{margin:2px 0 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
@@ -118,6 +123,15 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <input type="file" id="file-load" accept=".json,application/json" hidden>
       <button class="btn" id="btn-reset">Reset all to defaults</button>
     </div>
+    <div class="guide">
+      <b>How to use PEACE</b>
+      <ol>
+        <li>Describe your population: its name and the number of births in the period you want to study (steps 1–2).</li>
+        <li>Enter how common each outcome is in your population (step 3) and how common each risk factor is among pregnant women (steps 4–5). Leave any value you don’t have at its default.</li>
+        <li>Open <b>Results by risk factor</b> to see how many cases each risk factor accounts for, and how many could be prevented if exposure fell.</li>
+      </ol>
+      <span class="muted">The defaults are an illustrative example: a fictional country with 1,000,000 births, using published prevalence figures. Replace them with local data wherever you can.</span>
+    </div>
   </div>
   <div class="grid2">
     <div>
@@ -125,23 +139,26 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <h2>Population</h2>
         <label class="field">1. Country or region
           <input type="text" id="in-region">
+          <span class="hint">The population you are describing: a country, region, state or city. It is used only to label results and downloads.</span>
         </label>
         <label class="field">2. Total births in time period
           <input type="number" id="in-births" min="0" step="1000">
-          <span class="hint">Denominator for all case counts.</span>
+          <span class="hint">All births (live births, plus stillbirths if your outcome data include them) in the period you want to study, usually one year. Sources: national vital statistics or birth registries. Case counts scale with this number.</span>
         </label>
       </div>
       <div class="panel">
         <h2>Risk factor prevalence</h2>
+        <p class="help">The percentage of pregnant women in your population with each exposure, defined as shown under its name. Good sources are national pregnancy or health surveys, birth certificate data, or published studies from your country. The defaults are suggested values for high-income countries (sources below).</p>
         <table>
           <thead><tr><th>Risk factor</th><th>4. Prevalence (%)</th><th title="Real / reported prevalence. Use values &gt; 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
         </table>
-        <p class="small muted">The bias factor (real ÷ reported) corrects survey prevalence for under- or over-reporting. If you are unsure, leave it at 1.</p>
+        <p class="small muted"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. If you are unsure, leave it at 1. Results use the adjusted prevalence.</p>
         <details><summary>Sources for default exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
       </div>
       <div class="panel">
         <h2>6. Notes</h2>
+        <p class="help">Record where your numbers came from and how reliable you think they are. Notes are saved with your inputs.</p>
         <textarea id="in-notes" rows="5" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
       </div>
     </div>
@@ -151,6 +168,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <span class="spacer"></span>
         <input type="search" id="out-filter" placeholder="Filter outcomes…" style="max-width:220px">
       </div>
+      <p class="help">How often each outcome occurs in your population, as cases per 10,000 births (for example, 1 in 1,000 = 10). For congenital anomalies, use birth defects registry or surveillance data and, where possible, count live births, stillbirths and terminations of pregnancy. A value of 0 leaves that outcome out of the results.</p>
       <div class="scroll"><table>
         <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th></th></tr></thead>
         <tbody id="out-inputs"></tbody>
@@ -173,6 +191,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <h2>Prevention scenario</h2>
+    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.</p>
     <div class="slider-row">
       <span>If an intervention reduces exposure by</span>
       <input type="range" id="red-slider" min="0" max="100" step="1">
@@ -245,8 +264,25 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 
 <script>
 /*__DATA__*/
+/*__UPDATES__*/
 (function(){
 "use strict";
+// ---------- post-workbook corrections (data/updates.json) ----------
+const CONTACT = UPDATES.contact || "";
+(function applyUpdates(){
+  const fix = t => (UPDATES.replaceText||[]).reduce((s,r)=>s.split(r.find).join(r.replace), String(t??""));
+  DATA.faq.forEach(f=>{ f.q=fix(f.q); f.a=fix(f.a); });
+  DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); });
+  DATA.outcomeRefs = DATA.outcomeRefs.map(fix);
+  (UPDATES.orUpdates||[]).forEach(u=>{
+    const R = DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
+    const row = R.rows.find(x=>x.label.trim().toLowerCase()===u.outcome.toLowerCase()); if(!row) return;
+    row.updated = {from:{or:row.or,lo:row.lo,hi:row.hi}, note:u.note||""};
+    Object.assign(row, {or:u.or, lo:u.lo, hi:u.hi});
+    if (u.ref){ const pre=u.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
+      if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
+  });
+})();
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -283,7 +319,10 @@ function merge(j){ // tolerate old / partial files
   for (const k in (j.outcomes||{})) if (k in d.outcomes && isFinite(j.outcomes[k])) d.outcomes[k]=+j.outcomes[k];
   for (const k in (j.rf||{})) if (d.rf[k]) Object.assign(d.rf[k], pickNum(j.rf[k],["prev","bias","reduction"]));
   for (const k in (j.ors||{})) if (d.ors[k] && Array.isArray(j.ors[k]) && j.ors[k].length===d.ors[k].length)
-    d.ors[k]=d.ors[k].map((x,i)=>Object.assign(x,pickNum(j.ors[k][i],["or","lo","hi"])));
+    d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(j.ors[k][i],["or","lo","hi"]), u=DATA.riskFactors.find(r=>r.id===k).rows[i].updated;
+      // a saved value equal to a superseded workbook value means "default", so take the corrected default
+      if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && Math.abs(v[q]-u.from[q])<1e-9) delete v[q]; });
+      return Object.assign(x,v); });
   if (d.rf[j.active]) d.active=j.active;
   if (j.metric==="att"||j.metric==="paf") d.metric=j.metric;
   return d;
@@ -326,10 +365,14 @@ $$("#tabs button").forEach(b=>b.onclick=()=>{
 });
 
 // ---------- inputs ----------
+const RF_HELP = {
+  smoking: "% of women who smoke before pregnancy or early in pregnancy.",
+  diabetes: "% of women with type 1 or type 2 diabetes diagnosed before pregnancy (not gestational diabetes).",
+  obesity: "% of women with pre-pregnancy body mass index of 30 kg/m² or more."};
 function buildInputs(){
   $("#in-region").value=S.region; $("#in-births").value=S.births; $("#in-notes").value=S.notes;
   $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>`<tr>
-     <td>${esc(r.label)}</td>
+     <td>${esc(r.label)}${RF_HELP[r.id]?`<div class="help">${esc(RF_HELP[r.id])}</div>`:""}</td>
      <td class="num-in"><input type="number" step="0.1" min="0" max="100" data-rf="${r.id}" data-k="prev"></td>
      <td class="num-in"><input type="number" step="0.05" min="0" data-rf="${r.id}" data-k="bias"></td>
      <td id="adj-${r.id}"></td></tr>`).join("");
@@ -490,9 +533,9 @@ function renderCompare(){
 // ---------- odds ratio editor ----------
 function renderORs(){
   const R = DATA.riskFactors.find(r=>r.id===S.active), ors=S.ors[S.active], d=DEF.ors[S.active];
-  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>Workbook default</th><th></th></tr></thead>
+  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th></th></tr></thead>
    <tbody>${R.rows.map((row,i)=>{ const o=ors[i], bad=!(o.lo<=o.or&&o.or<=o.hi);
-     return `<tr><td>${esc(outName[row.deRow])}${bad?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}</td>
+     return `<tr><td>${esc(outName[row.deRow])}${bad?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}</td>
      ${["or","lo","hi"].map(k=>`<td class="num-in"><input type="number" step="0.01" min="0" data-i="${i}" data-k="${k}" value="${+o[k].toFixed(4)}" class="${Math.abs(o[k]-d[i][k])>1e-9?"changed":""}"></td>`).join("")}
      <td class="muted">${fOR(d[i].or)} (${fOR(d[i].lo)}–${fOR(d[i].hi)})</td>
      <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default">↺</button></td></tr>`; }).join("")}</tbody>`;
@@ -519,11 +562,12 @@ const slug=s=>(s||"region").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_
 function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 
 // ---------- about ----------
-function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>'); }
+function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+  .replace(/\b([\w.+-]+@[\w-]+(?:\.[\w-]+)+)\b/g,'<a href="mailto:$1">$1</a>'); }
 function buildAbout(){
   $("#faq").innerHTML = DATA.faq.filter(f=>f.a).map(f=>`<dt>${esc(f.q)}</dt><dd>${f.a.split(/\s*\|\s*/).filter(Boolean).map(p=>`<p style="margin:4px 0">${linkify(p)}</p>`).join("")}</dd>`).join("");
 }
-function updateFoot(){ $("#foot").innerHTML = `PEACE · ${esc(S.region)} · Defaults from ${esc(DATA.source)} (P. Mastroiacovo, ICBD; L. Botto, University of Utah). Estimates assume causal, unconfounded associations.`; }
+function updateFoot(){ $("#foot").innerHTML = `PEACE · ${esc(S.region)} · Defaults from ${esc(DATA.source)} (P. Mastroiacovo, ICBD; L. Botto, University of Utah). Estimates assume causal, unconfounded associations.${CONTACT?` · Contact: <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:""}`; }
 
 function renderAll(){
   syncSegs();

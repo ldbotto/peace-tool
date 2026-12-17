@@ -21,21 +21,23 @@ Levin's formula, using population exposure prevalence *p* and the odds ratio as 
     attributable cases = PAF × prevalence × births / 10,000
     cases prevented    = expected cases × [PAF(p) − PAF(p × (1 − reduction))]
 
-The 95% limits apply the same formula to the odds-ratio confidence limits. The app's results match the workbook's formulas exactly for all 64 risk factor × outcome pairs.
+The 95% limits apply the same formula to the odds-ratio confidence limits. The app's results match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below).
 
 ## Repository layout
 
 | Path | What it is |
 |---|---|
 | `peace_app.html` | The built app (template + data). This is the file to share. |
-| `src/template.html` | App code and layout, with a `/*__DATA__*/` placeholder. |
+| `index.html` | Copy of the built app, served by GitHub Pages. |
+| `src/template.html` | App code and layout, with `/*__DATA__*/` and `/*__UPDATES__*/` placeholders. |
 | `data/peace_data.json` | Defaults extracted from the workbook: outcome prevalence, risk-factor prevalence, odds ratios and CIs, references, FAQ. |
+| `data/updates.json` | Corrections applied on top of the workbook data (see below). |
 | `scripts/build.sh` | Rebuilds the app, optionally re-extracting the data from a workbook first. |
 | `scripts/dump.R`, `scripts/extract.R` | Read the .xlsx (values and formulas) and write `peace_data.json`. |
 
 ## Rebuilding
 
-After editing `src/template.html` or `data/peace_data.json`:
+After editing `src/template.html` or anything in `data/`:
 
     bash scripts/build.sh
 
@@ -45,10 +47,16 @@ After updating the Excel workbook (same sheet layout):
 
 Re-extracting needs R with `xml2` and `jsonlite`.
 
-## Known data issues
+## Corrections to the workbook
 
-- Smoking → sudden infant death: the odds ratio (3.39) lies outside its own 95% CI (3.78–4.08) in the workbook. The app flags it as "check OR" and has not changed the values.
+`data/updates.json` holds changes made after extraction, so a rebuild from the workbook never undoes them. The app applies them when it loads:
+
+- **Contact address:** `centre@icbdsr.org` replaces the workbook's old address in the FAQ and footer.
+- **Smoking → sudden infant death:** the odds ratio is now 2.25 (95% CI 2.03–2.50), from Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. *Leg Med (Tokyo).* 2013;15(3):115–121. doi:10.1016/j.legalmed.2012.10.007. The workbook value (3.39, CI 3.78–4.08) lay outside its own CI. The row is marked "updated" in the odds-ratio tab.
+- **Obesity exposure note:** the source text said "prevalence of smoking" where it meant obesity.
+
+Inputs saved before this change that still hold the old sudden-infant-death values pick up the new defaults automatically.
 
 ## Credits
 
-PEACE was developed by Pierpaolo Mastroiacovo, MD (International Center on Birth Defects, Rome) and Lorenzo Botto, MD (University of Utah). Questions: icbd@icbd.org.
+PEACE was developed by Pierpaolo Mastroiacovo, MD (International Center on Birth Defects, Rome) and Lorenzo Botto, MD (University of Utah). Questions: centre@icbdsr.org.

@@ -1,0 +1,16 @@
+{
+  "contact": "centre@icbdsr.org",
+  "replaceText": [
+    {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
+    {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"}
+  ],
+  "orUpdates": [
+    {
+      "riskFactor": "smoking",
+      "outcome": "Sudden infant death",
+      "or": 2.25, "lo": 2.03, "hi": 2.50,
+      "ref": "Sudden infant death: Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. Leg Med (Tokyo). 2013;15(3):115-121. doi:10.1016/j.legalmed.2012.10.007. PubMed PMID: 23219585.",
+      "note": "Updated 2026: replaces the workbook value (OR 3.39, 95% CI 3.78–4.08; Mitchell & Milerad 2006), whose point estimate lay outside its own CI."
+    }
+  ]
+}
