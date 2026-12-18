@@ -87,7 +87,8 @@ td .help{margin:2px 0 0}
 .steps{padding-left:20px;margin:6px 0} .steps li{margin:6px 0;line-height:1.5}
 .readme{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
 .readme b{color:var(--ink)}
-.caution{display:inline-block;margin-top:4px;color:var(--warn);font-weight:600;font-size:12.5px}
+.caution{display:inline-block;margin-top:4px;color:var(--ink);font-weight:600;font-size:12.5px}
+.warn-ic{color:var(--warn)}
 .badge-common{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11px;font-weight:600;cursor:help}
 .limits{max-width:960px} .limits p,.limits li{line-height:1.6} .limits h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
 .limits ul{padding-left:20px} .limits li{margin:4px 0}
@@ -275,11 +276,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <button class="btn" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
-  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the share of all cases of an outcome that are due to the risk factor. The <b>attributable cases</b> are the same share as a number of babies in your population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates only.<br><span class="caution">⚠ Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
+  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the share of all cases of an outcome that are due to the risk factor. The <b>attributable cases</b> are the same share as a number of babies in your population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates only.<br><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <h2>Prevention scenario</h2>
-    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.<br><span class="caution">⚠ Best case: assumes women who stop being exposed have the risk of women never exposed.</span></p>
+    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.<br><span class="caution"><span class="warn-ic">⚠</span> Best case: assumes women who stop being exposed have the risk of women never exposed.</span></p>
     <div class="slider-row">
       <span>If an intervention reduces exposure by</span>
       <input type="range" id="red-slider" min="0" max="100" step="1">
@@ -323,7 +324,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <span class="spacer"></span>
       <button class="btn" id="btn-reset-or">Reset odds ratios for this risk factor</button>
     </div>
-    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br>⚠ They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</p>
+    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br><span class="caution"><span class="warn-ic">⚠</span> They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</span></p>
     <div class="scroll"><table id="or-table"></table></div>
   </div>
   <div class="panel">
