@@ -5,6 +5,7 @@
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
     {"find": "Weezing", "replace": "Wheezing"},
+    {"find": "Spontaneus", "replace": "Spontaneous"},
     {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"},
     {"find": "If you know how high the relative risk is (commonly estimated via a relative risk) and how common", "replace": "If you know how much the exposure raises the risk (the relative risk) and how common"},
     {"find": " -- smoking is a good example (see the worksheet) as is obesity", "replace": " -- smoking is a good example, as is obesity"},

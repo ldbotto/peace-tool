@@ -87,6 +87,12 @@ td .help{margin:2px 0 0}
 .steps{padding-left:20px;margin:6px 0} .steps li{margin:6px 0;line-height:1.5}
 .readme{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
 .readme b{color:var(--ink)}
+.caution{display:inline-block;margin-top:4px;color:var(--warn);font-weight:600;font-size:12.5px}
+.badge-common{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11px;font-weight:600;cursor:help}
+.limits{max-width:960px} .limits p,.limits li{line-height:1.6} .limits h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
+.limits ul{padding-left:20px} .limits li{margin:4px 0}
+.toc{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
+.quote{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 6px 6px 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
@@ -127,6 +133,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <button role="tab" data-tab="results">2 · Results by risk factor</button>
     <button role="tab" data-tab="compare">Compare risk factors</button>
     <button role="tab" data-tab="ors">Odds ratios &amp; sources</button>
+    <button role="tab" data-tab="limits">Interpreting the estimates</button>
     <button role="tab" data-tab="about">About &amp; FAQ</button>
   </nav>
 </header>
@@ -187,7 +194,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <li><b>Try a prevention scenario.</b> Lower the exposure and see how many cases could be avoided.</li>
       </ol>
       <h2 style="margin-top:14px">Keep in mind</h2>
-      <p class="muted">The estimates assume that the risk factor really causes the outcome and that published risks apply to your population. Treat the results as informed estimates, not exact counts. See About &amp; FAQ for details.</p>
+      <p class="muted">Results are informed estimates, not exact counts. They assume each risk factor causes the outcome. <a href="#" data-goto="limits">Interpreting the estimates</a> explains the limitations.</p>
     </div>
   </div>
 </section>
@@ -248,7 +255,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <span class="spacer"></span>
         <input type="search" id="out-filter" placeholder="Filter outcomes…" style="max-width:220px">
       </div>
-      <p class="help">How often each outcome occurs in your population, as cases per 10,000 births (for example, 1 in 1,000 = 10). For congenital anomalies, use birth defects registry or surveillance data and, where possible, count live births, stillbirths and terminations of pregnancy. A value of 0 leaves that outcome out of the results.</p>
+      <p class="help">How often each outcome occurs in your population, as cases per 10,000 births (for example, 1 in 1,000 = 10). For congenital anomalies, use birth defects registry or surveillance data and, where possible, count live births, stillbirths and terminations of pregnancy. A value of 0 leaves that outcome out of the results. Outcomes not counted per birth (e.g. infertility, miscarriage) give rough counts only.</p>
       <div class="scroll"><table>
         <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th></th></tr></thead>
         <tbody id="out-inputs"></tbody>
@@ -268,11 +275,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <button class="btn" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
-  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the share of all cases of an outcome that are due to the risk factor. The <b>attributable cases</b> are the same share as a number of babies in your population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates.</div>
+  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the share of all cases of an outcome that are due to the risk factor. The <b>attributable cases</b> are the same share as a number of babies in your population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates only.<br><span class="caution">⚠ Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <h2>Prevention scenario</h2>
-    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.</p>
+    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.<br><span class="caution">⚠ Best case: assumes women who stop being exposed have the risk of women never exposed.</span></p>
     <div class="slider-row">
       <span>If an intervention reduces exposure by</span>
       <input type="range" id="red-slider" min="0" max="100" step="1">
@@ -295,7 +302,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   <div class="panel">
     <h2>Detailed results</h2>
     <div class="scroll"><table id="res-table"></table></div>
-    <p class="small muted">Attributable cases are estimated with Levin’s formula from population exposure prevalence and published odds ratios, treated as relative risks. 95% limits plug the odds-ratio confidence limits into the same formula, so they reflect uncertainty in the odds ratio only, not in prevalence inputs.</p>
+    <p class="small muted"><span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Subtotals (e.g. cardiovascular defects) include other rows. Method: Levin’s formula with odds ratios as relative risks.</p>
   </div>
 </section>
 
@@ -316,12 +323,79 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       <span class="spacer"></span>
       <button class="btn" id="btn-reset-or">Reset odds ratios for this risk factor</button>
     </div>
-    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.</p>
+    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br>⚠ They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</p>
     <div class="scroll"><table id="or-table"></table></div>
   </div>
   <div class="panel">
     <h2>References for odds ratios</h2>
     <ol class="refs" id="or-refs"></ol>
+  </div>
+</section>
+
+<!-- ============ LIMITATIONS ============ -->
+<section class="tab" id="tab-limits" data-print="no">
+  <div class="panel limits">
+    <h2>Interpreting the estimates: assumptions and limitations</h2>
+    <p>PEACE uses the standard counterfactual definition. The attributable fraction is the proportion of cases that would not have occurred had the exposure been absent, all else being equal. Attributable cases apply that proportion to the expected number of cases. The estimates are only as valid as the assumptions below. When those assumptions fail, the estimates are more often too high than too low.</p>
+    <nav class="toc" id="limits-toc"></nav>
+
+    <h3 id="lim-causal">1. Causal interpretation</h3>
+    <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by factors that travel with the exposure, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
+
+    <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
+    <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in most meta-analyses, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardisation is better still when individual-level data are available.</p>
+
+    <h3 id="lim-or">3. Odds ratios used as relative risks</h3>
+    <p>The odds ratio approximates the relative risk only when the outcome is rare, below about 10%. For common outcomes the odds ratio lies further from 1 than the relative risk, so the attributable fraction is overestimated. The table below shows this for the outcomes in PEACE that affect 10% or more, with your current inputs. The relative risk is approximated with the Zhang–Yu correction, RR ≈ OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR), where P<sub>0</sub> is the risk among the unexposed, estimated from the outcome prevalence. This correction is itself approximate, and less reliable with adjusted odds ratios, so treat it as an indication of the size of the bias. Congenital anomalies are rare, so their estimates are not affected.</p>
+    <div class="scroll" style="max-height:none"><table id="or-rr-table"></table></div>
+
+    <h3 id="lim-exp">4. Exposure prevalence</h3>
+    <ul>
+      <li><b>Definition and timing.</b> The prevalence should describe the same exposure as the studies behind the odds ratios. Most smoking estimates refer to smoking <i>during</i> pregnancy. Prevalence before pregnancy is higher because many women quit, so using it inflates the results. Diabetes means type 1 or type 2 diabetes diagnosed before pregnancy. Obesity means body mass index ≥ 30 before pregnancy.</li>
+      <li><b>Misreporting.</b> Self-reported smoking and weight tend to be under-reported. The bias factor corrects the prevalence but not misclassification within the studies that produced the odds ratios.</li>
+      <li><b>Dose.</b> Each exposure is treated as present or absent. If the intensity of exposure in your population (for example, cigarettes per day or degree of obesity) differs from that in the published studies, the true effect will differ.</li>
+    </ul>
+
+    <h3 id="lim-out">5. Outcome data</h3>
+    <ul>
+      <li><b>Ascertainment.</b> Outcome prevalence depends on how completely cases are found. Registries that miss terminations of pregnancy, stillbirths or conditions diagnosed after the newborn period, such as some heart defects, will undercount attributable cases. The attributable fraction itself is not affected.</li>
+      <li><b>Denominators.</b> All outcomes are entered per 10,000 births. Some are not naturally measured per birth: infertility per couple, spontaneous abortion per pregnancy, maternal depression per woman, childhood conditions at a given age. Their case counts are approximate.</li>
+    </ul>
+
+    <h3 id="lim-transport">6. Applicability of the published odds ratios</h3>
+    <p>The odds ratios are pooled estimates from meta-analyses. They carry the limitations of the underlying studies: differing definitions of exposure and outcome, heterogeneity between studies, publication bias, and populations that may differ from yours in baseline risk, co-exposures and health care. Where a better or more local estimate exists, replace the default on the Odds ratios &amp; sources tab.</p>
+
+    <h3 id="lim-ci">7. Uncertainty ranges</h3>
+    <p>The 95% ranges come from putting the odds ratio’s confidence limits into the same formula. They are not formal confidence intervals for the attributable fraction. They ignore sampling error and bias in exposure prevalence, outcome prevalence and the number of births, so the true uncertainty is wider. Formal intervals can be obtained with the delta method or bootstrapping, for example with the graphPAF package in R.</p>
+
+    <h3 id="lim-add">8. Overlap: results cannot be added</h3>
+    <ul>
+      <li><b>Across risk factors.</b> Attributable fractions for different exposures overlap, because a case can be attributable to more than one exposure (for example, a woman who smokes and has obesity). Their sum overstates the joint effect and can exceed 100%. Combining them correctly requires joint exposure data or strong assumptions about independence and interaction.</li>
+      <li><b>Across outcomes.</b> Some outcomes are subtotals of others (for example, cardiovascular defects include septal defects), and one child can have several outcomes. Cases should not be summed down the list.</li>
+    </ul>
+
+    <h3 id="lim-prev">9. The prevention scenario</h3>
+    <ul>
+      <li><b>Reversibility.</b> The scenario assumes that women who stop being exposed immediately take on the risk of women never exposed. This is an upper limit.</li>
+      <li><b>Timing.</b> Most congenital anomalies arise in the first weeks of pregnancy, often before pregnancy is recognised. Change must happen before conception to affect them.</li>
+      <li><b>Diabetes.</b> Few women can stop having pre-gestational diabetes. The realistic intervention is good blood-sugar control before and during early pregnancy, which lowers but does not remove the excess risk. Read the diabetes scenario as the maximum gain, not as an expected effect.</li>
+      <li><b>Uniform reduction.</b> The reduction is applied evenly. Real programmes may reach lighter or heavier exposure first.</li>
+    </ul>
+
+    <h3 id="lim-small">10. Small numbers</h3>
+    <p>Attributable and prevented cases are expected values, so they may include fractions of a case. For rare conditions in small populations, the number seen in a given year varies widely by chance. For example, when 3 cases are expected, anywhere from 0 to about 7 may occur.</p>
+
+    <h3 id="lim-report">Reporting PEACE results</h3>
+    <p>State the assumptions with the numbers, for example:</p>
+    <p class="quote">“Assuming a causal effect and using published odds ratios, an estimated <i>N</i> cases of <i>outcome</i> each year in <i>population</i> (range <i>L</i>–<i>U</i>, reflecting uncertainty in the odds ratio only) may be attributable to <i>exposure</i>.”</p>
+    <p>Report the exposure definition, the data sources and the year. Say whether the outcome is common enough for the odds ratio to overstate the risk.</p>
+
+    <h3>References</h3>
+    <ol class="refs">
+      <li>Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062.</li>
+      <li>Ferguson J, O’Connell M. Estimating and displaying population attributable fractions using the R package graphPAF. Eur J Epidemiol. 2024;39(7):715–742. doi:10.1007/s10654-024-01129-1.</li>
+      <li>Zhang J, Yu KF. What’s the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. JAMA. 1998;280(19):1690–1691. doi:10.1001/jama.280.19.1690.</li>
+    </ol>
   </div>
 </section>
 
@@ -332,7 +406,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <p>For each outcome, PEACE computes the population attributable fraction (PAF) with Levin’s formula, using the exposure prevalence <i>p</i> in the population and the relative risk (approximated by the odds ratio):</p>
     <p class="formula">PAF = p (RR − 1) / [1 + p (RR − 1)]</p>
     <p>Expected cases = outcome prevalence × births ÷ 10,000. Attributable cases = PAF × expected cases. In the prevention scenario, exposure falls to <i>p′ = p × (1 − reduction)</i>. Cases prevented = expected cases × [PAF(p) − PAF(p′)].</p>
-    <p class="muted">Levin’s formula assumes a causal effect, no confounding and no effect modification. Treat estimates as approximate, especially when odds ratios come from case-control data on common outcomes.</p>
+    <p class="muted">Levin’s formula assumes a causal effect, no confounding and no effect modification. See <a href="#" data-goto="limits">Interpreting the estimates</a>.</p>
   </div>
   <div class="panel faq">
     <h2>Frequently asked questions</h2>
@@ -1372,6 +1446,7 @@ const UPDATES = {
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
     {"find": "Weezing", "replace": "Wheezing"},
+    {"find": "Spontaneus", "replace": "Spontaneous"},
     {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"},
     {"find": "If you know how high the relative risk is (commonly estimated via a relative risk) and how common", "replace": "If you know how much the exposure raises the risk (the relative risk) and how common"},
     {"find": " -- smoking is a good example (see the worksheet) as is obesity", "replace": " -- smoking is a good example, as is obesity"},
@@ -1475,10 +1550,11 @@ function pickNum(o,keys){ const r={}; keys.forEach(k=>{ if(o && isFinite(o[k]) &
 let saveT; function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{localStorage.setItem(STORE, JSON.stringify(S));}catch(e){} },150); }
 
 // ---------- math ----------
+const COMMON10K = 1000; // outcomes affecting 10% or more: odds ratio no longer approximates relative risk
 const paf = (p,rr)=> { const a=p*(rr-1); return a/(1+a); };
 function compute(rfId){
   const R = DATA.riskFactors.find(r=>r.id===rfId), st=S.rf[rfId];
-  const p = (st.prev*st.bias)/100, red = st.reduction/100, p2 = p*(1-red);
+  const p = Math.min(1, (st.prev*st.bias)/100), red = st.reduction/100, p2 = p*(1-red); // capped at 100%
   const rows = R.rows.map((row,i)=>{
     const o = S.ors[rfId][i], prev10k = S.outcomes[row.deRow];
     const K = prev10k*S.births/10000;
@@ -1488,7 +1564,7 @@ function compute(rfId){
     const bad = !(o.lo<=o.or && o.or<=o.hi);
     return {name:outName[row.deRow], deRow:row.deRow, prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
       paf:f, pafLo:Math.min(fl,fh), pafHi:Math.max(fl,fh), att:f*K, attLo:Math.min(fl,fh)*K, attHi:Math.max(fl,fh)*K,
-      paf2:g, remaining:g*K, prevented, prevLo:Math.min(pl,ph), prevHi:Math.max(pl,ph), bad};
+      paf2:g, remaining:g*K, prevented, prevLo:Math.min(pl,ph), prevHi:Math.max(pl,ph), bad, common: prev10k>=COMMON10K};
   });
   return {R, p, p2, red, rows};
 }
@@ -1507,11 +1583,25 @@ $$("#tabs button").forEach(b=>b.onclick=()=>{
   $$("section.tab").forEach(s=>s.classList.toggle("active", s.id==="tab-"+b.dataset.tab));
   renderAll();
 });
-$$("[data-goto]").forEach(b=>b.onclick=()=>{ $(`#tabs button[data-tab="${b.dataset.goto}"]`).click(); scrollTo(0,0); });
+$$("[data-goto]").forEach(b=>b.onclick=e=>{ e.preventDefault(); $(`#tabs button[data-tab="${b.dataset.goto}"]`).click(); scrollTo(0,0); });
+
+// ---------- limitations tab ----------
+function renderLimits(){
+  if (!$("#limits-toc").innerHTML)
+    $("#limits-toc").innerHTML = $$("#tab-limits h3[id]").map(h=>`<a href="#${h.id}">${esc(h.textContent.replace(/^\d+\.\s*/,""))}</a>`).join("");
+  const rows=[];
+  DATA.riskFactors.forEach(R=>{ const C=compute(R.id);
+    C.rows.filter(r=>r.common).forEach(r=>{
+      // Zhang–Yu: RR ≈ OR/(1−P0+P0·OR); P0 (risk in unexposed) backed out from overall prevalence
+      const P=r.prev10k/10000, P0=P/(1+C.p*(r.or-1)), rr=r.or/(1-P0+P0*r.or);
+      rows.push(`<tr><td>${esc(R.name.trim())}</td><td>${esc(r.name)}</td><td>${(P*100).toFixed(0)}%</td><td>${fOR(r.or)}</td><td>${fOR(rr)}</td><td>${fP(r.paf)}</td><td>${fP(paf(C.p,rr))}</td></tr>`); }); });
+  $("#or-rr-table").innerHTML = `<thead><tr><th>Risk factor</th><th>Outcome</th><th>Outcome prevalence</th><th>Odds ratio</th><th>Approx. relative risk</th><th>Attributable fraction (odds ratio)</th><th>Attributable fraction (relative risk)</th></tr></thead>
+    <tbody>${rows.join("") || `<tr><td colspan="7">No outcome currently affects 10% or more.</td></tr>`}</tbody>`;
+}
 
 // ---------- inputs ----------
 const RF_HELP = {
-  smoking: "% of women who smoke before pregnancy or early in pregnancy.",
+  smoking: "% of women who smoke during pregnancy, the exposure used in most published studies. The default is smoking before or early in pregnancy.",
   diabetes: "% of women with type 1 or type 2 diabetes diagnosed before pregnancy (not gestational diabetes).",
   obesity: "% of women with pre-pregnancy body mass index of 30 kg/m² or more."};
 function buildInputs(){
@@ -1535,7 +1625,7 @@ function syncInputs(){
   $$("#rf-inputs input").forEach(i=>{ const v=S.rf[i.dataset.rf][i.dataset.k]; i.value=+v.toFixed(6);
      i.classList.toggle("changed", Math.abs(v-DEF.rf[i.dataset.rf][i.dataset.k])>1e-9); });
   DATA.riskFactors.forEach(r=>{ const st=S.rf[r.id], adj=st.prev*st.bias;
-     $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%.">&gt;100%</span>`:""); });
+     $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out]; i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
 }
@@ -1599,13 +1689,13 @@ function renderResults(){
   $("#chart-title").textContent = S.metric==="paf" ? `Share of cases due to ${rfn} (attributable fraction)` : `Number of cases due to ${rfn} (attributable cases)`;
   $("#chart-legend").innerHTML = `<span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>Current exposure (with 95% CI)</span>
      <span><i style="width:10px;height:10px;border-radius:50%;border:2px solid var(--accent2)"></i>After ${st.reduction}% reduction in exposure (orange segment = prevented)</span>
-     <span>Each group has its own scale.</span>`;
+     <span>Each group has its own scale.</span>${C.rows.some(r=>r.common)?"<span>* Common outcome (10% or more): estimate likely too high.</span>":""}`;
   drawChart(C);
   const T = $("#res-table");
   T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)</th><th>Expected cases</th>
       <th>PAF (95% CI)</th><th>Attributable cases (95% CI)</th><th style="color:var(--accent2)">Cases prevented (95% CI)</th><th>Remaining attributable</th></tr></thead>
     <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="8">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
-      <td>${esc(r.name)}${warnBadge(r)}</td><td>${fN(r.prev10k)}</td>
+      <td>${esc(r.name)}${warnBadge(r)}${r.common?` <span class="badge-common" title="Common outcome (10% or more): the odds ratio overstates the risk, so this estimate is likely too high.">common</span>`:""}</td><td>${fN(r.prev10k)}</td>
       <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
       <td>${fN(r.K)}</td>
       <td><b>${fP(r.paf)}</b> <span class="ci">(${fP(r.pafLo)}–${fP(r.pafHi)})</span></td>
@@ -1640,7 +1730,7 @@ function drawChart(C){
     G.rows.forEach((r,i)=>{
       const y=top+i*rowH+rowH/2, idx=rows.push(r)-1;
       if(i%2===0) s+=`<rect x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="var(--soft)" opacity=".55"/>`;
-      s+=`<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="12.5">${esc(trunc(r.name,34))}${r.bad?" ⚠":""}</text>`;
+      s+=`<text x="${L-10}" y="${y+4}" text-anchor="end" font-size="12.5">${esc(trunc(r.name,34))}${r.bad?" ⚠":""}${r.common?" *":""}</text>`;
       s+=`<line x1="${x(lo(r))}" x2="${x(hi(r))}" y1="${y}" y2="${y}" stroke="var(--accent)" stroke-width="2" opacity=".55"/>`;
       s+=`<line x1="${x(lo(r))}" x2="${x(lo(r))}" y1="${y-4}" y2="${y+4}" stroke="var(--accent)" opacity=".55"/>`;
       s+=`<line x1="${x(hi(r))}" x2="${x(hi(r))}" y1="${y-4}" y2="${y+4}" stroke="var(--accent)" opacity=".55"/>`;
@@ -1730,6 +1820,7 @@ function renderAll(){
   if(tab==="results") renderResults();
   if(tab==="compare") renderCompare();
   if(tab==="ors") renderORs();
+  if(tab==="limits") renderLimits();
   updateFoot();
 }
 window.addEventListener("resize",()=>{ if($("#tab-results").classList.contains("active")) drawChart(compute(S.active)); });
