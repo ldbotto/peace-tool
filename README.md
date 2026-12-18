@@ -65,3 +65,9 @@ Inputs saved before this change that still hold the old sudden-infant-death valu
 ## Credits
 
 PEACE · International Center on Birth Defects (ICBD), ICBDSR ([www.icbdsr.org](https://www.icbdsr.org)) · Lorenzo Botto, MD and Pierpaolo Mastroiacovo, MD, ICBD and University of Utah Pediatrics. Questions: centre@icbdsr.org.
+
+## How to cite
+
+Botto LD, Mastroiacovo P. PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere [web application]. International Center on Birth Defects (ICBD), ICBDSR; 2027. Available at: https://ldbotto.github.io/peace-tool/. Accessed *date*.
+
+https://ldbotto.github.io/peace-tool/ is the official version of PEACE. Copies hosted elsewhere may have been changed.
