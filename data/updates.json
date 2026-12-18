@@ -1,7 +1,7 @@
 {
   "contact": "centre@icbdsr.org",
   "defaults": {"region": "", "reduction": 0},
-  "combinedOutcomes": ["All major congenital malformations", "Neural tube defects", "Cardiovascular defect", "Outflow tract defects", "Conotruncal defects", "Asthma / Wheezing", "Overweight / Obesity"],
+  "combinedOutcomes": ["All major congenital malformations"],
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
     {"find": "Weezing", "replace": "Wheezing"},

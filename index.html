@@ -1368,7 +1368,7 @@ const DATA = {
 const UPDATES = {
   "contact": "centre@icbdsr.org",
   "defaults": {"region": "", "reduction": 0},
-  "combinedOutcomes": ["All major congenital malformations", "Neural tube defects", "Cardiovascular defect", "Outflow tract defects", "Conotruncal defects", "Asthma / Wheezing", "Overweight / Obesity"],
+  "combinedOutcomes": ["All major congenital malformations"],
   "replaceText": [
     {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
     {"find": "Weezing", "replace": "Wheezing"},
@@ -1579,6 +1579,7 @@ function renderResults(){
   const rfLow = esc(C.R.name.trim().toLowerCase());
   // combined categories (sums of other listed outcomes) are left out of the summary boxes
   const combined = new Set((UPDATES.combinedOutcomes||[]).map(s=>s.trim().toLowerCase()));
+  const leftOut = C.rows.filter(r=>combined.has(r.name.trim().toLowerCase()));
   const groups = byGroup(C.rows.filter(r=>!combined.has(r.name.trim().toLowerCase())));
   const grpKpis = groups.map(({g,rows})=>{
     const top = [...rows].sort((a,b)=>b.paf-a.paf)[0], topAtt = [...rows].sort((a,b)=>b.att-a.att)[0];
@@ -1592,7 +1593,7 @@ function renderResults(){
     <div class="kpi"><div class="k">${esc(C.R.name.trim())} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%</div></div>
     <div class="kpi"><div class="k">Outcomes assessed</div><div class="v">${C.rows.length}</div></div>
     <div class="kpi-groups">${grpKpis}</div>
-    <div class="kpi-foot small muted">These boxes name single conditions. Combined categories such as all major congenital malformations are left out here but shown in the chart and table below.</div>`;
+    ${leftOut.length?`<div class="kpi-foot small muted">The overall total (${esc(leftOut.map(r=>r.name.trim().toLowerCase()).join(", "))}) is left out of these boxes but shown in the chart and table below.</div>`:""}`;
 
   const rfn = C.R.name.trim().toLowerCase();
   $("#chart-title").textContent = S.metric==="paf" ? `Share of cases due to ${rfn} (attributable fraction)` : `Number of cases due to ${rfn} (attributable cases)`;
