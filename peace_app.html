@@ -256,7 +256,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
         <span class="spacer"></span>
         <input type="search" id="out-filter" placeholder="Filter outcomes…" style="max-width:220px">
       </div>
-      <p class="help">How often each outcome occurs in your population, as cases per 10,000 births (for example, 1 in 1,000 = 10). For congenital anomalies, use birth defects registry or surveillance data and, where possible, count live births, stillbirths and terminations of pregnancy. A value of 0 leaves that outcome out of the results. Outcomes not counted per birth (e.g. infertility, miscarriage) give rough counts only.</p>
+      <p class="help">Cases per 10,000 births (1 in 1,000 = 10). For anomalies, include stillbirths and terminations where possible. Enter 0 to leave an outcome out.</p>
       <div class="scroll"><table>
         <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th></th></tr></thead>
         <tbody id="out-inputs"></tbody>
@@ -1607,9 +1607,9 @@ function renderLimits(){
 
 // ---------- inputs ----------
 const RF_HELP = {
-  smoking: "% of women who smoke during pregnancy, the exposure used in most published studies. The default is smoking before or early in pregnancy.",
-  diabetes: "% of women with type 1 or type 2 diabetes diagnosed before pregnancy (not gestational diabetes).",
-  obesity: "% of women with pre-pregnancy body mass index of 30 kg/m² or more."};
+  smoking: "During pregnancy.",
+  diabetes: "Diagnosed before pregnancy.",
+  obesity: "Before pregnancy."};
 function buildInputs(){
   $("#in-region").value=S.region; $("#in-births").value=S.births; $("#in-notes").value=S.notes;
   $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>`<tr>
@@ -1818,7 +1818,7 @@ function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1"
 function buildAbout(){
   $("#faq").innerHTML = DATA.faq.filter(f=>f.a).map(f=>`<dt>${esc(f.q)}</dt><dd>${f.a.split(/\s*\|\s*/).filter(Boolean).map(p=>`<p style="margin:4px 0">${linkify(p)}</p>`).join("")}</dd>`).join("");
 }
-function updateFoot(){ $("#foot").innerHTML = `PEACE · International Center on Birth Defects (ICBD), ICBDSR (<a href="https://www.icbdsr.org" target="_blank" rel="noopener">www.icbdsr.org</a>) · Lorenzo Botto and Pierpaolo Mastroiacovo, ICBD and University of Utah Pediatrics${CONTACT?` · Contact: <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:""}<br><span class="small">Estimates assume causal, unconfounded associations.</span>`; }
+function updateFoot(){ $("#foot").innerHTML = `PEACE · International Center on Birth Defects (ICBD), ICBDSR (<a href="https://www.icbdsr.org" target="_blank" rel="noopener">www.icbdsr.org</a>) · Lorenzo Botto and Pierpaolo Mastroiacovo, ICBD and University of Utah Pediatrics${CONTACT?` · Contact: <a href="mailto:${esc(CONTACT)}">${esc(CONTACT)}</a>`:""}`; }
 
 function renderAll(){
   syncSegs();
