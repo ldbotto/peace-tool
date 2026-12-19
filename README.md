@@ -13,6 +13,7 @@ Or open `peace_app.html` in any browser by double-clicking it. It needs no insta
 - **Population inputs:** region, births, risk-factor prevalence with bias factor (real ÷ reported), and outcome prevalence per 10,000. Edits are kept in the browser and can be saved to or loaded from a JSON file.
 - **Results by risk factor:** PAF and attributable cases with 95% CIs, and a prevention-scenario slider showing the cases prevented. Congenital anomalies and other outcomes are shown separately. Results can be exported to CSV or printed.
 - **Compare risk factors:** attributable cases and PAF side by side.
+- **Explore the formulas:** a sandbox for seeing how exposure prevalence, relative risk and outcome frequency drive the attributable fraction. It compares Levin's formula, Levin's formula with the odds ratio converted to a relative risk (Zhang–Yu), Miettinen's case-based formula and the potential impact fraction, with the working shown step by step. It has an icon array of 100 cases, a PAF-by-prevalence chart, a clickable PAF map, worked example scenarios, and an illustration of why PAFs for several risk factors cannot be added. It does not change the population inputs.
 - **Odds ratios & sources:** odds ratios and 95% CIs are editable, and the meta-analysis references are listed.
 
 ## Method
@@ -21,9 +22,10 @@ Levin's formula, using population exposure prevalence *p* and the odds ratio as 
 
     PAF = p(RR − 1) / [1 + p(RR − 1)]
     attributable cases = PAF × prevalence × births / 10,000
-    cases prevented    = expected cases × [PAF(p) − PAF(p × (1 − reduction))]
+    PIF                = (p − p′)(RR − 1) / [1 + p(RR − 1)],  p′ = p × (1 − reduction)
+    cases prevented    = PIF × expected cases
 
-The 95% limits apply the same formula to the odds-ratio confidence limits. The app's results match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below).
+The 95% limits apply the same formula to the odds-ratio confidence limits. Attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
 
 ## Repository layout
 
@@ -53,6 +55,11 @@ Re-extracting needs R with `xml2` and `jsonlite`.
 
 `data/updates.json` holds changes made after extraction, so a rebuild from the workbook never undoes them. The app applies them when it loads:
 
+- **Cases prevented:** the workbook computed cases prevented as expected cases × [PAF(p) − PAF(p′)]. That understates the cases avoided by a factor of 1 / [1 + p′(RR − 1)]: little for weak or rare exposures, more for strong common ones. The app now uses the potential impact fraction above, so a proportional reduction in exposure prevents the same proportion of attributable cases.
+- **Diabetes odds ratios:** three values were the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al. 2010, 2012), not a comparison of women with and without diabetes, so they did not fit Levin's formula. Replaced with: all major congenital anomalies RR 1.99 (1.82–2.17), Zhang TN et al. *PLoS Med* 2022;19(2):e1003900, doi:10.1371/journal.pmed.1003900; preterm birth OR 3.46 (3.06–3.91) and perinatal death OR 2.94 (2.18–3.98), Gazis D et al. *J Clin Med* 2025;14(13):4789, doi:10.3390/jcm14134789.
+- **Default exposure prevalence:** now from United States birth-certificate data. Smoking at any time during pregnancy 4.6% (2021; NCHS Data Brief 458), replacing 27.2%, which measured smoking before pregnancy. Pre-gestational diabetes 0.9% (2016; Deputy et al. *MMWR* 2018;67:1201–7), replacing 2.7%, which described all women aged 18–44. Obesity before pregnancy 29.0% (2019; NCHS Data Brief 392), replacing 21.3% (2009).
+- **Outcomes:** infertility and spontaneous abortion are left out, because they mostly occur without a birth. Ectopic pregnancy shows the attributable fraction only. The child outcomes of smoking and obesity are renamed "Child overweight", "Child obesity" and "Child overweight or obesity".
+- **Display:** estimated case counts are rounded to 2 significant figures (the CSV keeps full precision), and each odds ratio shows its source (first author, year). Diabetes → stillbirth and the obesity → heart-defect subtypes have no source in the workbook and are marked "not specified".
 - **Contact address:** `centre@icbdsr.org` replaces the workbook's old address in the FAQ and footer.
 - **Smoking → sudden infant death:** the odds ratio is now 2.25 (95% CI 2.03–2.50), from Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. *Leg Med (Tokyo).* 2013;15(3):115–121. doi:10.1016/j.legalmed.2012.10.007. The workbook value (3.39, CI 3.78–4.08) lay outside its own CI. The row is marked "updated" in the odds-ratio tab.
 - **Obesity exposure note:** the source text said "prevalence of smoking" where it meant obesity.
@@ -60,7 +67,7 @@ Re-extracting needs R with `xml2` and `jsonlite`.
 - **FAQ:** answers that described the Excel workbook (worksheets, dashboards, cell comments) now describe the web app.
 - **Defaults:** the region starts blank (the workbook used a fictional "Republic of Loa"), and the prevention scenario starts at a 0% reduction for every risk factor.
 
-Inputs saved before this change that still hold the old sudden-infant-death values pick up the new defaults automatically.
+Inputs saved before these changes that still hold the old default odds ratios or exposure prevalences pick up the new defaults automatically. Edited odds ratios in older saved files still load, matched to the right outcomes.
 
 ## Credits
 
