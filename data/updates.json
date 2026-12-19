@@ -1,21 +1,73 @@
 {
   "contact": "centre@icbdsr.org",
-  "defaults": {"region": "", "reduction": 0},
-  "combinedOutcomes": ["All major congenital malformations"],
+  "defaults": {
+    "region": "",
+    "reduction": 0
+  },
+  "combinedOutcomes": [
+    "All major congenital malformations"
+  ],
   "replaceText": [
-    {"find": "icbd@icbd.org", "replace": "centre@icbdsr.org"},
-    {"find": "Weezing", "replace": "Wheezing"},
-    {"find": "Spontaneus", "replace": "Spontaneous"},
-    {"find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy", "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"},
-    {"find": "If you know how high the relative risk is (commonly estimated via a relative risk) and how common", "replace": "If you know how much the exposure raises the risk (the relative risk) and how common"},
-    {"find": " -- smoking is a good example (see the worksheet) as is obesity", "replace": " -- smoking is a good example, as is obesity"},
-    {"find": "caual l relationship", "replace": "causal relationship"},
-    {"find": "(more about this later.", "replace": "(more about this later)."},
-    {"find": "Miettinien", "replace": "Miettinen"},
-    {"find": "confonding", "replace": "confounding"},
-    {"find": "metanalysis", "replace": "meta-analysis"},
-    {"find": "a population with  a certain", "replace": "a population with a certain"},
-    {"find": "'bias' factor'  field on the data entry dashboard", "replace": "'bias factor' field on the Population inputs tab"}
+    {
+      "find": "icbd@icbd.org",
+      "replace": "centre@icbdsr.org"
+    },
+    {
+      "find": "Weezing",
+      "replace": "Wheezing"
+    },
+    {
+      "find": "Spontaneus",
+      "replace": "Spontaneous"
+    },
+    {
+      "find": "Obesity: Enter reference of prevalence of smoking pre-pregnancy",
+      "replace": "Obesity: Enter reference of prevalence of obesity pre-pregnancy"
+    },
+    {
+      "find": "If you know how high the relative risk is (commonly estimated via a relative risk) and how common",
+      "replace": "If you know how much the exposure raises the risk (the relative risk) and how common"
+    },
+    {
+      "find": " -- smoking is a good example (see the worksheet) as is obesity",
+      "replace": " -- smoking is a good example, as is obesity"
+    },
+    {
+      "find": "caual l relationship",
+      "replace": "causal relationship"
+    },
+    {
+      "find": "(more about this later.",
+      "replace": "(more about this later)."
+    },
+    {
+      "find": "Miettinien",
+      "replace": "Miettinen"
+    },
+    {
+      "find": "confonding",
+      "replace": "confounding"
+    },
+    {
+      "find": "metanalysis",
+      "replace": "meta-analysis"
+    },
+    {
+      "find": "a population with  a certain",
+      "replace": "a population with a certain"
+    },
+    {
+      "find": "'bias' factor'  field on the data entry dashboard",
+      "replace": "'bias factor' field on the Population inputs tab"
+    },
+    {
+      "find": "Obesity: Riedel C",
+      "replace": "Child overweight and obesity: Riedel C"
+    },
+    {
+      "find": "Overweight / obesity: Yu Z",
+      "replace": "Child overweight or obesity: Yu Z"
+    }
   ],
   "faqAnswers": {
     "Ok, so how do I start?": "Start with the Population inputs tab. Because the tool tailors the estimates to your population, you will need some homework: how common each risk factor is among pregnant women, and how common each outcome is (for example, birth defects or low birth weight). If you do not have good local data, keep the default values, which come from the literature. You can change them at any time.",
@@ -27,9 +79,145 @@
     {
       "riskFactor": "smoking",
       "outcome": "Sudden infant death",
-      "or": 2.25, "lo": 2.03, "hi": 2.50,
+      "or": 2.25,
+      "lo": 2.03,
+      "hi": 2.5,
       "ref": "Sudden infant death: Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. Leg Med (Tokyo). 2013;15(3):115-121. doi:10.1016/j.legalmed.2012.10.007. PubMed PMID: 23219585.",
       "note": "Updated 2026: replaces the workbook value (OR 3.39, 95% CI 3.78–4.08; Mitchell & Milerad 2006), whose point estimate lay outside its own CI."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "All major congenital anomalies",
+      "or": 1.99,
+      "lo": 1.82,
+      "hi": 2.17,
+      "ref": "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Preterm birth",
+      "or": 3.46,
+      "lo": 3.06,
+      "hi": 3.91,
+      "ref": "Preterm birth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178.",
+      "note": "Updated 2026: replaces 1.43 (1.11–1.82). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Perinatal death",
+      "or": 2.94,
+      "lo": 2.18,
+      "hi": 3.98,
+      "ref": "Perinatal death: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178.",
+      "note": "Updated 2026: replaces 2.94 (1.33–6.67). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
     }
-  ]
+  ],
+  "excludeOutcomes": [
+    "Infertility",
+    "Spontaneous abortion"
+  ],
+  "countsNotShown": {
+    "outcomes": [
+      "Ectopic pregnancy"
+    ],
+    "note": "Measured per pregnancy, not per birth, so only the attributable fraction is shown."
+  },
+  "renameOutcomes": {
+    "55": "Child overweight or obesity",
+    "56": "Child overweight",
+    "57": "Child obesity"
+  },
+  "rfDefaults": [
+    {
+      "riskFactor": "smoking",
+      "prev": 4.6,
+      "from": 27.2,
+      "help": "At any time during pregnancy.",
+      "exposureRef": "Smoking at any time during pregnancy: 4.6% of women giving birth in the United States in 2021 (birth certificates, National Vital Statistics System). Martin JA, Osterman MJK, Driscoll AK. Declines in cigarette smoking during pregnancy in the United States, 2016–2021. NCHS Data Brief. 2023;(458):1-8. PubMed PMID: 36723453. https://www.cdc.gov/nchs/products/databriefs/db458.htm. Replaces the workbook default (27.2%), which measured smoking before pregnancy."
+    },
+    {
+      "riskFactor": "diabetes",
+      "prev": 0.9,
+      "from": 2.7,
+      "help": "Type 1 or 2, diagnosed before pregnancy.",
+      "exposureRef": "Pre-gestational diabetes: 0.9% of women with a live birth in the United States in 2016 (birth certificates). Deputy NP, Kim SY, Conrey EJ, Bullard KM. Prevalence and changes in preexisting diabetes and gestational diabetes among women who had a live birth — United States, 2012–2016. MMWR Morb Mortal Wkly Rep. 2018;67(43):1201-1207. doi:10.15585/mmwr.mm6743a2. Replaces the workbook default (2.7%), which described all women aged 18–44 ever diagnosed with diabetes."
+    },
+    {
+      "riskFactor": "obesity",
+      "prev": 29.0,
+      "from": 21.3,
+      "help": "Body mass index ≥ 30 before pregnancy.",
+      "exposureRef": "Obesity before pregnancy (BMI ≥ 30): 29.0% of women giving birth in the United States in 2019 (birth certificates). Driscoll AK, Gregory ECW. Increases in prepregnancy obesity: United States, 2016–2019. NCHS Data Brief. 2020;(392):1-8. https://www.cdc.gov/nchs/products/databriefs/db392.htm. Replaces the workbook default (21.3%, 2009)."
+    }
+  ],
+  "orSources": {
+    "smoking": {
+      "9": "Castles 1999",
+      "10": "Faiz 2003",
+      "11": "Ananth 1999",
+      "17": "Marufu 2015",
+      "20": "Shah 2000",
+      "30": "Hackshaw 2011",
+      "31": "Lee 2013",
+      "34": "Lee 2013",
+      "35": "Lee 2013",
+      "39": "Lee 2013",
+      "43": "Little 2004",
+      "44": "Little 2004",
+      "45": "Hackshaw 2011",
+      "46": "Zhang L 2015",
+      "47": "Hackshaw 2011",
+      "48": "Hackshaw 2011",
+      "49": "Hackshaw 2011",
+      "50": "Hackshaw 2011",
+      "51": "Zhang K 2013",
+      "53": "Silvestri 2015",
+      "54": "Silvestri 2015",
+      "56": "Riedel 2014",
+      "57": "Riedel 2014",
+      "58": "Yan 2015",
+      "59": "Antonopoulos 2011"
+    },
+    "diabetes": {
+      "13": "Duckitt 2005",
+      "17": "not specified in workbook",
+      "18": "Gazis 2025",
+      "20": "Gazis 2025",
+      "25": "Zhang TN 2022",
+      "31": "Simeone 2015",
+      "32": "Simeone 2015",
+      "35": "Simeone 2015",
+      "36": "Simeone 2015",
+      "38": "Simeone 2015",
+      "40": "Simeone 2015"
+    },
+    "obesity": {
+      "12": "Torloni 2009",
+      "13": "Wang 2013",
+      "14": "Molyneaux 2014",
+      "15": "Molyneaux 2014",
+      "17": "Flenady 2011",
+      "19": "Meehan 2014",
+      "22": "Yu 2013",
+      "23": "Yu 2013",
+      "24": "Yu 2013",
+      "26": "Stothard 2009",
+      "27": "Stothard 2009",
+      "28": "Stothard 2009",
+      "29": "Stothard 2009",
+      "31": "Cai 2014",
+      "34": "not specified in workbook",
+      "36": "not specified in workbook",
+      "38": "not specified in workbook",
+      "40": "not specified in workbook",
+      "41": "not specified in workbook",
+      "42": "not specified in workbook",
+      "43": "Blanco 2015",
+      "44": "Blanco 2015",
+      "45": "Zwink 2011",
+      "52": "Forno 2014",
+      "55": "Yu 2013"
+    }
+  }
 }
