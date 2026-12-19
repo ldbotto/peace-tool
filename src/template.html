@@ -96,6 +96,7 @@ td .help{margin:2px 0 0}
 .quote{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 6px 6px 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
+td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
 details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-weight:600}
 .refs li{margin-bottom:6px;font-size:13px}
@@ -112,6 +113,51 @@ tr.grp:hover td{background:var(--accent-soft)}
 .formula{font-family:Cambria,Georgia,serif;font-size:16px;background:var(--soft);padding:8px 12px;border-radius:6px;display:inline-block}
 .tooltip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:6px 9px;border-radius:6px;font-size:12px;opacity:0;transition:opacity .1s;z-index:10;max-width:320px}
 footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
+/* explorer */
+.xp-lead{font-size:15px;line-height:1.55;max-width:900px;margin:0 0 12px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--panel);color:var(--ink);cursor:pointer}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.explain{border-left:4px solid var(--accent2);background:var(--soft);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:12px;line-height:1.5}
+.explain:empty{display:none}
+.xp-grid{display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:16px;align-items:start}
+@media (max-width:960px){.xp-grid{grid-template-columns:1fr}}
+.xp-ctrl{position:sticky;top:8px}
+@media (max-width:960px){.xp-ctrl{position:static}}
+.xp-row{margin:0 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.xp-row:last-child{border-bottom:0;margin-bottom:0}
+.xp-lab{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:600;font-size:13px;margin-bottom:4px}
+.xp-lab input[type=number]{width:84px;padding:3px 6px}
+.xp-ctrl input[type=range]{width:100%;accent-color:var(--accent)}
+.xp-ctrl input[type=range]:disabled{opacity:.35}
+.xp-ctrl input.xp-orange{accent-color:var(--accent2)}
+.xp-load{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.xp-load select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:150px}
+select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.seg-sm button{padding:3px 10px;font-size:12.5px}
+.xp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
+.xp-card{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:10px 14px;cursor:pointer;box-shadow:var(--shadow)}
+.xp-card:hover{border-color:var(--accent)}
+.xp-card[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:-1px}
+.xp-card .k{font-size:12px;color:var(--muted);font-weight:600}
+.xp-card .v{font-size:26px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
+.xp-card .d{font-size:12px;color:var(--muted);line-height:1.35}
+.xp-card.orange{border-top-color:var(--accent2)} .xp-card.orange .v{color:var(--accent2)}
+.xp-card.na .v{color:var(--muted);font-size:18px}
+.work{line-height:1.6} .work .formula{display:block;margin:8px 0;overflow-x:auto}
+.work .step{font-family:Cambria,Georgia,serif;font-size:15px;margin:2px 0 2px 14px}
+.work .when{background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin-top:10px;font-size:13px}
+.xp-vis{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:16px}
+@media (max-width:1100px){.xp-vis{grid-template-columns:1fr}}
+.dots svg circle{transition:fill .35s ease}
+.xp-svg svg{display:block;width:100%;height:auto;cursor:crosshair}
+.xp-svg text{font-size:11px}
+.joint-bars{display:grid;grid-template-columns:minmax(170px,auto) 1fr 70px;gap:6px 10px;align-items:center;margin-top:12px;font-size:13px}
+.joint-bars .bar{height:16px;border-radius:3px;background:var(--accent);transition:width .3s}
+.joint-bars .bar.sum{background:repeating-linear-gradient(45deg,var(--muted),var(--muted) 4px,transparent 4px,transparent 8px);border:1px solid var(--muted)}
+.joint-bars .bar.joint{background:var(--accent2)}
+.joint-bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 @media print{
   header nav,.toolbar,.no-print{display:none!important}
   section.tab{display:block!important;page-break-after:always}
@@ -133,6 +179,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <button role="tab" data-tab="inputs" aria-selected="false">1 · Population inputs</button>
     <button role="tab" data-tab="results">2 · Results by risk factor</button>
     <button role="tab" data-tab="compare">Compare risk factors</button>
+    <button role="tab" data-tab="explore">Explore the formulas</button>
     <button role="tab" data-tab="ors">Odds ratios &amp; sources</button>
     <button role="tab" data-tab="limits">Interpreting the estimates</button>
     <button role="tab" data-tab="about">About &amp; FAQ</button>
@@ -236,7 +283,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
       </div>
       <div class="panel">
         <h2>Risk factor prevalence</h2>
-        <p class="help">The percentage of pregnant women in your population with each exposure, defined as shown under its name. Good sources are national pregnancy or health surveys, birth certificate data, or published studies from your country. The defaults are suggested values for high-income countries (sources below).</p>
+        <p class="help">The percentage of pregnant women in your population with each exposure, defined as shown under its name. Good sources are national pregnancy or health surveys, birth certificate data, or published studies from your country. The defaults are illustrative values from United States birth-certificate data, 2016–2021 (sources below). Replace them with local data where you can.</p>
         <table>
           <thead><tr><th>Risk factor</th><th>4. Prevalence (%)</th><th title="Real / reported prevalence. Use values &gt; 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
@@ -303,7 +350,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
   <div class="panel">
     <h2>Detailed results</h2>
     <div class="scroll"><table id="res-table"></table></div>
-    <p class="small muted"><span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Subtotals (e.g. cardiovascular defects) include other rows. Method: Levin’s formula with odds ratios as relative risks.</p>
+    <p class="small muted"><span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Subtotals (e.g. cardiovascular defects) include other rows. Ectopic pregnancy is measured per pregnancy, not per birth, so only its attributable fraction is shown. Case counts are rounded to 2 significant figures; the CSV download has full precision. Method: Levin’s formula with odds ratios as relative risks; cases prevented use the potential impact fraction (see About &amp; FAQ).</p>
   </div>
 </section>
 
@@ -313,6 +360,105 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add estimates across risk factors: they overlap, because many women have more than one exposure.</p>
     <div class="scroll" style="max-height:none"><table id="cmp-table"></table></div>
+  </div>
+</section>
+
+<!-- ============ EXPLORE ============ -->
+<section class="tab" id="tab-explore" data-print="no">
+  <div class="panel">
+    <h2>Explore how the attributable fraction behaves</h2>
+    <p class="xp-lead">Move the sliders and watch how the attributable fraction responds to how common the exposure is and how strongly it is associated with the outcome. Compare four standard formulas side by side. This page is a sandbox: nothing here changes your population inputs or results.</p>
+    <div class="chips" id="xp-scen" aria-label="Example scenarios"></div>
+    <div class="explain" id="xp-explain" aria-live="polite"></div>
+  </div>
+
+  <div class="xp-grid">
+    <div class="panel xp-ctrl">
+      <h2>Inputs</h2>
+      <div class="xp-load">
+        <label class="small muted" for="xp-rf">Start from a PEACE estimate</label>
+        <div class="toolbar">
+          <select id="xp-rf"></select><select id="xp-out"></select>
+          <button class="btn tiny" id="xp-load">Load</button>
+        </div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-lab"><span>Exposure prevalence, <i>p</i></span><span><input type="number" id="xp-p-n" min="0" max="100" step="0.1"> %</span></div>
+        <input type="range" id="xp-p" min="0" max="100" step="0.1">
+        <div class="help">Share of the population (here, pregnant women) who are exposed.</div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-lab"><span>Effect measure</span>
+          <span class="seg seg-sm" id="xp-meas"><button data-v="rr">Relative risk</button><button data-v="or">Odds ratio</button></span></div>
+        <div class="xp-lab"><span id="xp-r-lab">Relative risk, <i>RR</i></span><span><input type="number" id="xp-r-n" min="0.1" max="50" step="0.01"></span></div>
+        <input type="range" id="xp-r" min="-1" max="1.5" step="0.005">
+        <div class="help">Logarithmic scale, 0.1 to 30. Values below 1 mean the exposure is associated with fewer cases.</div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-lab"><span>Outcome frequency, <i>P</i></span><span><input type="number" id="xp-P-n" min="0.01" max="5000" step="any"> /10,000</span></div>
+        <input type="range" id="xp-P" min="-2" max="3.699" step="0.01">
+        <div class="help">Cases per 10,000 births, all women. Needed to correct an odds ratio and to turn shares into numbers of cases.</div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-lab"><span>Exposure among cases, <i>p<sub>c</sub></i></span>
+          <span class="seg seg-sm" id="xp-pcm"><button data-v="auto">Derived</button><button data-v="set">Set</button></span></div>
+        <div class="xp-lab"><span class="small muted" id="xp-pc-note"></span><span><input type="number" id="xp-pc-n" min="0" max="100" step="0.1"> %</span></div>
+        <input type="range" id="xp-pc" min="0" max="100" step="0.1">
+        <div class="help">Used by Miettinen’s formula. “Derived” computes it from <i>p</i> and <i>RR</i>, which holds when there is no confounding. Set it yourself to see what happens when the relative risk has been adjusted for confounders.</div>
+      </div>
+      <div class="xp-row">
+        <div class="xp-lab"><span>Reduction in exposure</span><span><input type="number" id="xp-red-n" min="0" max="100" step="1"> %</span></div>
+        <input type="range" id="xp-red" min="0" max="100" step="1" class="xp-orange">
+        <div class="help">For the potential impact fraction: exposure falls from <i>p</i> to <i>p</i> × (1 − reduction).</div>
+      </div>
+    </div>
+
+    <div>
+      <div class="xp-cards" id="xp-cards"></div>
+      <div class="panel">
+        <div class="toolbar">
+          <h2 style="margin:0">How it is calculated</h2><span class="spacer"></span>
+          <span class="seg seg-sm" id="xp-wtabs"></span>
+        </div>
+        <div class="work" id="xp-work"></div>
+      </div>
+      <div class="xp-vis">
+        <div class="panel">
+          <h2>Every 100 cases</h2>
+          <div id="xp-dots" class="dots"></div>
+          <div class="legend" id="xp-dots-leg"></div>
+          <p class="small" id="xp-dots-cap"></p>
+        </div>
+        <div class="panel">
+          <div class="toolbar"><h2 style="margin:0">Attributable fraction by exposure prevalence</h2></div>
+          <div id="xp-curve" class="xp-svg"></div>
+          <p class="small muted">Each curve is one relative risk. The dot is your scenario. Click the chart to set <i>p</i>.</p>
+        </div>
+      </div>
+      <div class="panel">
+        <div class="toolbar"><h2 style="margin:0">The attributable-fraction map</h2><span class="spacer"></span><span class="small muted">Click anywhere to move there</span></div>
+        <div id="xp-map" class="xp-svg"></div>
+        <p class="small muted">Colour shows the attributable fraction (Levin’s formula) for every combination of exposure prevalence (horizontal, logarithmic) and relative risk (vertical, logarithmic). Points on the same contour line give the same attributable fraction: a rare, strong exposure can account for as many cases as a common, weak one.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Several risk factors and one outcome</h2>
+    <p class="help">Attributable fractions for different exposures overlap, so they cannot simply be added. If the exposures were independent and their effects multiplied without interaction, the joint attributable fraction would be 1 − (1 − PAF<sub>1</sub>)(1 − PAF<sub>2</sub>)… Real exposures, such as obesity and diabetes, are usually correlated, so treat this as an illustration, not an estimate. The values use your current PEACE inputs.</p>
+    <div class="toolbar"><label class="small muted" for="xp-joint-out">Outcome</label><select id="xp-joint-out"></select></div>
+    <div id="xp-joint"></div>
+  </div>
+
+  <div class="panel limits">
+    <h2>References for the formulas</h2>
+    <ol class="refs">
+      <li>Levin ML. The occurrence of lung cancer in man. Acta Unio Int Contra Cancrum. 1953;9(3):531–541.</li>
+      <li>Miettinen OS. Proportion of disease caused or prevented by a given exposure, trait or intervention. Am J Epidemiol. 1974;99(5):325–332. doi:10.1093/oxfordjournals.aje.a121617.</li>
+      <li>Rockhill B, Newman B, Weinberg C. Use and misuse of population attributable fractions. Am J Public Health. 1998;88(1):15–19. doi:10.2105/ajph.88.1.15.</li>
+      <li>Zhang J, Yu KF. What’s the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. JAMA. 1998;280(19):1690–1691. doi:10.1001/jama.280.19.1690.</li>
+      <li>Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062.</li>
+    </ol>
   </div>
 </section>
 
@@ -360,7 +506,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <h3 id="lim-out">5. Outcome data</h3>
     <ul>
       <li><b>Ascertainment.</b> Outcome prevalence depends on how completely cases are found. Registries that miss terminations of pregnancy, stillbirths or conditions diagnosed after the newborn period, such as some heart defects, will undercount attributable cases. The attributable fraction itself is not affected.</li>
-      <li><b>Denominators.</b> All outcomes are entered per 10,000 births. Some are not naturally measured per birth: infertility per couple, spontaneous abortion per pregnancy, maternal depression per woman, childhood conditions at a given age. Their case counts are approximate.</li>
+      <li><b>Denominators.</b> All outcomes are entered per 10,000 births. Infertility and spontaneous abortion are not included, because they mostly occur without a birth. Ectopic pregnancy is measured per pregnancy, so PEACE shows only its attributable fraction. Some other outcomes are not naturally measured per birth either (maternal depression per woman, childhood conditions at a given age), so their case counts are approximate.</li>
     </ul>
 
     <h3 id="lim-transport">6. Applicability of the published odds ratios</h3>
@@ -411,7 +557,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
     <h2>Method</h2>
     <p>For each outcome, PEACE computes the population attributable fraction (PAF) with Levin’s formula, using the exposure prevalence <i>p</i> in the population and the relative risk (approximated by the odds ratio):</p>
     <p class="formula">PAF = p (RR − 1) / [1 + p (RR − 1)]</p>
-    <p>Expected cases = outcome prevalence × births ÷ 10,000. Attributable cases = PAF × expected cases. In the prevention scenario, exposure falls to <i>p′ = p × (1 − reduction)</i>. Cases prevented = expected cases × [PAF(p) − PAF(p′)].</p>
+    <p>Expected cases = outcome prevalence × births ÷ 10,000. Attributable cases = PAF × expected cases. In the prevention scenario, exposure falls to <i>p′ = p × (1 − reduction)</i>, and the share of current cases avoided is the potential impact fraction:</p>
+    <p class="formula">PIF = (p − p′)(RR − 1) / [1 + p (RR − 1)]</p>
+    <p>Cases prevented = PIF × expected cases. Remaining attributable cases = attributable cases − cases prevented. (Versions before December 2026 used PAF(p) − PAF(p′), which understates the cases prevented, most for strong risk factors.)</p>
     <p class="muted">Levin’s formula assumes a causal effect, no confounding and no effect modification. See <a href="#" data-goto="limits">Interpreting the estimates</a>.</p>
   </div>
   <div class="panel faq">
@@ -440,6 +588,28 @@ const CONTACT = UPDATES.contact || "";
     const k=Object.keys(UPDATES.faqAnswers||{}).find(q=>q.trim()===f.q.trim()); if (k) f.a=UPDATES.faqAnswers[k]; });
   DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); r.rows.forEach(x=>x.label=fix(x.label)); });
   DATA.outcomes.forEach(o=>o.name=fix(o.name));
+  // renamed outcomes (by data-entry row)
+  const RN = UPDATES.renameOutcomes||{};
+  DATA.outcomes.forEach(o=>{ if (RN[o.row]) o.name=RN[o.row]; });
+  DATA.riskFactors.forEach(r=>r.rows.forEach(x=>{ if (RN[x.deRow]) x.label=RN[x.deRow]; }));
+  // outcomes left out of every display; rows keep their original index so saved odds ratios still line up
+  const low = s=>String(s).trim().toLowerCase();
+  const exNames = (UPDATES.excludeOutcomes||[]).map(low);
+  const exRows = new Set(DATA.outcomes.filter(o=>exNames.includes(low(o.name))).map(o=>o.row));
+  const refHead = s=>low(String(s).split(/[:]/)[0]);
+  const exRef = s=>exNames.some(n=>refHead(s).endsWith(n) || low(s).startsWith(n));
+  DATA.outcomes = DATA.outcomes.filter(o=>!exRows.has(o.row));
+  DATA.riskFactors.forEach(r=>{ r.nOrig=r.rows.length; r.rows.forEach((x,i)=>x._i=i);
+    r.rows = r.rows.filter(x=>!exRows.has(x.deRow)); r.refs = r.refs.filter(x=>!exRef(x)); });
+  DATA.outcomeRefs = DATA.outcomeRefs.filter(x=>!exRef(x));
+  // outcomes not measured per birth: attributable fraction only
+  const noCount = ((UPDATES.countsNotShown||{}).outcomes||[]).map(low);
+  DATA.outcomes.forEach(o=>{ if (noCount.includes(low(o.name))) o.pafOnly=true; });
+  // source (first author, year) of each odds ratio
+  DATA.riskFactors.forEach(r=>r.rows.forEach(x=>x.source=((UPDATES.orSources||{})[r.id]||{})[x.deRow]||""));
+  // corrected default exposure prevalence
+  (UPDATES.rfDefaults||[]).forEach(u=>{ const R=DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
+    R.prevFrom=u.from; R.prev=u.prev/100; if(u.help) R.help=u.help; if(u.exposureRef) R.exposureRef=u.exposureRef; });
   const D = UPDATES.defaults||{};
   if ("region" in D) DATA.region = D.region;
   if ("reduction" in D) DATA.riskFactors.forEach(r=>r.reduction = D.reduction);
@@ -487,12 +657,18 @@ function merge(j){ // tolerate old / partial files
   if (isFinite(j.births)) d.births=+j.births;
   if (typeof j.notes==="string") d.notes=j.notes;
   for (const k in (j.outcomes||{})) if (k in d.outcomes && isFinite(j.outcomes[k])) d.outcomes[k]=+j.outcomes[k];
-  for (const k in (j.rf||{})) if (d.rf[k]) Object.assign(d.rf[k], pickNum(j.rf[k],["prev","bias","reduction"]));
-  for (const k in (j.ors||{})) if (d.ors[k] && Array.isArray(j.ors[k]) && j.ors[k].length===d.ors[k].length)
-    d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(j.ors[k][i],["or","lo","hi"]), u=DATA.riskFactors.find(r=>r.id===k).rows[i].updated;
+  for (const k in (j.rf||{})) if (d.rf[k]) { const v=pickNum(j.rf[k],["prev","bias","reduction"]), R=DATA.riskFactors.find(r=>r.id===k);
+    // a saved prevalence equal to a superseded default means "default", so take the corrected default
+    if (R.prevFrom!==undefined && v.prev!==undefined && Math.abs(v.prev-R.prevFrom)<1e-9) delete v.prev;
+    Object.assign(d.rf[k], v); }
+  for (const k in (j.ors||{})) { const R=DATA.riskFactors.find(r=>r.id===k); if (!R || !Array.isArray(j.ors[k])) continue;
+    // files saved before outcomes were left out hold one entry per original row
+    const src = j.ors[k].length===R.rows.length ? j.ors[k] : j.ors[k].length===R.nOrig ? R.rows.map(x=>j.ors[k][x._i]) : null;
+    if (!src) continue;
+    d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(src[i],["or","lo","hi"]), u=R.rows[i].updated;
       // a saved value equal to a superseded workbook value means "default", so take the corrected default
       if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && Math.abs(v[q]-u.from[q])<1e-9) delete v[q]; });
-      return Object.assign(x,v); });
+      return Object.assign(x,v); }); }
   if (d.rf[j.active]) d.active=j.active;
   if (j.metric==="att"||j.metric==="paf") d.metric=j.metric;
   return d;
@@ -503,6 +679,10 @@ let saveT; function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{loca
 // ---------- math ----------
 const COMMON10K = 1000; // outcomes affecting 10% or more: odds ratio no longer approximates relative risk
 const paf = (p,rr)=> { const a=p*(rr-1); return a/(1+a); };
+// Potential impact fraction: share of current cases avoided when exposure falls from p to p2
+// (cases are proportional to 1 + p(RR − 1), so the drop is (p − p2)(RR − 1) / [1 + p(RR − 1)])
+const pif = (p,p2,rr)=> (p-p2)*(rr-1)/(1+p*(rr-1));
+const pafOnly = new Set(DATA.outcomes.filter(o=>o.pafOnly).map(o=>o.row));
 function compute(rfId){
   const R = DATA.riskFactors.find(r=>r.id===rfId), st=S.rf[rfId];
   const p = Math.min(1, (st.prev*st.bias)/100), red = st.reduction/100, p2 = p*(1-red); // capped at 100%
@@ -510,12 +690,12 @@ function compute(rfId){
     const o = S.ors[rfId][i], prev10k = S.outcomes[row.deRow];
     const K = prev10k*S.births/10000;
     const f = paf(p,o.or), fl = paf(p,o.lo), fh = paf(p,o.hi);
-    const g = paf(p2,o.or), gl = paf(p2,o.lo), gh = paf(p2,o.hi);
-    const prevented = K*(f-g), pl = K*(fl-gl), ph = K*(fh-gh);
+    const q = pif(p,p2,o.or), ql = pif(p,p2,o.lo), qh = pif(p,p2,o.hi);
     const bad = !(o.lo<=o.or && o.or<=o.hi);
-    return {name:outName[row.deRow], deRow:row.deRow, prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
+    return {name:outName[row.deRow], deRow:row.deRow, source:row.source, pafOnly:pafOnly.has(row.deRow), prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
       paf:f, pafLo:Math.min(fl,fh), pafHi:Math.max(fl,fh), att:f*K, attLo:Math.min(fl,fh)*K, attHi:Math.max(fl,fh)*K,
-      paf2:g, remaining:g*K, prevented, prevLo:Math.min(pl,ph), prevHi:Math.max(pl,ph), bad, common: prev10k>=COMMON10K};
+      pif:q, pifLo:Math.min(ql,qh), pifHi:Math.max(ql,qh),
+      paf2:f-q, remaining:(f-q)*K, prevented:q*K, prevLo:Math.min(ql,qh)*K, prevHi:Math.max(ql,qh)*K, bad, common: prev10k>=COMMON10K};
   });
   return {R, p, p2, red, rows};
 }
@@ -524,6 +704,9 @@ function compute(rfId){
 const nf0 = new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
 function fN(x){ if(!isFinite(x)) return "–"; const a=Math.abs(x);
   if(a>=10) return nf0.format(x); if(a>=1) return x.toFixed(1); if(a===0) return "0"; return x.toFixed(2); }
+// Estimated case counts: 2 significant figures (the inputs do not support more precision); the CSV keeps full precision
+const nf2 = new Intl.NumberFormat(undefined,{maximumSignificantDigits:2});
+const fC = x => !isFinite(x) ? "–" : x===0 ? "0" : nf2.format(x);
 const fP = (x,d=1)=> isFinite(x) ? (x*100).toFixed(d)+"%" : "–";
 const fOR = x => isFinite(x) ? (+x).toFixed(2) : "–";
 function warnBadge(r){ return r.bad ? ` <span class="warn" title="The point estimate (${fOR(r.or)}) is outside its own 95% CI (${fOR(r.lo)}–${fOR(r.hi)}). Check the source; the CI shown here may be wrong.">check OR</span>` : ""; }
@@ -558,7 +741,7 @@ const RF_HELP = {
 function buildInputs(){
   $("#in-region").value=S.region; $("#in-births").value=S.births; $("#in-notes").value=S.notes;
   $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>`<tr>
-     <td>${esc(r.label)}${RF_HELP[r.id]?`<div class="help">${esc(RF_HELP[r.id])}</div>`:""}</td>
+     <td>${esc(r.label)}${(r.help||RF_HELP[r.id])?`<div class="help">${esc(r.help||RF_HELP[r.id])}</div>`:""}</td>
      <td class="num-in"><input type="number" step="0.1" min="0" max="100" data-rf="${r.id}" data-k="prev"></td>
      <td class="num-in"><input type="number" step="0.05" min="0" data-rf="${r.id}" data-k="bias"></td>
      <td id="adj-${r.id}"></td></tr>`).join("");
@@ -623,11 +806,11 @@ function renderResults(){
   const leftOut = C.rows.filter(r=>combined.has(r.name.trim().toLowerCase()));
   const groups = byGroup(C.rows.filter(r=>!combined.has(r.name.trim().toLowerCase())));
   const grpKpis = groups.map(({g,rows})=>{
-    const top = [...rows].sort((a,b)=>b.paf-a.paf)[0], topAtt = [...rows].sort((a,b)=>b.att-a.att)[0];
+    const top = [...rows].sort((a,b)=>b.paf-a.paf)[0], topAtt = [...rows].filter(r=>!r.pafOnly).sort((a,b)=>b.att-a.att)[0];
     return `<div class="kpi-group"><div class="kpi-gh">${esc(g.label)}</div>
       <div class="kpi-pair">
         <div class="kpi"><div class="k">Largest share of cases due to ${rfLow}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
-        <div class="kpi"><div class="k">Most cases due to ${rfLow}</div><div class="v">${fN(topAtt.att)} <small>${esc(topAtt.name)}</small></div></div>
+        <div class="kpi"><div class="k">Most cases due to ${rfLow}</div><div class="v">${topAtt?fC(topAtt.att):"–"} <small>${topAtt?esc(topAtt.name):""}</small></div></div>
       </div></div>`; }).join("");
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" · births":"Births"}</div><div class="v">${nf0.format(S.births)}</div></div>
@@ -643,24 +826,28 @@ function renderResults(){
      <span>Each group has its own scale.</span>${C.rows.some(r=>r.common)?"<span>* Common outcome (10% or more): estimate likely too high.</span>":""}`;
   drawChart(C);
   const T = $("#res-table");
-  T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)</th><th>Expected cases</th>
+  T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)</th><th>Source</th><th>Expected cases</th>
       <th>PAF (95% CI)</th><th>Attributable cases (95% CI)</th><th style="color:var(--accent2)">Cases prevented (95% CI)</th><th>Remaining attributable</th></tr></thead>
-    <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="8">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
+    <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="9">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
       <td>${esc(r.name)}${warnBadge(r)}${r.common?` <span class="badge-common" title="Common outcome (10% or more): the odds ratio overstates the risk, so this estimate is likely too high.">common</span>`:""}</td><td>${fN(r.prev10k)}</td>
       <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
-      <td>${fN(r.K)}</td>
+      <td class="src">${srcCell(r.source)}</td>
+      ${r.pafOnly ? `<td class="muted" title="${esc(NOCOUNT)}">—</td>` : `<td>${fN(r.K)}</td>`}
       <td><b>${fP(r.paf)}</b> <span class="ci">(${fP(r.pafLo)}–${fP(r.pafHi)})</span></td>
-      <td><b>${fN(r.att)}</b> <span class="ci">(${fN(r.attLo)}–${fN(r.attHi)})</span></td>
-      <td style="color:var(--accent2)"><b>${fN(r.prevented)}</b> <span class="ci">(${fN(r.prevLo)}–${fN(r.prevHi)})</span></td>
-      <td>${fN(r.remaining)}</td></tr>`).join("")).join("")}</tbody>`;
+      ${r.pafOnly ? `<td class="muted" colspan="3" style="text-align:center">${esc(NOCOUNT)}</td>` : `
+      <td><b>${fC(r.att)}</b> <span class="ci">(${fC(r.attLo)}–${fC(r.attHi)})</span></td>
+      <td style="color:var(--accent2)"><b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span></td>
+      <td>${fC(r.remaining)}</td>`}</tr>`).join("")).join("")}</tbody>`;
 }
 
+const NOCOUNT = (UPDATES.countsNotShown||{}).note || "Attributable fraction only.";
+const srcCell = s => !s ? "" : /not specified/i.test(s) ? `<span class="muted">${esc(s)}</span>` : esc(s);
 function drawChart(C){
   const el=$("#chart"), m=S.metric;
   const val=r=>m==="paf"?r.paf*100:r.att, lo=r=>m==="paf"?r.pafLo*100:r.attLo, hi=r=>m==="paf"?r.pafHi*100:r.attHi;
   const v2=r=>m==="paf"?r.paf2*100:r.remaining;
   // One panel per outcome group, each with its own x scale (anomaly counts are much smaller than e.g. wheezing)
-  const groups=byGroup(C.rows).map(({g,rows})=>({g, rows:[...rows].sort((a,b)=>val(b)-val(a))}));
+  const groups=byGroup(C.rows.filter(r=>m==="paf"||!r.pafOnly)).map(({g,rows})=>({g, rows:[...rows].sort((a,b)=>val(b)-val(a))}));
   const W=Math.max(700, el.clientWidth||900), L=240, colW=175, PR=W-colW-48, rowH=24, headH=46, gap=18;
   const H=groups.reduce((h,G)=>h+headH+G.rows.length*rowH+gap, 4);
   const red=S.rf[S.active].reduction;
@@ -670,7 +857,7 @@ function drawChart(C){
     const maxV=Math.max(...G.rows.map(hi), ...G.rows.map(val), 1e-9);
     const ticks=niceTicks(0,maxV,5), xMax=ticks[ticks.length-1];
     const x=v=>L+(PR-L)*Math.max(0,v)/xMax;
-    const fmt=v=> m==="paf" ? v.toFixed(xMax<=10?1:0)+"%" : fN(v);
+    const fmt=v=> m==="paf" ? v.toFixed(xMax<=10?1:0)+"%" : fC(v);
     const top=y0+headH, bot=top+G.rows.length*rowH;
     s+=`<text x="0" y="${y0+15}" font-size="13.5" font-weight="700" style="fill:var(--accent)">${esc(G.g.label)}</text>`;
     s+=`<text x="${W-6}" y="${y0+15}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent2)">Cases prevented at ${red}% reduction</text>`;
@@ -691,7 +878,8 @@ function drawChart(C){
       }
       s+=`<circle cx="${x(val(r))}" cy="${y}" r="5.5" fill="var(--accent)"/>`;
       s+=`<text x="${x(hi(r))+7}" y="${y+4}" font-size="11.5" style="fill:var(--muted)">${fmt(val(r))}</text>`;
-      s+=`<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="12.5"><tspan font-weight="700" style="fill:var(--accent2)">${fN(r.prevented)}</tspan><tspan font-size="11" style="fill:var(--muted)"> (${fN(r.prevLo)}–${fN(r.prevHi)})</tspan></text>`;
+      s+= r.pafOnly ? `<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${fP(r.pif)} of cases</text>`
+        : `<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="12.5"><tspan font-weight="700" style="fill:var(--accent2)">${fC(r.prevented)}</tspan><tspan font-size="11" style="fill:var(--muted)"> (${fC(r.prevLo)}–${fC(r.prevHi)})</tspan></text>`;
       s+=`<rect x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="transparent" data-i="${idx}"/>`;
     });
     y0=bot+gap;
@@ -702,8 +890,9 @@ function drawChart(C){
   el.querySelectorAll("rect[data-i]").forEach(rc=>{
     const r=rows[+rc.dataset.i];
     rc.onmousemove=e=>{ tip.style.opacity=1; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px";
-      tip.innerHTML=`<b>${esc(r.name)}</b><br>OR ${fOR(r.or)} (${fOR(r.lo)}–${fOR(r.hi)})<br>PAF ${fP(r.paf)} (${fP(r.pafLo)}–${fP(r.pafHi)})<br>
-        Attributable: ${fN(r.att)} of ${fN(r.K)} cases<br>Prevented at ${S.rf[S.active].reduction}% reduction: ${fN(r.prevented)}`; };
+      tip.innerHTML=`<b>${esc(r.name)}</b><br>OR ${fOR(r.or)} (${fOR(r.lo)}–${fOR(r.hi)})${r.source?` · ${esc(r.source)}`:""}<br>PAF ${fP(r.paf)} (${fP(r.pafLo)}–${fP(r.pafHi)})<br>`+
+        (r.pafOnly ? esc(NOCOUNT)+`<br>Share of cases prevented at ${S.rf[S.active].reduction}% reduction: ${fP(r.pif)}`
+          : `Attributable: ${fC(r.att)} of ${fN(r.K)} cases<br>Prevented at ${S.rf[S.active].reduction}% reduction: ${fC(r.prevented)} (${fP(r.pif)} of cases)`); };
     rc.onmouseleave=()=>tip.style.opacity=0;
   });
 }
@@ -723,17 +912,220 @@ function renderCompare(){
     <tr>${Cs.map(()=>`<th>No. attributable</th><th>% of all cases</th>`).join("")}</tr></thead>
     <tbody>${GROUPS.map(g=>{ const ds=order.filter(g.has); if(!ds.length) return "";
       return `<tr class="grp"><td colspan="${1+2*Cs.length}">${esc(g.label)}</td></tr>`+ds.map(d=>{ const o=rowsByDe[d]; return `<tr><td>${esc(o.name)}</td>${Cs.map((C,k)=>{ const r=o.v[k];
-       return r ? `<td>${fN(r.att)}</td><td class="bar-cell"><div class="bar" style="width:${(r.paf/maxP*100).toFixed(1)}%"></div><span>${fP(r.paf)}</span></td>` : `<td class="muted">·</td><td class="muted">·</td>`; }).join("")}</tr>`; }).join(""); }).join("")}</tbody>`;
+       return r ? `<td>${r.pafOnly?'<span class="muted">—</span>':fC(r.att)}</td><td class="bar-cell"><div class="bar" style="width:${(r.paf/maxP*100).toFixed(1)}%"></div><span>${fP(r.paf)}</span></td>` : `<td class="muted">·</td><td class="muted">·</td>`; }).join("")}</tr>`; }).join(""); }).join("")}</tbody>`;
+}
+
+// ---------- explorer (sandbox: never touches S) ----------
+const XP = {p:0.10, r:2, meas:"rr", P:100, pcMode:"auto", pc:0.18, red:0, work:"levin", scen:null};
+const f2 = x => isFinite(x) ? (+x).toFixed(2) : "–", f3 = x => isFinite(x) ? (+x).toFixed(3) : "–";
+// Risk among the unexposed (P0) that reproduces overall frequency P for a given odds ratio, solved by bisection
+function riskUnexposed(P, p, OR){ let a=0,b=1; for(let i=0;i<80;i++){ const m=(a+b)/2, P1=OR*m/(1-m+OR*m); if((1-p)*m+p*P1>P) b=m; else a=m; } return (a+b)/2; }
+function xpCalc(){
+  const {p,r,red}=XP, P=XP.P/10000;
+  let rr=r, P0=null, P1=null;
+  if (XP.meas==="or"){ P0=riskUnexposed(P,p,r); P1=r*P0/(1-P0+r*P0); rr = P0>0 ? P1/P0 : r; }
+  const pcAuto = p*rr/(1+p*(rr-1)), pc = XP.pcMode==="auto" ? pcAuto : XP.pc;
+  const p2 = p*(1-red/100);
+  return {p,r,rr,P,P0,P1,p2,red, entered:paf(p,r), levin:paf(p,rr), pcAuto, pc, miett: pc*(rr-1)/rr, pif:pif(p,p2,rr)};
+}
+const XP_SCEN = [
+  {id:"common", label:"Common exposure, small effect", set:{p:.25,r:1.3,meas:"rr",P:100,pcMode:"auto",red:0,work:"levin"},
+   text:"A relative risk of only 1.3, but a quarter of the population is exposed: about 7% of all cases are attributable to the exposure. Now try the next example."},
+  {id:"rare", label:"Rare exposure, strong effect", set:{p:.01,r:8,meas:"rr",P:100,pcMode:"auto",red:0,work:"levin"},
+   text:"An eight-fold risk, but only 1% exposed: about 6.5% of cases, much the same as the previous example. The population burden depends on prevalence and strength together, which is why common exposures with modest effects (smoking, obesity) matter. On the map below, both points lie near the same contour."},
+  {id:"all", label:"Everyone exposed", set:{p:1,r:2,meas:"rr",P:100,pcMode:"auto",red:0,work:"levin"},
+   text:"When everyone is exposed, Levin’s formula reduces to (RR − 1)/RR, the attributable fraction among the exposed. With RR = 2, half of all cases are attributable."},
+  {id:"orcommon", label:"Common outcome, odds ratio", set:{p:.30,r:2,meas:"or",P:2000,pcMode:"auto",red:0,work:"or"},
+   text:"The outcome affects 20% of births. An odds ratio of 2 corresponds to a relative risk of only about 1.7, so using the odds ratio in Levin’s formula, as PEACE does, overstates the attributable fraction. Lower the outcome frequency and watch the gap close: for rare outcomes such as most congenital anomalies, it disappears."},
+  {id:"conf", label:"Adjusted relative risk", set:{p:.30,r:1.5,meas:"rr",P:100,pcMode:"set",pc:.48,red:0,work:"miett"},
+   text:"Here the relative risk (1.5) is adjusted for confounders, but exposure is more common among cases (48%) than that relative risk alone implies (39%), because exposed women also carry other risks. Levin’s formula with the adjusted relative risk gives one answer; Miettinen’s case-based formula, which remains valid with adjusted estimates, gives another."},
+  {id:"halve", label:"Halve the exposure", set:{p:.20,r:2,meas:"rr",P:100,pcMode:"auto",red:50,work:"pif"},
+   text:"Cutting exposure by half avoids exactly half of the attributable cases: for a proportional reduction, the potential impact fraction equals the reduction times the attributable fraction. This assumes that women who stop being exposed take on the risk of those never exposed, which is a best case."},
+  {id:"protect", label:"Protective factor", set:{p:.40,r:.6,meas:"rr",P:100,pcMode:"auto",red:0,work:"levin"},
+   text:"With a relative risk below 1 the formulas give a negative value: the exposure is associated with fewer cases. Miettinen’s prevented fraction, p(1 − RR), describes the share of cases avoided because of the exposure."}];
+function buildExplore(){
+  $("#xp-scen").innerHTML = XP_SCEN.map(s=>`<button class="chip" data-s="${s.id}" aria-pressed="false">${esc(s.label)}</button>`).join("");
+  $("#xp-scen").onclick=e=>{ const b=e.target.closest("[data-s]"); if(!b) return; const sc=XP_SCEN.find(s=>s.id===b.dataset.s);
+    Object.assign(XP, sc.set); XP.scen=sc.id; $("#xp-explain").textContent=sc.text; renderExplore(); };
+  $("#xp-rf").innerHTML = DATA.riskFactors.map(r=>`<option value="${r.id}">${esc(r.name.trim())}</option>`).join("");
+  const fillOut=()=>{ const R=DATA.riskFactors.find(r=>r.id===$("#xp-rf").value);
+    $("#xp-out").innerHTML = R.rows.map((x,i)=>`<option value="${i}">${esc(outName[x.deRow])}</option>`).join(""); };
+  $("#xp-rf").onchange=fillOut; fillOut();
+  $("#xp-load").onclick=()=>{ const id=$("#xp-rf").value, C=compute(id), r=C.rows[+$("#xp-out").value];
+    Object.assign(XP,{p:C.p, r:r.or, meas:"or", P:r.prev10k, pcMode:"auto", red:S.rf[id].reduction, scen:null});
+    $("#xp-explain").textContent = `Loaded ${C.R.name.trim().toLowerCase()} and ${r.name.toLowerCase()} from your PEACE inputs. PEACE puts the odds ratio straight into Levin’s formula; the second card shows the result with the odds ratio converted to a relative risk.`;
+    renderExplore(); };
+  const num=(id,fn)=>{ $(id).onchange=e=>{ const v=parseFloat(e.target.value); if(isFinite(v)){ fn(v); manual(); } }; };
+  const rng=(id,fn)=>{ $(id).oninput=e=>{ fn(+e.target.value); manual(); }; };
+  const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+  rng("#xp-p",v=>XP.p=v/100);            num("#xp-p-n",v=>XP.p=clamp(v,0,100)/100);
+  rng("#xp-r",v=>XP.r=+Math.pow(10,v).toPrecision(3)); num("#xp-r-n",v=>XP.r=clamp(v,0.05,100));
+  rng("#xp-P",v=>XP.P=+Math.pow(10,v).toPrecision(3)); num("#xp-P-n",v=>XP.P=clamp(v,0.01,5000));
+  rng("#xp-pc",v=>XP.pc=v/100);          num("#xp-pc-n",v=>{XP.pc=clamp(v,0,100)/100; XP.pcMode="set";});
+  rng("#xp-red",v=>XP.red=v);            num("#xp-red-n",v=>XP.red=clamp(v,0,100));
+  $("#xp-meas").onclick=e=>{ const b=e.target.closest("button"); if(b){ XP.meas=b.dataset.v; if(XP.meas==="or") XP.work="or"; manual(); } };
+  $("#xp-pcm").onclick=e=>{ const b=e.target.closest("button"); if(!b) return; if(b.dataset.v==="set" && XP.pcMode==="auto") XP.pc=xpCalc().pcAuto; XP.pcMode=b.dataset.v; if(XP.pcMode==="set") XP.work="miett"; manual(); };
+  $("#xp-cards").onclick=e=>{ const b=e.target.closest("[data-w]"); if(b){ XP.work=b.dataset.w; renderExplore(); } };
+  $("#xp-wtabs").onclick=e=>{ const b=e.target.closest("[data-w]"); if(b){ XP.work=b.dataset.w; renderExplore(); } };
+  $("#xp-curve").onclick=e=>{ const sv=$("#xp-curve svg"); if(!sv) return; const pt=svgPoint(sv,e), g=CURVE;
+    XP.p=clamp((pt.x-g.L)/(g.W-g.L-g.R),0,1); manual(); };
+  $("#xp-map").onclick=e=>{ const sv=$("#xp-map svg"); if(!sv) return; const pt=svgPoint(sv,e), g=MAP;
+    if(pt.x<g.L||pt.x>g.W-g.R||pt.y<g.T||pt.y>g.H-g.B) return;
+    XP.p=+Math.pow(10,g.px(pt.x)).toPrecision(3); XP.r=+Math.pow(10,g.ry(pt.y)).toPrecision(3); manual(); };
+  $("#xp-map").onmousemove=e=>{ const sv=$("#xp-map svg"), tip=$("#tip"); if(!sv) return; const pt=svgPoint(sv,e), g=MAP;
+    if(pt.x<g.L||pt.x>g.W-g.R||pt.y<g.T||pt.y>g.H-g.B){ tip.style.opacity=0; return; }
+    const p=Math.pow(10,g.px(pt.x)), rr=Math.pow(10,g.ry(pt.y));
+    tip.style.opacity=1; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px";
+    tip.innerHTML=`p = ${fP(p, p<0.01?2:1)}, RR = ${f2(rr)}<br><b>PAF = ${fP(paf(p,rr))}</b>`; };
+  $("#xp-map").onmouseleave=()=>$("#tip").style.opacity=0;
+  $("#xp-joint-out").onchange=renderJoint;
+  $("#xp-explain").textContent = "Pick an example above to see one idea at a time, or load an estimate from your own PEACE inputs.";
+}
+function manual(){ XP.scen=null; $("#xp-explain").textContent=""; renderExplore(); }
+function svgPoint(sv,e){ const r=sv.getBoundingClientRect(), vb=sv.viewBox.baseVal; return {x:(e.clientX-r.left)*vb.width/r.width, y:(e.clientY-r.top)*vb.height/r.height}; }
+function xpSync(c){
+  const set=(id,v)=>{ const el=$(id); if(document.activeElement!==el) el.value=v; };
+  set("#xp-p",(XP.p*100).toFixed(1)); set("#xp-p-n",+(XP.p*100).toFixed(2));
+  set("#xp-r",Math.log10(XP.r)); set("#xp-r-n",+XP.r.toFixed(3));
+  set("#xp-P",Math.log10(XP.P)); set("#xp-P-n",+XP.P.toPrecision(3));
+  set("#xp-pc",(c.pc*100).toFixed(1)); set("#xp-pc-n",+(c.pc*100).toFixed(1));
+  set("#xp-red",XP.red); set("#xp-red-n",XP.red);
+  $("#xp-pc").disabled = XP.pcMode==="auto";
+  $("#xp-pc-note").textContent = XP.pcMode==="auto" ? "derived from p and RR" : `derived value would be ${fP(c.pcAuto)}`;
+  $("#xp-r-lab").innerHTML = XP.meas==="or" ? "Odds ratio, <i>OR</i>" : "Relative risk, <i>RR</i>";
+  $$("#xp-meas button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===XP.meas));
+  $$("#xp-pcm button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.v===XP.pcMode));
+  $$("#xp-scen [data-s]").forEach(b=>b.setAttribute("aria-pressed", b.dataset.s===XP.scen));
+}
+function renderExplore(){
+  const c=xpCalc(); xpSync(c);
+  const isOR = XP.meas==="or", neg = c.rr<1;
+  const card=(w,k,v,d,cls="")=>`<button class="xp-card ${cls}" data-w="${w}" aria-pressed="${XP.work===w}"><div class="k">${k}</div><div class="v">${v}</div><div class="d">${d}</div></button>`;
+  $("#xp-cards").innerHTML =
+    card("levin","Levin’s formula", fP(c.entered), isOR ? "odds ratio used as if it were a relative risk, as in PEACE" : "population prevalence and relative risk") +
+    (isOR ? card("or","Levin, odds ratio corrected", fP(c.levin), `relative risk ≈ ${f2(c.rr)} given an outcome frequency of ${fP(c.P, c.P<0.01?2:1)}`)
+          : card("or","Odds ratio correction", "not needed", "the effect is entered as a relative risk","na")) +
+    card("miett","Miettinen’s formula", fP(c.miett), XP.pcMode==="auto" ? "case-based; equals Levin when p<sub>c</sub> is derived" : `case-based, with p<sub>c</sub> = ${fP(c.pc)}`) +
+    card("pif","Potential impact fraction", fP(c.pif), XP.red ? `of all cases avoided if exposure fell by ${XP.red}%` : "set a reduction in exposure to see cases avoided","orange");
+  const tabs=[["levin","Levin"],["or","Odds ratio"],["miett","Miettinen"],["pif","Impact fraction"]];
+  $("#xp-wtabs").innerHTML = tabs.map(([w,l])=>`<button data-w="${w}" aria-pressed="${XP.work===w}">${l}</button>`).join("");
+  $("#xp-work").innerHTML = xpWork(c);
+  drawDots(c); drawCurve(c); drawMap(c); renderJoint();
+}
+function xpWork(c){
+  const p=f3(c.p), w=XP.work;
+  if (w==="levin"){ const r=c.r, a=c.p*(r-1);
+    return `<p class="formula">PAF = p (RR − 1) / [1 + p (RR − 1)]</p>
+      <div class="step">p (RR − 1) = ${p} × (${f2(r)} − 1) = ${f3(a)}</div>
+      <div class="step">PAF = ${f3(a)} / (1 + ${f3(a)}) = ${f3(c.entered)} = <b>${fP(c.entered)}</b></div>
+      ${c.r<1?`<div class="step">Prevented fraction = p (1 − RR) = ${p} × ${f2(1-c.r)} = <b>${fP(c.p*(1-c.r))}</b></div>`:""}
+      <div class="when"><b>When it applies.</b> Levin’s formula needs only the exposure prevalence in the population and the relative risk. It assumes a causal effect with no confounding: with a relative risk adjusted for confounders it can be biased in either direction (Rockhill et al., 1998). PEACE uses this formula${XP.meas==="or"?", with the odds ratio in place of the relative risk":""}.</div>`; }
+  if (w==="or"){
+    if (XP.meas!=="or") return `<p>The effect is entered as a relative risk, so no correction is needed. Switch the effect measure to <b>Odds ratio</b> to see how an odds ratio is converted, and how much the difference matters for common and rare outcomes.</p>`;
+    return `<p class="formula">RR = OR / (1 − P<sub>0</sub> + P<sub>0</sub> × OR)</p>
+      <div class="step">Risk in the unexposed, P<sub>0</sub>, chosen so that the overall frequency is ${fP(c.P,2)}: P<sub>0</sub> = ${(c.P0*100).toFixed(2)}%</div>
+      <div class="step">Risk in the exposed, P<sub>1</sub> = ${(c.P1*100).toFixed(2)}%</div>
+      <div class="step">RR = ${f2(c.r)} / (1 − ${f3(c.P0)} + ${f3(c.P0)} × ${f2(c.r)}) = <b>${f2(c.rr)}</b></div>
+      <div class="step">PAF with the odds ratio: ${fP(c.entered)} · with the relative risk: <b>${fP(c.levin)}</b>${c.levin>0?` · overstatement ${fP(c.entered/c.levin-1,0)}`:""}</div>
+      <div class="when"><b>When it matters.</b> The odds ratio is close to the relative risk only when the outcome is rare (below about 10%). The conversion (Zhang & Yu, 1998) is exact for an unadjusted odds ratio; for adjusted odds ratios it is only approximate.</div>`; }
+  if (w==="miett"){
+    return `<p class="formula">PAF = p<sub>c</sub> (RR − 1) / RR</p>
+      <div class="step">p<sub>c</sub> = ${fP(c.pc)} ${XP.pcMode==="auto"?`(derived: p RR / [1 + p (RR − 1)] = ${f3(c.pcAuto)})`:"(set by you)"}</div>
+      <div class="step">PAF = ${f3(c.pc)} × (${f2(c.rr)} − 1) / ${f2(c.rr)} = <b>${fP(c.miett)}</b></div>
+      <div class="step">Levin’s formula with the same relative risk: ${fP(c.levin)}${Math.abs(c.miett-c.levin)>5e-4?` · difference ${(Math.abs(c.miett-c.levin)*100).toFixed(1)} percentage points`:" · identical"}</div>
+      <div class="when"><b>When it applies.</b> Miettinen’s formula uses the share of <i>cases</i> who were exposed, which registries can often measure. It remains valid when the relative risk is adjusted for confounders (Miettinen, 1974; Rockhill et al., 1998). When p<sub>c</sub> is derived from p and RR, the two formulas are algebraically identical; they differ only when confounding makes the observed p<sub>c</sub> differ from the derived value.</div>`; }
+  return `<p class="formula">PIF = (p − p′)(RR − 1) / [1 + p (RR − 1)]</p>
+      <div class="step">p′ = p × (1 − ${XP.red}%) = ${f3(c.p2)}</div>
+      <div class="step">PIF = (${p} − ${f3(c.p2)}) × ${f2(c.rr-1)} / (1 + ${p} × ${f2(c.rr-1)}) = <b>${fP(c.pif)}</b> of all cases</div>
+      <div class="step">Share of attributable cases avoided = PIF / PAF = ${c.levin?fP(c.pif/c.levin,0):"–"}</div>
+      <div class="when"><b>When it applies.</b> The potential impact fraction is the share of all current cases avoided if exposure fell from p to p′. It assumes that women who stop being exposed take on the risk of women never exposed, so it is an upper limit. For a proportional reduction it equals the reduction times the attributable fraction. PEACE uses this formula for cases prevented.</div>`;
+}
+function drawDots(c){
+  const a=Math.max(0,c.levin), q=Math.max(0,c.pif), nA=Math.round(a*100), nP=Math.min(nA,Math.round(q*100));
+  let s=`<svg viewBox="0 0 250 250" role="img" aria-label="${nA} of 100 cases attributable, ${nP} preventable">`;
+  for(let i=0;i<100;i++){ const x=12.5+(i%10)*25, y=12.5+Math.floor(i/10)*25;
+    const fill = i<nP ? "var(--accent2)" : i<nA ? "var(--accent)" : "var(--line)";
+    s+=`<circle cx="${x}" cy="${y}" r="9.5" fill="${fill}"/>`; }
+  $("#xp-dots").innerHTML = s+"</svg>";
+  $("#xp-dots-leg").innerHTML = `<span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>Attributable</span>
+    <span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent2)"></i>Avoided by the reduction</span>
+    <span><i style="width:10px;height:10px;border-radius:50%;background:var(--line)"></i>Other cases</span>`;
+  const K=c.P*S.births;
+  $("#xp-dots-cap").innerHTML = c.rr<1 ? "The exposure is associated with fewer cases, so no cases are attributable to it."
+    : `Under the model’s assumptions, about <b>${fP(a)}</b> of cases would not occur without the exposure${XP.red?`, and a ${XP.red}% reduction in exposure would avoid <b>${fP(q)}</b> of all cases`:""}. Each dot is 1% of cases, rounded.
+       <span class="muted">With your PEACE population (${nf0.format(S.births)} births), this outcome frequency means about ${fC(K)} cases, of which about ${fC(a*K)} are attributable.</span>`;
+}
+let CURVE={W:520,H:300,L:44,R:58,T:12,B:34};
+function drawCurve(c){
+  const g=CURVE, {W,H,L,R,T,B}=g, rr=c.r;
+  const ymin = Math.min(0, Math.floor(paf(1,rr)*10)/10), ymax=1;
+  const x=p=>L+(W-L-R)*p, y=v=>T+(H-T-B)*(ymax-v)/(ymax-ymin);
+  let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Attributable fraction against exposure prevalence">`;
+  for(let t=ymin;t<=1.0001;t+=0.1){ s+=`<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/>`;
+    if(Math.round(t*10)%2===0) s+=`<text x="${L-6}" y="${y(t)+4}" text-anchor="end" style="fill:var(--muted)">${Math.round(t*100)}%</text>`; }
+  [0,.2,.4,.6,.8,1].forEach(t=>s+=`<text x="${x(t)}" y="${H-B+16}" text-anchor="middle" style="fill:var(--muted)">${t*100}%</text>`);
+  s+=`<text x="${(L+W-R)/2}" y="${H-4}" text-anchor="middle" style="fill:var(--muted)">exposure prevalence, p</text>`;
+  const path=r=>{ let d=""; for(let i=0;i<=100;i++){ const p=i/100; d+=(i?"L":"M")+x(p).toFixed(1)+" "+y(paf(p,r)).toFixed(1); } return d; };
+  [1.25,1.5,2,3,5,10].forEach(r=>{ s+=`<path d="${path(r)}" fill="none" stroke="var(--muted)" stroke-width="1" opacity=".45"/>
+    <text x="${W-R+4}" y="${y(paf(1,r))+4}" style="fill:var(--muted)">RR ${r}</text>`; });
+  s+=`<path d="${path(rr)}" fill="none" stroke="var(--accent)" stroke-width="3"/>`;
+  const cy=y(c.entered), cx=x(c.p);
+  s+=`<line x1="${cx}" x2="${cx}" y1="${y(ymin)}" y2="${cy}" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".7"/>
+      <line x1="${L}" x2="${cx}" y1="${cy}" y2="${cy}" stroke="var(--accent)" stroke-dasharray="3 3" opacity=".7"/>
+      <circle cx="${cx}" cy="${cy}" r="6.5" fill="var(--accent)" stroke="var(--panel)" stroke-width="2"/>
+      <text x="${Math.min(cx+10,W-R-80)}" y="${cy-10}" font-weight="700" style="fill:var(--accent)">${fP(c.entered)}</text>`;
+  if (XP.red && c.rr>1){ const v=c.entered-c.pif; s+=`<circle cx="${x(c.p2)}" cy="${y(paf(c.p2,rr))}" r="5" fill="var(--panel)" stroke="var(--accent2)" stroke-width="2"/>`; }
+  $("#xp-curve").innerHTML = s+"</svg>";
+}
+let MAP=null;
+function drawMap(c){
+  const W=760,H=330,L=54,R=70,T=10,B=40, pa=-3, pb=0, ra=0, rb=Math.log10(30);
+  const X=v=>L+(W-L-R)*(v-pa)/(pb-pa), Y=v=>T+(H-T-B)*(rb-v)/(rb-ra);
+  MAP={W,H,L,R,T,B, px:x=>pa+(x-L)*(pb-pa)/(W-L-R), ry:y=>rb-(y-T)*(rb-ra)/(H-T-B)};
+  if (!$("#xp-map svg")){
+    let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Map of attributable fraction by exposure prevalence and relative risk"><g shape-rendering="crispEdges">`;
+    const nx=76, ny=36, dx=(pb-pa)/nx, dy=(rb-ra)/ny;
+    for(let i=0;i<nx;i++) for(let j=0;j<ny;j++){ const lp=pa+(i+.5)*dx, lr=ra+(j+.5)*dy, v=paf(Math.pow(10,lp),Math.pow(10,lr));
+      s+=`<rect x="${X(pa+i*dx).toFixed(1)}" y="${Y(ra+(j+1)*dy).toFixed(1)}" width="${(X(pa+dx)-X(pa)+.6).toFixed(1)}" height="${(Y(ra)-Y(ra+dy)+.6).toFixed(1)}" fill="var(--accent)" fill-opacity="${Math.sqrt(Math.max(0,v)).toFixed(3)}"/>`; }
+    s+="</g>";
+    [.01,.02,.05,.1,.2,.5].forEach(Lv=>{ let d="", started=false, lab=null;
+      for(let i=0;i<=200;i++){ const lp=pa+(pb-pa)*i/200, p=Math.pow(10,lp), r=1+Lv/(p*(1-Lv)), lr=Math.log10(r);
+        if(lr<ra||lr>rb){ started=false; continue; } d+=(started?"L":"M")+X(lp).toFixed(1)+" "+Y(lr).toFixed(1); started=true; if(!lab) lab=[X(lp),Y(lr)]; }
+      s+=`<path d="${d}" fill="none" stroke="var(--ink)" stroke-width="1" opacity=".55"/>`;
+      if(lab) s+=`<text x="${lab[0]+4}" y="${Math.max(T+11,lab[1]+12)}" font-weight="600">${Lv*100}%</text>`; });
+    [0.001,0.002,0.005,0.01,0.02,0.05,0.1,0.2,0.5,1].forEach(p=>s+=`<text x="${X(Math.log10(p))}" y="${H-B+15}" text-anchor="middle" style="fill:var(--muted)">${p*100}%</text>`);
+    [1,1.5,2,3,5,10,20,30].forEach(r=>s+=`<text x="${L-6}" y="${Y(Math.log10(r))+4}" text-anchor="end" style="fill:var(--muted)">${r}</text>`);
+    s+=`<text x="${(L+W-R)/2}" y="${H-6}" text-anchor="middle" style="fill:var(--muted)">exposure prevalence, p (log scale)</text>
+        <text transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle" style="fill:var(--muted)">relative risk (log scale)</text>
+        <g id="xp-map-dot"></g></svg>`;
+    $("#xp-map").innerHTML=s;
+  }
+  const lp=Math.log10(Math.max(c.p,1e-9)), lr=Math.log10(c.r), inside = lp>=pa && lp<=pb && lr>=ra && lr<=rb;
+  const cx=X(Math.min(pb,Math.max(pa,lp))), cy=Y(Math.min(rb,Math.max(ra,lr)));
+  $("#xp-map-dot").innerHTML = `<circle cx="${cx}" cy="${cy}" r="8" fill="var(--accent2)" stroke="var(--panel)" stroke-width="2.5"/>
+    <text x="${cx+12 > W-R-90 ? cx-12 : cx+12}" y="${cy+4}" text-anchor="${cx+12 > W-R-90 ? "end":"start"}" font-weight="700" font-size="12">${inside?fP(c.entered):"outside the map"}</text>`;
+}
+function renderJoint(){
+  const sel=$("#xp-joint-out"), byRow={};
+  DATA.riskFactors.forEach(R=>{ const C=compute(R.id); C.rows.forEach(r=>{ (byRow[r.deRow] ||= []).push({R, C, r}); }); });
+  const rows=Object.keys(byRow).filter(k=>byRow[k].length>1).map(Number).sort((a,b)=>a-b);
+  if (!sel.options.length){ sel.innerHTML = rows.map(k=>`<option value="${k}">${esc(outName[k])}</option>`).join(""); sel.value = rows.includes(17) ? "17" : String(rows[0]); }
+  const list=byRow[sel.value]||[], sum=list.reduce((t,x)=>t+x.r.paf,0), joint=1-list.reduce((t,x)=>t*(1-x.r.paf),1), mx=Math.max(sum,1e-9);
+  const bar=(lab,v,cls,sub="")=>`<div>${lab}${sub?`<div class="help" style="margin:0">${sub}</div>`:""}</div><div><div class="bar ${cls}" style="width:${(Math.max(0,v)/mx*100).toFixed(1)}%"></div></div><div class="v">${fP(v)}</div>`;
+  $("#xp-joint").innerHTML = `<div class="joint-bars">${list.map(x=>bar(esc(x.R.name.trim()),x.r.paf,"",`p = ${fP(x.C.p)}, OR = ${f2(x.r.or)}`)).join("")}
+    ${bar("<b>Sum</b> (not valid)",sum,"sum","double-counts women with more than one exposure")}
+    ${bar("<b>Combined</b>, if independent",joint,"joint","1 − ∏(1 − PAF)")}</div>`;
 }
 
 // ---------- odds ratio editor ----------
 function renderORs(){
   const R = DATA.riskFactors.find(r=>r.id===S.active), ors=S.ors[S.active], d=DEF.ors[S.active];
-  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th></th></tr></thead>
+  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th>Source</th><th></th></tr></thead>
    <tbody>${R.rows.map((row,i)=>{ const o=ors[i], bad=!(o.lo<=o.or&&o.or<=o.hi);
      return `<tr><td>${esc(outName[row.deRow])}${bad?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}</td>
      ${["or","lo","hi"].map(k=>`<td class="num-in"><input type="number" step="0.01" min="0" data-i="${i}" data-k="${k}" value="${+o[k].toFixed(4)}" class="${Math.abs(o[k]-d[i][k])>1e-9?"changed":""}"></td>`).join("")}
      <td class="muted">${fOR(d[i].or)} (${fOR(d[i].lo)}–${fOR(d[i].hi)})</td>
+     <td class="src">${srcCell(row.source)}</td>
      <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default">↺</button></td></tr>`; }).join("")}</tbody>`;
   $("#or-refs").innerHTML = R.refs.map(x=>`<li>${linkify(x)}</li>`).join("");
 }
@@ -745,12 +1137,13 @@ $("#btn-reset-or").onclick=()=>{ S.ors[S.active]=DEF.ors[S.active].map(x=>({...x
 
 // ---------- CSV ----------
 $("#btn-csv").onclick=()=>{
-  const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi",
-    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable"];
+  const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source",
+    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable"];
   const lines=[head.join(",")];
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id);
-    C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),S.rf[R.id].reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,
-      r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.prevented,r.prevLo,r.prevHi,r.remaining].map(csvCell).join(","))); });
+    C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),S.rf[R.id].reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
+      ...(r.pafOnly ? ["",r.paf,r.pafLo,r.pafHi,"","","",r.pif,r.pifLo,r.pifHi,"","","",""]
+        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining])].map(csvCell).join(","))); });
   download(`peace_results_${slug(S.region)}.csv`, "﻿"+lines.join("\r\n"), "text/csv");
 };
 const csvCell=v=>{ if(typeof v==="number") return isFinite(v)?String(+v.toPrecision(10)):""; const s=String(v); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
@@ -770,6 +1163,7 @@ function renderAll(){
   const tab=$("#tabs button[aria-selected=true]").dataset.tab;
   if(tab==="results") renderResults();
   if(tab==="compare") renderCompare();
+  if(tab==="explore") renderExplore();
   if(tab==="ors") renderORs();
   if(tab==="limits") renderLimits();
   updateFoot();
@@ -778,7 +1172,7 @@ window.addEventListener("resize",()=>{ if($("#tab-results").classList.contains("
 window.addEventListener("beforeprint",()=>{ renderResults(); renderCompare(); });
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
-buildInputs(); buildAbout(); renderAll();
+buildInputs(); buildAbout(); buildExplore(); renderAll();
 // test hook
 window.PEACE = {compute, get state(){return S;}, DATA};
 })();
