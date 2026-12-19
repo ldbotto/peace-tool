@@ -191,58 +191,58 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <!-- ============ WELCOME ============ -->
 <section class="tab active" id="tab-welcome" data-print="no">
   <div class="panel hero">
-    <h2>How many cases of birth defects and other adverse pregnancy outcomes in your population are caused by smoking, diabetes or obesity – and how many could you prevent?</h2>
-    <p>PEACE answers that question for your country or region. It combines the best published research on each risk factor with your own local numbers and gives you clear estimates you can use to plan prevention and to make the case for it. It is free, runs in your browser, and needs no statistics background.</p>
+    <h2>How many cases of birth defects and other adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes or obesity, and how many might be avoided if exposure fell?</h2>
+    <p>PEACE estimates this for a country or region by combining published relative risks for each risk factor with local data on births, outcomes and exposures. The estimates assume that the associations are causal and carry the limitations described under <a href="#" data-goto="limits">Interpreting the estimates</a>. PEACE is free, runs in the browser and needs no statistical software.</p>
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
       <button class="btn" data-goto="results">See the example results</button>
     </div>
   </div>
 
-  <h2 class="w-h">What PEACE does for you</h2>
+  <h2 class="w-h">What PEACE estimates</h2>
   <div class="cards">
-    <div class="card"><div class="card-k">Size up the issue</div>
-      <p>See how many cases of each outcome are linked to each risk factor in your population. The outcomes run from cleft lip and heart defects to stillbirth, preterm birth and childhood asthma.</p></div>
-    <div class="card"><div class="card-k">Plan prevention</div>
-      <p>Move a slider to see how many cases a programme could avoid. For example, what if 30% fewer women smoked in pregnancy?</p></div>
-    <div class="card"><div class="card-k">Make the case</div>
-      <p>Turn general warnings into concrete numbers for policy makers, clinicians and the public. Download the results as a spreadsheet or print them.</p></div>
+    <div class="card"><div class="card-k">Attributable burden</div>
+      <p>The number of cases of each outcome attributable to each risk factor in a population, for outcomes ranging from orofacial clefts and heart defects to stillbirth, preterm birth and childhood asthma.</p></div>
+    <div class="card"><div class="card-k">Prevention scenarios</div>
+      <p>The number of cases that might be avoided if exposure fell, for example if 30% fewer women smoked during pregnancy.</p></div>
+    <div class="card"><div class="card-k">Reporting</div>
+      <p>Tables and charts that can be downloaded as a spreadsheet or printed, with guidance on the assumptions to state when reporting them.</p></div>
   </div>
 
-  <h2 class="w-h">Three ideas in plain words</h2>
+  <h2 class="w-h">Key terms</h2>
   <div class="cards">
     <div class="card"><div class="card-k">Attributable fraction</div>
-      <p>Of all the babies born with a condition, the <b>share</b> who would not have it if no one had been exposed to the risk factor.</p></div>
+      <p>The <b>proportion</b> of all cases of a condition that would not have occurred if no one had been exposed to the risk factor, assuming the exposure causes the condition.</p></div>
     <div class="card"><div class="card-k">Attributable cases</div>
-      <p>The same share turned into a <b>number of babies</b>: how many cases in your population are due to the exposure.</p></div>
+      <p>The attributable fraction applied to the expected <b>number of cases</b> in the population.</p></div>
     <div class="card"><div class="card-k">Cases prevented</div>
-      <p>How many of those cases would <b>not happen</b> if fewer women were exposed, for example after a quit-smoking programme.</p></div>
+      <p>The estimated number of cases <b>avoided</b> if fewer women were exposed, for example after a smoking cessation programme. It is an upper limit, because it assumes that former exposure leaves no excess risk.</p></div>
   </div>
 
   <div class="panel example">
     <div class="card-k">A worked example</div>
-    <p>Suppose 1 in 4 pregnant women smoke, and smoking makes a condition 1.4 times as likely. In that case about <b>9% of all cases</b> of the condition are due to smoking. That is the attributable fraction.</p>
-    <p>In a country with 100,000 births and 100 babies born with the condition each year, that means about <b>9 babies a year</b>. Those are the attributable cases.</p>
-    <p>If a programme halved smoking in pregnancy, about <b>4 of those 9</b> would be prevented each year.</p>
-    <p class="muted small">The numbers in this example are made up for illustration.</p>
+    <p>Suppose 1 in 4 pregnant women smoke, and smoking makes a condition 1.4 times as likely. About <b>9% of all cases</b> of the condition are then attributable to smoking. This is the attributable fraction.</p>
+    <p>In a country with 100,000 births and 100 cases of the condition each year, this corresponds to about <b>9 cases a year</b>. These are the attributable cases.</p>
+    <p>If smoking during pregnancy were halved, half of these, about <b>4 to 5 cases a year</b>, would be avoided.</p>
+    <p class="muted small">The numbers in this example are hypothetical.</p>
   </div>
 
   <div class="grid2">
     <div class="panel">
       <h2>What drives the numbers</h2>
-      <p>Two things: <b>how common the exposure is</b> and <b>how much it raises the risk</b>. A modest risk that affects many women can cause more cases than a large risk that affects only a few. That is why common exposures such as smoking and obesity matter so much.</p>
-      <h2 style="margin-top:14px">Who it is for</h2>
-      <p>Public health planners, birth defects registries, clinicians, researchers and advocates. You do not need to work on birth defects: these risk factors also harm mothers, pregnancies and children, so PEACE is useful for anyone who works on women’s and children’s health.</p>
+      <p>Two quantities: <b>how common the exposure is</b> and <b>how strongly it is associated with the outcome</b>. A modest relative risk in a large share of women can account for more cases than a large relative risk in a small share. Common exposures such as smoking and obesity can therefore account for a substantial share of cases even when their relative risks are modest. <a href="#" data-goto="explore">Explore the formulas</a> shows this interactively.</p>
+      <h2 style="margin-top:14px">Intended users</h2>
+      <p>Public health planners, birth defects registries, clinicians and researchers. PEACE is also relevant beyond birth defects, because these risk factors are associated with outcomes in mothers, pregnancies and children.</p>
     </div>
     <div class="panel">
       <h2>How it works</h2>
       <ol class="steps">
-        <li><b>Enter your population.</b> Number of births, how common each outcome is, and how common each risk factor is. Keep the defaults for anything you don’t have.</li>
-        <li><b>Read the results.</b> For each risk factor, see the share and number of cases it accounts for.</li>
-        <li><b>Try a prevention scenario.</b> Lower the exposure and see how many cases could be avoided.</li>
+        <li><b>Describe the population.</b> Number of births, prevalence of each outcome, and prevalence of each risk factor. Defaults are available where local data are not.</li>
+        <li><b>Read the results.</b> For each risk factor, the attributable fraction and number of attributable cases, with ranges.</li>
+        <li><b>Model a prevention scenario.</b> Lower the exposure prevalence to estimate the cases that might be avoided.</li>
       </ol>
       <h2 style="margin-top:14px">Keep in mind</h2>
-      <p class="muted">Results are informed estimates, not exact counts. They assume each risk factor causes the outcome. <a href="#" data-goto="limits">Interpreting the estimates</a> explains the limitations.</p>
+      <p class="muted">Results are model-based estimates, not counts. They assume that each risk factor causes the outcome and that the published relative risks apply to the population. <a href="#" data-goto="limits">Interpreting the estimates</a> explains the limitations.</p>
     </div>
   </div>
 </section>
@@ -323,7 +323,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <button class="btn" onclick="window.print()">Print / PDF</button>
     </div>
   </div>
-  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the share of all cases of an outcome that are due to the risk factor. The <b>attributable cases</b> are the same share as a number of babies in your population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates only.<br><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
+  <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the proportion of all cases of an outcome attributable to the risk factor. The <b>attributable cases</b> are the same proportion expressed as a number of cases in the population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets (95% CI) show the uncertainty in the published risk estimates only.<br><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <h2>Prevention scenario</h2>
@@ -585,7 +585,8 @@ const CONTACT = UPDATES.contact || "";
 (function applyUpdates(){
   const fix = t => (UPDATES.replaceText||[]).reduce((s,r)=>s.split(r.find).join(r.replace), String(t??""));
   DATA.faq.forEach(f=>{ f.q=fix(f.q); f.a=fix(f.a);
-    const k=Object.keys(UPDATES.faqAnswers||{}).find(q=>q.trim()===f.q.trim()); if (k) f.a=UPDATES.faqAnswers[k]; });
+    const k=Object.keys(UPDATES.faqAnswers||{}).find(q=>q.trim()===f.q.trim()); if (k) f.a=UPDATES.faqAnswers[k];
+    const w=Object.keys(UPDATES.faqRewrite||{}).find(q=>q.trim()===f.q.trim()); if (w) Object.assign(f, UPDATES.faqRewrite[w]); });
   DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); r.rows.forEach(x=>x.label=fix(x.label)); });
   DATA.outcomes.forEach(o=>o.name=fix(o.name));
   // renamed outcomes (by data-entry row)
@@ -809,8 +810,8 @@ function renderResults(){
     const top = [...rows].sort((a,b)=>b.paf-a.paf)[0], topAtt = [...rows].filter(r=>!r.pafOnly).sort((a,b)=>b.att-a.att)[0];
     return `<div class="kpi-group"><div class="kpi-gh">${esc(g.label)}</div>
       <div class="kpi-pair">
-        <div class="kpi"><div class="k">Largest share of cases due to ${rfLow}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
-        <div class="kpi"><div class="k">Most cases due to ${rfLow}</div><div class="v">${topAtt?fC(topAtt.att):"–"} <small>${topAtt?esc(topAtt.name):""}</small></div></div>
+        <div class="kpi"><div class="k">Largest share of cases attributable to ${rfLow}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
+        <div class="kpi"><div class="k">Most cases attributable to ${rfLow}</div><div class="v">${topAtt?fC(topAtt.att):"–"} <small>${topAtt?esc(topAtt.name):""}</small></div></div>
       </div></div>`; }).join("");
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" · births":"Births"}</div><div class="v">${nf0.format(S.births)}</div></div>
@@ -820,7 +821,7 @@ function renderResults(){
     ${leftOut.length?`<div class="kpi-foot small muted">The overall total (${esc(leftOut.map(r=>r.name.trim().toLowerCase()).join(", "))}) is left out of these boxes but shown in the chart and table below.</div>`:""}`;
 
   const rfn = C.R.name.trim().toLowerCase();
-  $("#chart-title").textContent = S.metric==="paf" ? `Share of cases due to ${rfn} (attributable fraction)` : `Number of cases due to ${rfn} (attributable cases)`;
+  $("#chart-title").textContent = S.metric==="paf" ? `Share of cases attributable to ${rfn} (attributable fraction)` : `Number of cases attributable to ${rfn} (attributable cases)`;
   $("#chart-legend").innerHTML = `<span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>Current exposure (with 95% CI)</span>
      <span><i style="width:10px;height:10px;border-radius:50%;border:2px solid var(--accent2)"></i>After ${st.reduction}% reduction in exposure (orange segment = prevented)</span>
      <span>Each group has its own scale.</span>${C.rows.some(r=>r.common)?"<span>* Common outcome (10% or more): estimate likely too high.</span>":""}`;
