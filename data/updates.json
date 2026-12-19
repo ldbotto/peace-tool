@@ -69,12 +69,6 @@
       "replace": "Child overweight or obesity: Yu Z"
     }
   ],
-  "faqAnswers": {
-    "Ok, so how do I start?": "Start with the Population inputs tab. Because the tool tailors the estimates to your population, you will need some homework: how common each risk factor is among pregnant women, and how common each outcome is (for example, birth defects or low birth weight). If you do not have good local data, keep the default values, which come from the literature. You can change them at any time.",
-    "After inputting the population data, what next?": "Open Results by risk factor. Pick smoking, diabetes or obesity at the top to see, in numbers and in a chart, how many cases of each outcome are attributable to that risk factor. Compare risk factors shows all three side by side.",
-    "What is the modeling scenario section?": "The prevention scenario, at the top of Results by risk factor, shows the effect of lowering how common an exposure is. For example, you can see how many cases of orofacial clefts or stillbirth could be prevented if smoking in pregnancy fell by a certain percent (say 50%) after a smoking cessation programme. These are simple (frequentist) calculations, but they compare closely with more complex (Bayesian) estimates from the literature.",
-    "How do I actually use this tool?": "Work through the tabs from left to right: Start here explains the ideas, Population inputs takes your numbers, and Results by risk factor shows what they mean. Each input has a short explanation underneath it. You can download results as a spreadsheet (CSV), print them, or save your inputs to a file and load them again later."
-  },
   "orUpdates": [
     {
       "riskFactor": "smoking",
@@ -218,6 +212,80 @@
       "45": "Zwink 2011",
       "52": "Forno 2014",
       "55": "Yu 2013"
+    }
+  },
+  "faqRewrite": {
+    "What is PEACE?": {
+      "q": "What is PEACE?",
+      "a": "PEACE estimates the population attributable fraction (PAF) of selected adverse pregnancy, perinatal, child and congenital-anomaly outcomes for three maternal risk factors: smoking during pregnancy, pre-gestational diabetes and obesity before pregnancy. It also estimates the number of cases that might be avoided if exposure were reduced."
+    },
+    "What is the population attributable fraction?": {
+      "q": "What is the population attributable fraction?",
+      "a": "The population attributable fraction is the proportion of cases of an outcome in a population that would not have occurred if the exposure had been absent, assuming that the exposure causes the outcome. It depends on two quantities: how common the exposure is and how strongly it increases the risk of the outcome (the relative risk). The Explore the formulas tab shows how the two combine."
+    },
+    "So what can PEACE do for me?": {
+      "q": "What does PEACE calculate?",
+      "a": "Users enter the number of births and the prevalence of each outcome and exposure in their population. PEACE combines these with published relative risks to estimate, for each outcome, the attributable fraction and the number of attributable cases, with ranges reflecting the uncertainty in the relative risks."
+    },
+    "Why should I care?": {
+      "q": "Why estimate attributable cases?",
+      "a": "Attributable fractions and attributable cases describe the share of the disease burden associated with an exposure in a specific population. They can inform the planning and evaluation of prevention programmes and the communication of risk to policy makers, clinicians and the public. They are one input among several: decisions also depend on the feasibility, cost and effectiveness of interventions."
+    },
+    "Fine, but I don't deal with birth defects: what is there in for me?": {
+      "q": "Is PEACE relevant beyond birth defects?",
+      "a": "Yes. The risk factors in PEACE are associated with outcomes in women (for example pre-eclampsia and gestational diabetes), in pregnancy (stillbirth, preterm birth) and in children (infant death, asthma, overweight). PEACE may therefore be useful for work on maternal, perinatal and child health more generally."
+    },
+    "Ok, so how do I start?": {
+      "q": "How do I start?",
+      "a": "Start with the Population inputs tab. It needs the number of births, the prevalence of each outcome and the prevalence of each exposure among pregnant women in the population. Where local data are not available, the defaults can be kept; their sources are listed on the tab. The defaults are illustrative and may not reflect a particular population."
+    },
+    "After inputting the population data, what next?": {
+      "q": "What do I do after entering the population data?",
+      "a": "Open Results by risk factor and select smoking, diabetes or obesity to see, in a table and a chart, the attributable fraction and number of attributable cases for each outcome. Compare risk factors shows all three side by side."
+    },
+    "What is the modeling scenario section?": {
+      "q": "What does the prevention scenario show?",
+      "a": "The prevention scenario, on the Results by risk factor tab, estimates the effect of lowering the prevalence of an exposure. For example, it estimates how many cases of orofacial clefts or stillbirth might be avoided if smoking during pregnancy fell by 50%. It assumes that women who are no longer exposed take on the risk of women never exposed and that the reduction applies evenly, so it is an upper limit. The calculation uses the potential impact fraction (see Method above)."
+    },
+    "How did you get at the relative risk estimates?": {
+      "q": "How were the relative risk estimates selected?",
+      "a": "We reviewed the literature and, where available, used estimates from recent, high-quality systematic reviews and meta-analyses, giving quality precedence over recency. The source of each estimate is shown on the Odds ratios & sources tab. Most are odds ratios, used as approximations of relative risks. Using them assumes that the published associations apply to the population studied, which may not hold. Any estimate can be replaced with a more appropriate one."
+    },
+    "How did you compute the attributable fraction, and how accurate are the results?": {
+      "q": "How is the attributable fraction calculated, and how accurate are the results?",
+      "a": "A valid estimate requires a causal relationship between exposure and outcome, no uncontrolled confounding and no major bias in the inputs. The appropriate formula depends on the data available (for example, exposure prevalence in the population or among cases) and on the question (one or several exposures, two or more exposure levels). PEACE uses exposure prevalence in the population, the measure most often available from surveys and the literature, and therefore uses Levin's formula. Levin's formula is valid only in the absence of confounding and effect modification; with adjusted relative risks it can be biased. Where exposure prevalence among cases is known, Miettinen's formula, or model-based standardisation with individual-level data, is preferable. Khosravi et al. (2021) give a concise discussion, and Ferguson and O'Connell (2024) a review with an implementation in R (see References). The Interpreting the estimates tab describes the main limitations."
+    },
+    "How much should I trust my estimates of risk factor prevalence in my country?": {
+      "q": "How reliable are the risk factor prevalence estimates for my population?",
+      "a": "This depends on the data source, and local users are usually best placed to judge it. Two approaches help: repeating the calculation across a range of plausible prevalence values, and using the bias factor on the Population inputs tab when surveys are known to under- or over-report an exposure. Where exposure prevalence among cases is available, Miettinen's formula or more advanced methods (see References) reduce the effect of confounding."
+    },
+    "How do I actually use this tool?": {
+      "q": "How is the tool organised?",
+      "a": "The tabs run from left to right: Start here introduces the concepts, Population inputs takes the population data, and Results by risk factor presents the estimates. Explore the formulas shows how the attributable fraction responds to its inputs under different formulas. Each input has a short explanation. Results can be downloaded as a spreadsheet (CSV) or printed, and inputs can be saved to a file and loaded again."
+    },
+    "What if I have questions?": {
+      "q": "Whom can I contact with questions?",
+      "a": "Questions not answered here can be sent to centre@icbdsr.org."
+    },
+    "Who came up with this tool?": {
+      "q": "Who developed PEACE?",
+      "a": "PEACE was developed by Pierpaolo Mastroiacovo, MD (International Center on Birth Defects, Rome, Italy) and Lorenzo Botto, MD (Division of Medical Genetics, University of Utah, USA), with comments from users during pilot testing. Any errors are the authors' responsibility. Suggestions for improvement are welcome."
+    },
+    "Can I use this tool for free?": {
+      "q": "Is PEACE free to use?",
+      "a": "Yes. PEACE can be used freely and developed further. We ask users to cite it when it contributes to reports or publications (see How to cite) and welcome comments, suggestions and technical improvements."
+    },
+    "Will you be working on other risk factors?": {
+      "q": "Will other risk factors be added?",
+      "a": "Further risk factors are in preparation and will be added in future versions."
+    },
+    "How can I support this effort?": {
+      "q": "How can I contribute?",
+      "a": "Feedback on how PEACE performed in a particular setting, suggestions for improvement, and new studies or data sources are welcome. They will be reviewed for future versions. Contact centre@icbdsr.org."
+    },
+    "References cited": {
+      "q": "References",
+      "a": "The sources of the relative risks are listed on the Odds ratios & sources tab. Selected references on the population attributable fraction: | 1. Ferguson J, O'Connell M. Estimating and displaying population attributable fractions using the R package graphPAF. Eur J Epidemiol. 2024;39(7):715-742. doi:10.1007/s10654-024-01129-1. A review of attributable-fraction estimation and a tutorial for the graphPAF package in R. https://pubmed.ncbi.nlm.nih.gov/38971917/ | 2. Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062. A review of how the population attributable fraction is presented in textbooks, with common interpretations, assumptions and shortcomings. https://pubmed.ncbi.nlm.nih.gov/37635714/"
     }
   }
 }
