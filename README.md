@@ -64,7 +64,7 @@ Re-extracting needs R with `xml2` and `jsonlite`.
 - **Smoking → sudden infant death:** the odds ratio is now 2.25 (95% CI 2.03–2.50), from Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. *Leg Med (Tokyo).* 2013;15(3):115–121. doi:10.1016/j.legalmed.2012.10.007. The workbook value (3.39, CI 3.78–4.08) lay outside its own CI. The row is marked "updated" in the odds-ratio tab.
 - **Obesity exposure note:** the source text said "prevalence of smoking" where it meant obesity.
 - **Spelling:** "Weezing" is corrected to "Wheezing", along with a few typos in the FAQ.
-- **FAQ:** answers that described the Excel workbook (worksheets, dashboards, cell comments) now describe the web app.
+- **FAQ and page wording:** answers that described the Excel workbook now describe the web app. The FAQ (`faqRewrite` in `data/updates.json`), the Start here tab and the results labels are rewritten in neutral, academic language: "attributable to" rather than "caused by" or "due to", and no promotional or conversational phrasing.
 - **Defaults:** the region starts blank (the workbook used a fictional "Republic of Loa"), and the prevention scenario starts at a 0% reduction for every risk factor.
 
 Inputs saved before these changes that still hold the old default odds ratios or exposure prevalences pick up the new defaults automatically. Edited odds ratios in older saved files still load, matched to the right outcomes.
