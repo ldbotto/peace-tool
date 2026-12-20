@@ -1,0 +1,92 @@
+1
+00:00:06,887 --> 00:00:12,094
+PEACE is a free web tool for public health programmes, researchers and birth defect registries. It runs in the browser: nothing to install.
+
+2
+00:00:12,094 --> 00:00:16,700
+It combines published relative risks with your local data on births, outcomes and exposures.
+
+3
+00:00:18,420 --> 00:00:26,862
+Start by describing your population: a name and the number of births.
+
+4
+00:00:26,862 --> 00:00:34,383
+Enter how common each risk factor is among pregnant women. The defaults are illustrative values from the literature; ⓘ shows each source.
+
+5
+00:00:34,383 --> 00:00:39,988
+Then enter how often each outcome occurs, per 10,000 births. Values can be pasted from a spreadsheet or uploaded as a CSV file.
+
+6
+00:00:39,988 --> 00:00:44,193
+Out-of-range values are flagged as you type. Inputs are saved in your browser, and can be saved to a file.
+
+7
+00:00:46,354 --> 00:00:51,468
+Results are shown for one risk factor at a time, here smoking in pregnancy.
+
+8
+00:00:51,468 --> 00:00:58,397
+For each outcome: the attributable fraction, the share of cases attributable to the risk factor, with a 95% uncertainty interval.
+
+9
+00:00:58,397 --> 00:01:04,633
+Switch to the number of cases attributable to the risk factor in your population.
+
+10
+00:01:04,633 --> 00:01:08,774
+Choose another risk factor: pre-gestational diabetes,
+
+11
+00:01:08,774 --> 00:01:12,693
+or obesity before pregnancy.
+
+12
+00:01:13,802 --> 00:01:21,845
+What if an intervention reduced exposure? Move the slider to set a reduction.
+
+13
+00:01:21,845 --> 00:01:27,251
+The orange figures show the cases that could be avoided if exposure fell by 30%.
+
+14
+00:01:27,251 --> 00:01:32,057
+This is a best case: it assumes women who stop being exposed have the risk of women never exposed.
+
+15
+00:01:34,082 --> 00:01:39,086
+Compare smoking, diabetes and obesity side by side, outcome by outcome.
+
+16
+00:01:42,931 --> 00:01:49,120
+Explore the formulas is a sandbox: four standard formulas for the attributable fraction, side by side.
+
+17
+00:01:49,120 --> 00:01:55,548
+Move the sliders and watch how the fraction responds to how common the exposure is and how strong the association.
+
+18
+00:01:55,548 --> 00:02:01,154
+Worked examples show one idea at a time, such as why an odds ratio overstates the effect when the outcome is common.
+
+19
+00:02:03,282 --> 00:02:11,020
+Every odds ratio shows its source. You can replace any value with better local evidence.
+
+20
+00:02:11,020 --> 00:02:17,848
+Values corrected or added since the original workbook are marked, with the reason.
+
+21
+00:02:17,848 --> 00:02:23,253
+The estimates assume causal effects and transferable relative risks. Interpreting the estimates explains the limits.
+
+22
+00:02:28,509 --> 00:02:34,331
+Share your exact inputs with a link: it opens PEACE with the same values.
+
+23
+00:02:34,331 --> 00:02:42,192
+Or create a one-page report with inputs, results, uncertainty, methods and citation, to print or save as PDF.
+
