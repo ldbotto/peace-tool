@@ -10,11 +10,17 @@ de <- rd("02_data_entry_DASHBOARD.txt")
 outs <- lapply(8:59, function(r) list(row=r, name=cl(get(de,"A",r)), prev=as.numeric(get(de,"B",r))))
 outNotes <- vapply(62:93, function(r) cl(get(de,"A",r)), "")
 sheets <- list(
-  list(id="smoking", file="04_Smoking.txt", deRow=8, label="Smoking", rows=9:35, refStart=38),
-  list(id="diabetes", file="05_Diabetes_PG.txt", deRow=9, label="Pre-gestational diabetes (type 1 or 2)", rows=9:19, refStart=22),
-  list(id="obesity", file="06_BMI_30.txt", deRow=10, label="Obesity (BMI \u2265 30)", rows=9:34, refStart=37))
+  list(id="smoking", file="04_Smoking.txt", deRow=8, label="Smoking"),
+  list(id="diabetes", file="05_Diabetes_PG.txt", deRow=9, label="Pre-gestational diabetes (type 1 or 2)"),
+  list(id="obesity", file="06_BMI_30.txt", deRow=10, label="Obesity (BMI \u2265 30)"))
 rfs <- lapply(sheets, function(s) {
   d <- rd(s$file)
+  # outcome rows: from row 9 while column B links to the data entry dashboard; references follow the
+  # "Reference(s) for ..." heading
+  r <- 9; while (!is.na(getf(d,"B",r)) && grepl("data entry DASHBOARD'!B", getf(d,"B",r))) r <- r + 1
+  s$rows <- 9:(r-1)
+  hd <- d$row[d$col=="A" & d$row>=r & grepl("^Reference", trimws(d$v))]
+  s$refStart <- min(hd) + 1
   rows <- lapply(s$rows, function(r) {
     f <- getf(d,"B",r); der <- as.integer(sub(".*!B","",f))
     list(label=cl(get(d,"A",r)), deRow=der, or=as.numeric(get(d,"D",r)), lo=as.numeric(get(d,"F",r)), hi=as.numeric(get(d,"H",r)),

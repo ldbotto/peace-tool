@@ -752,6 +752,12 @@ const CONTACT = UPDATES.contact || "";
     if (u.ref){ const pre=u.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
   });
+  // odds ratios added after the original workbook: marked, and their reference shown without the workbook note
+  const A = UPDATES.orAdditions;
+  if (A){ const R = DATA.riskFactors.find(r=>r.id===A.riskFactor);
+    if (R){ A.rows.forEach(a=>{ const row=R.rows.find(x=>x.deRow===a.deRow); if(row) row.added={note:A.note+(a.detail?" ("+a.detail+")":"")}; });
+      const pre=A.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
+      if (k>=0) R.refs[k]=A.ref; else R.refs.push(A.ref); } }
 })();
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
@@ -793,7 +799,10 @@ function merge(j){ // tolerate old / partial files
     Object.assign(d.rf[k], v); }
   for (const k in (j.ors||{})) { const R=DATA.riskFactors.find(r=>r.id===k); if (!R || !Array.isArray(j.ors[k])) continue;
     // files saved before outcomes were left out hold one entry per original row
-    const src = j.ors[k].length===R.rows.length ? j.ors[k] : j.ors[k].length===R.nOrig ? R.rows.map(x=>j.ors[k][x._i]) : null;
+    let src = j.ors[k].length===R.rows.length ? j.ors[k] : j.ors[k].length===R.nOrig ? R.rows.map(x=>j.ors[k][x._i]) : null;
+    // files saved before rows were added: match by data-entry row using the earlier layout
+    if (!src){ const L=((UPDATES.legacyRows||{})[k]||[]).find(l=>l.length===j.ors[k].length);
+      if (L) src=R.rows.map(x=>{ const p=L.indexOf(x.deRow); return p<0 ? undefined : j.ors[k][p]; }); }
     if (!src) continue;
     d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(src[i],["or","lo","hi"]), u=R.rows[i].updated;
       // a saved value equal to a superseded workbook value means "default", so take the corrected default
@@ -1671,7 +1680,7 @@ function renderORs(){
      const msgs = inv.map(x=>x.msg+" Results use the last valid value.");
      if (o.lo>o.hi) msgs.push(`The lower limit is above the upper limit; correct one of them.`);
      else if (!(o.lo<=o.or&&o.or<=o.hi)) msgs.push(`The odds ratio is outside its own 95% CI; check the source.`);
-     return `<tr><td>${nm}${!(o.lo<=o.or&&o.or<=o.hi)?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}<div class="err" id="err-or-${i}">${esc(msgs.join(" "))}</div></td>
+     return `<tr><td>${nm}${!(o.lo<=o.or&&o.or<=o.hi)?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}${row.added?` <span class="upd" title="${esc(row.added.note)}">added</span>`:""}<div class="err" id="err-or-${i}">${esc(msgs.join(" "))}</div></td>
      ${["or","lo","hi"].map(k=>{ const x=ORINV.get(`${S.active}|${i}|${k}`), lab={or:"odds ratio",lo:"95% CI lower limit",hi:"95% CI upper limit"}[k];
        const flag = x || (k!=="or" && o.lo>o.hi) || (k==="or" && !(o.lo<=o.or&&o.or<=o.hi) && !(o.lo>o.hi));
        return `<td class="num-in"><input type="number" step="0.01" min="0" id="or-${i}-${k}" data-i="${i}" data-k="${k}" value="${x?esc(x.raw):+o[k].toFixed(4)}" aria-label="${nm}: ${lab}" aria-describedby="err-or-${i}" aria-invalid="${!!flag}" class="${[Math.abs(o[k]-d[i][k])>1e-9?"changed":"", flag?"invalid":""].join(" ")}"></td>`; }).join("")}
