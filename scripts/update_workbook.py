@@ -26,8 +26,8 @@ def add_string(text):
     t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
     sst.set('uniqueCount', str(len(sst))); return len(sst) - 1
 
-SHEETS = {'dash': 'sheet2.xml', 'res': 'sheet3.xml', 'smoking': 'sheet4.xml', 'diabetes': 'sheet5.xml', 'obesity': 'sheet6.xml'}
-NAMES = {'dash': 'data entry DASHBOARD', 'res': 'select results DASHBOARD', 'smoking': 'Smoking', 'diabetes': 'Diabetes PG', 'obesity': 'BMI>30'}
+SHEETS = {'us': 'sheet9.xml', 'dash': 'sheet2.xml', 'res': 'sheet3.xml', 'smoking': 'sheet4.xml', 'diabetes': 'sheet5.xml', 'obesity': 'sheet6.xml'}
+NAMES = {'us': 'US example', 'dash': 'data entry DASHBOARD', 'res': 'select results DASHBOARD', 'smoking': 'Smoking', 'diabetes': 'Diabetes PG', 'obesity': 'BMI>30'}
 trees = {k: etree.parse(P('xl/worksheets', v)) for k, v in SHEETS.items()}
 def cell(sh, ref):
     c = trees[sh].getroot().find('.//d:sheetData/d:row/d:c[@r="%s"]' % ref, N)
@@ -103,6 +103,57 @@ def new_cell(sh, ref):
 for ref, note, lab in [('H66', NOTE_X, 'Female infertility'), ('H74', NOTE_X, 'Spontaneous abortion'), ('H67', NOTE_E, 'Ectopic pregnancy')]:
     assert cur(cell('dash', 'A' + ref[1:])).startswith(lab), ref
     new_cell('dash', ref); set_text('dash', ref, note)
+
+# 6b. US example sheet: odds ratios linked to the Smoking sheet, and attributable cleft cases for each state.
+#     Its exposure data is smoking among women of childbearing age, not during pregnancy, so the counts are illustrative.
+def get_cell(sh, ref):
+    m = re.match(r'([A-Z]+)(\d+)', ref); data = trees[sh].getroot().find('d:sheetData', N)
+    row = data.find('d:row[@r="%s"]' % m.group(2), N)
+    if row is None:
+        row = etree.Element(q('row')); row.set('r', m.group(2))
+        later = [x for x in data.findall(q('row')) if int(x.get('r')) > int(m.group(2))]
+        (later[0].addprevious(row) if later else data.append(row))
+    c = row.find('d:c[@r="%s"]' % ref, N)
+    if c is None:
+        key = lambda col: (len(col), col)
+        c = etree.Element(q('c')); c.set('r', ref)
+        before = [x for x in row.findall(q('c')) if key(re.match(r'[A-Z]+', x.get('r')).group(0)) < key(m.group(1))]
+        (before[-1].addnext(c) if before else row.insert(0, c))
+        if row.get('spans'): row.attrib.pop('spans')
+    return c
+def put_formula(sh, ref, ftext, style=None):
+    c = get_cell(sh, ref); old = cur(c) if len(c) else None
+    for ch in list(c): c.remove(ch)
+    c.attrib.pop('t', None)
+    if style is not None: c.set('s', str(style))
+    f = etree.SubElement(c, q('f')); f.text = ftext; etree.SubElement(c, q('v')).text = '0'
+    LOG.append((NAMES[sh], ref, old, '=' + ftext))
+# number style for case counts: a copy of the column's cell style with format #,##0
+st_path = P('xl/styles.xml'); st = open(st_path).read()
+m = re.search(r'<cellXfs count="(\d+)">(.*?)</cellXfs>', st, re.S); xfs = re.findall(r'<xf\b[^>]*?(?:/>|>.*?</xf>)', m.group(2), re.S)
+base = xfs[409]
+nx = re.sub(r'numFmtId="\d+"', 'numFmtId="3"', base)
+nx = nx.replace('<xf ', '<xf applyNumberFormat="1" ', 1) if 'applyNumberFormat' not in nx else re.sub(r'applyNumberFormat="\d"', 'applyNumberFormat="1"', nx)
+CNT = len(xfs)
+st = st.replace(m.group(0), '<cellXfs count="%d">%s%s</cellXfs>' % (CNT + 1, m.group(2), nx))
+open(st_path, 'w').write(st)
+assert cur(cell('us', 'K5')) == cur(cell('us', 'B5')) == 'Alabama' and cur(cell('us', 'K55')) == cur(cell('us', 'B55'))
+set_text('us', 'H1', 'OR, cleft lip with or without palate (Smoking sheet)')
+set_text('us', 'I1', 'OR, cleft palate (Smoking sheet)')
+put_formula('us', 'H2', 'Smoking!D22'); put_formula('us', 'I2', 'Smoking!D21')
+set_text('us', 'H3', 'Cleft lip with or without palate: cases attributable to smoking')
+set_text('us', 'I3', 'Cleft palate: cases attributable to smoking')
+for r in range(5, 56):
+    for col, srow in (('H', 22), ('I', 21)):
+        put_formula('us', '%s%d' % (col, r),
+            '$C{r}*Smoking!$B${s}/10000*($L{r}/100*({c}$2-1))/(1+$L{r}/100*({c}$2-1))'.format(r=r, s=srow, c=col), CNT)
+get_cell('us', 'B61'); set_text('us', 'B61', 'Total, 50 states and District of Columbia')
+put_formula('us', 'C61', 'SUM(C5:C55)', cell('us', 'C55').get('s'))
+put_formula('us', 'H61', 'SUM(H5:H55)', CNT); put_formula('us', 'I61', 'SUM(I5:I55)', CNT)
+get_cell('us', 'B1'); set_text('us', 'B1', 'Illustrative only (2026): attributable cleft cases = births x cleft prevalence (Smoking sheet, per 10,000) x PAF, '
+    'with PAF from Levin\'s formula using the odds ratios on the Smoking sheet. The exposure in column L is smoking among women of '
+    'childbearing age, which is higher than smoking during pregnancy, so these counts overstate the cases attributable to smoking in pregnancy. '
+    'The previous relative risks (1.31 and 1.49) had no source in the workbook. Territories have no smoking data and are left blank.')
 
 # 7. Text corrections in all shared strings (FAQ, labels, references)
 fixes = [(r['find'], r['replace']) for r in U['replaceText']]
