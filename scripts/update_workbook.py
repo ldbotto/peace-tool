@@ -1,0 +1,157 @@
+"""Apply the PEACE web-app corrections (data/updates.json) to the original Excel workbook.
+
+    python3 scripts/update_workbook.py peace_tool_2026_open.xlsx peace_tool_2026_updated.xlsx
+
+Edits the workbook XML in place (formatting, images, comments and charts are kept), recomputes the
+cached values of every formula (scripts/recalc_workbook.py), sets Excel to recalculate on open, and adds
+a "Corrections 2026" sheet listing each changed cell. Needs Python 3 with lxml.
+"""
+import sys, os, re, json, shutil, subprocess, tempfile, zipfile
+from lxml import etree
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+xlsx_in, out = sys.argv[1], sys.argv[2]
+upd_path = os.path.join(ROOT, 'data', 'updates.json')
+src = tempfile.mkdtemp()
+with zipfile.ZipFile(xlsx_in) as z: z.extractall(src)
+NS = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main'; N = {'d': NS}
+q = lambda t: '{%s}%s' % (NS, t)
+U = json.load(open(upd_path))
+P = lambda *a: os.path.join(src, *a)
+LOG = []   # (sheet, cell, old, new)
+
+ss_tree = etree.parse(P('xl/sharedStrings.xml')); sst = ss_tree.getroot()
+def si_text(si): return ''.join(si.xpath('.//d:t/text()', namespaces=N))
+def add_string(text):
+    si = etree.SubElement(sst, q('si')); t = etree.SubElement(si, q('t')); t.text = text
+    t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+    sst.set('uniqueCount', str(len(sst))); return len(sst) - 1
+
+SHEETS = {'dash': 'sheet2.xml', 'res': 'sheet3.xml', 'smoking': 'sheet4.xml', 'diabetes': 'sheet5.xml', 'obesity': 'sheet6.xml'}
+NAMES = {'dash': 'data entry DASHBOARD', 'res': 'select results DASHBOARD', 'smoking': 'Smoking', 'diabetes': 'Diabetes PG', 'obesity': 'BMI>30'}
+trees = {k: etree.parse(P('xl/worksheets', v)) for k, v in SHEETS.items()}
+def cell(sh, ref):
+    c = trees[sh].getroot().find('.//d:sheetData/d:row/d:c[@r="%s"]' % ref, N)
+    if c is None: raise SystemExit('missing cell %s!%s' % (sh, ref))
+    return c
+def cur(c):
+    v = c.find(q('v')); f = c.find(q('f'))
+    s = None if v is None else v.text
+    if c.get('t') == 's' and s is not None: s = si_text(sst[int(s)])
+    return ('=' + f.text if f is not None and f.text else '') or s
+def set_text(sh, ref, text):
+    c = cell(sh, ref); old = cur(c)
+    for ch in list(c): c.remove(ch)
+    c.set('t', 's'); v = etree.SubElement(c, q('v')); v.text = str(add_string(text))
+    LOG.append((NAMES[sh], ref, old, text))
+def set_num(sh, ref, x):
+    c = cell(sh, ref); old = cur(c)
+    for ch in list(c): c.remove(ch)
+    if 't' in c.attrib: del c.attrib['t']
+    v = etree.SubElement(c, q('v')); v.text = repr(float(x)) if x != int(x) else str(int(x))
+    LOG.append((NAMES[sh], ref, old, x))
+def set_formula(sh, ref, ftext):
+    c = cell(sh, ref); f = c.find(q('f')); old = '=' + f.text; f.text = ftext
+    LOG.append((NAMES[sh], ref, old, '=' + ftext))
+
+# 1. Odds ratios and their references
+OR = {(o['riskFactor'], o['outcome']): o for o in U['orUpdates']}
+OR_CELLS = [('smoking', 29, 'Sudden infant death', 'A50'),
+            ('diabetes', 13, 'All major congenital anomalies', 'A25'),
+            ('diabetes', 12, 'Preterm birth', 'A24'),
+            ('diabetes', 11, 'Perinatal death', 'A23')]
+for sh, row, outcome, refcell in OR_CELLS:
+    lab = cur(cell(sh, 'A%d' % row)).strip()
+    assert lab == outcome, (sh, row, lab)
+    o = OR[(sh, outcome)]
+    set_num(sh, 'D%d' % row, o['or']); set_num(sh, 'F%d' % row, o['lo']); set_num(sh, 'H%d' % row, o['hi'])
+    set_text(sh, refcell, o['ref'] + ' ' + o['note'])
+
+# 2. Exposure prevalence defaults (stored as proportions) and their references
+for i, d in enumerate(U['rfDefaults']):
+    set_num('dash', 'E%d' % (8 + i), round(d['prev'] / 100, 6))
+    set_text('dash', 'A%d' % (62 + i), d['exposureRef'])
+
+# 3. Cases prevented: potential impact fraction (shared master formula; relative refs carry down)
+for sh, ref in [('smoking', 'AB9'), ('diabetes', 'AB9'), ('obesity', 'AB9')]:
+    set_formula(sh, ref, 'K9*(B$6*AA$6*(D9-1))/(1+B$6*(D9-1))')
+
+# 4. Defaults: blank region, 0% reduction
+set_text('dash', 'B4', '')
+for sh in ('smoking', 'diabetes', 'obesity'): set_num(sh, 'AA6', 0)
+
+# 5. Outcome renames (child outcomes)
+REN = U['renameOutcomes']
+for sh, ref, row in [('dash', 'A55', '55'), ('dash', 'A56', '56'), ('dash', 'A57', '57'),
+                     ('obesity', 'A34', '55'), ('smoking', 'A32', '56'), ('smoking', 'A33', '57'),
+                     ('res', 'A55', '55'), ('res', 'A56', '56'), ('res', 'A57', '57')]:
+    set_text(sh, ref, REN[row])
+
+# 6. Notes on outcomes the app leaves out or shows as a fraction only
+NOTE_X = 'Note (2026): the PEACE web app leaves this outcome out, because it mostly occurs without a birth, so case counts per birth do not apply. '
+NOTE_E = 'Note (2026): measured per pregnancy, not per birth, so the PEACE web app shows the attributable fraction only. '
+for ref, note in [('A66', NOTE_X), ('A74', NOTE_X), ('A67', NOTE_E)]:
+    set_text('dash', ref, note + cur(cell('dash', ref)))
+
+# 7. Text corrections in all shared strings (FAQ, labels, references)
+fixes = [(r['find'], r['replace']) for r in U['replaceText']]
+fixes = [(f, "'bias factor' field on the data entry dashboard") if 'Population inputs' in r else (f, r) for f, r in fixes]
+for f, r in fixes:
+    hits = 0
+    for si in sst:
+        whole = si_text(si)
+        if f not in whole: continue
+        ts = [t for t in si.findall('.//' + q('t'))]
+        while f in si_text(si):
+            texts = [t.text or '' for t in ts]; whole = ''.join(texts); a = whole.index(f); b = a + len(f)
+            pos = 0; first = True
+            for t, tx in zip(ts, texts):
+                s0, s1 = pos, pos + len(tx); pos = s1
+                if s1 <= a or s0 >= b: continue
+                keep_l = tx[:max(0, a - s0)]; keep_r = tx[max(0, b - s0):] if s1 > b else ''
+                t.text = keep_l + (r if first else '') + keep_r; first = False
+                t.set('{http://www.w3.org/XML/1998/namespace}space', 'preserve')
+            hits += 1
+    LOG.append(('(all sheets)', 'text', f, r)); print('replace %-45r -> %d string(s)' % (f[:45], hits))
+
+# write sheets and strings
+for k, t in trees.items(): t.write(P('xl/worksheets', SHEETS[k]), xml_declaration=True, encoding='UTF-8', standalone=True)
+
+# calcChain: drop cells that are no longer formulas (Diabetes D12/F12/H12, sheetId 20)
+cc = open(P('xl/calcChain.xml')).read()
+for r in ('D12', 'F12', 'H12'): cc = cc.replace('<c r="%s" i="20"/>' % r, '')
+open(P('xl/calcChain.xml'), 'w').write(cc)
+
+# workbook: full recalculation on open
+wb = open(P('xl/workbook.xml')).read()
+wb = wb.replace('<calcPr calcId="191029"/>', '<calcPr calcId="191029" fullCalcOnLoad="1"/>')
+
+# 8. New sheet listing every change
+def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;')
+def col(i): return chr(65 + i)
+rows = [('PEACE workbook: corrections applied in 2026 (matching the PEACE web app, https://ldbotto.github.io/peace-tool/)',),
+        ('Cases prevented now use the potential impact fraction: K x p x r x (RR - 1) / [1 + p(RR - 1)], where p is the adjusted exposure prevalence and r the reduction. The earlier formula, expected cases x [PAF(p) - PAF(p\u2032)], understated cases prevented by a factor of 1 / [1 + p\u2032(RR - 1)].',),
+        (),
+        ('Sheet', 'Cell', 'Previous value', 'New value')] + [tuple(map(str, l)) for l in LOG]
+xr = []
+for i, r in enumerate(rows, 1):
+    cs = ''.join('<c r="%s%d" t="inlineStr"%s><is><t xml:space="preserve">%s</t></is></c>' % (col(j), i, ' s="0"', esc(v)) for j, v in enumerate(r))
+    xr.append('<row r="%d">%s</row>' % (i, cs))
+sheet = ('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="%s"><cols><col min="1" max="1" width="24" customWidth="1"/>'
+         '<col min="2" max="2" width="10" customWidth="1"/><col min="3" max="4" width="80" customWidth="1"/></cols><sheetData>%s</sheetData></worksheet>') % (NS, ''.join(xr))
+open(P('xl/worksheets/sheet10.xml'), 'w').write(sheet)
+wb = wb.replace('</sheets>', '<sheet name="Corrections 2026" sheetId="37" r:id="rId99"/></sheets>')
+open(P('xl/workbook.xml'), 'w').write(wb)
+rl = open(P('xl/_rels/workbook.xml.rels')).read()
+rl = rl.replace('</Relationships>', '<Relationship Id="rId99" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet10.xml"/></Relationships>')
+open(P('xl/_rels/workbook.xml.rels'), 'w').write(rl)
+ct = open(P('[Content_Types].xml')).read()
+ct = ct.replace('</Types>', '<Override PartName="/xl/worksheets/sheet10.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/></Types>')
+open(P('[Content_Types].xml'), 'w').write(ct)
+ss_tree.write(P('xl/sharedStrings.xml'), xml_declaration=True, encoding='UTF-8', standalone=True)
+subprocess.run([sys.executable, os.path.join(ROOT, 'scripts', 'recalc_workbook.py'), src], check=True)
+names = sorted(os.path.relpath(os.path.join(dp, f), src) for dp, _, fs in os.walk(src) for f in fs)
+names.remove('[Content_Types].xml')
+with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED) as z:
+    for n in ['[Content_Types].xml'] + names: z.write(os.path.join(src, n), n)
+shutil.rmtree(src)
+print(len(LOG), 'cell changes; written', out)
