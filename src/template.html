@@ -7,15 +7,23 @@
 <style>
 :root{
   --bg:#f7f7f5; --panel:#ffffff; --ink:#1d2329; --muted:#5d6670; --line:#e3e5e8; --soft:#f0f2f4;
-  --accent:#1f6f8b; --accent-soft:#e3f0f4; --accent2:#c26a2b; --warn:#a15c00; --warn-bg:#fff4e0; --changed:#fff8d6;
+  --accent:#1f6f8b; --accent-soft:#e3f0f4; --accent2:#c26a2b; --accent2-text:#a5541c; --link:#1f6f8b; --btn-bg:#1f6f8b; --warn:#a15c00; --warn-bg:#fff4e0; --changed:#fff8d6;
   --radius:10px; --shadow:0 1px 2px rgba(0,0,0,.05),0 2px 8px rgba(0,0,0,.04);
   font-family: system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#15191d; --panel:#1d2227; --ink:#e7eaee; --muted:#9aa4ae; --line:#2e353c; --soft:#252b31;
-    --accent:#5fb3cf; --accent-soft:#1f3640; --accent2:#e3955c; --warn:#f0b35a; --warn-bg:#3a2d17; --changed:#3a3518; }
+    --accent:#5fb3cf; --accent-soft:#1f3640; --accent2:#e3955c; --accent2-text:#e3955c; --link:#7cc4dc; --btn-bg:#1f6f8b; --warn:#f0b35a; --warn-bg:#3a2d17; --changed:#3a3518; }
 }
 *{box-sizing:border-box}
+a{color:var(--link)}
+.skip{position:absolute;left:8px;top:-60px;z-index:100;background:var(--btn-bg);color:#fff;padding:8px 14px;border-radius:6px;font-weight:600}
+.skip:focus{top:8px}
+.scroll:focus-visible,[role=tabpanel]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
 body{margin:0;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.45}
 header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 24px 0}
 .brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
@@ -28,12 +36,15 @@ nav button:hover{color:var(--ink)}
 nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
 section.tab{display:none} section.tab.active{display:block}
+@media (max-width:480px){main{padding:14px 10px 40px}.panel{padding:12px}header{padding:10px 12px 0}}
 .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:16px}
 .panel h2{font-size:16px;margin:0 0 10px}
 .panel h3{font-size:14px;margin:14px 0 6px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
 .grid2{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.4fr);gap:16px}
-@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.grid2>*,.xp-grid>*,.xp-vis>*{min-width:0}
+.panel a[href^=http],.refs a,.panel li,.panel p{overflow-wrap:anywhere}
+@media (max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
 label.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:13px;margin-bottom:10px}
 label.field span.hint{font-weight:400;color:var(--muted);font-size:12px}
 input[type=text],input[type=number],input[type=search]{font:inherit;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 8px;width:100%}
@@ -49,15 +60,15 @@ td.num-in{width:120px} td.num-in input{padding:4px 6px}
 td.range-in{width:132px;white-space:nowrap} td.range-in input{width:52px} .warn-range{font-size:11px;color:#b45309;white-space:normal;text-align:left}
 .btn{font:inherit;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
 .btn:hover{border-color:var(--accent);color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
 .btn.primary:hover{filter:brightness(1.08);color:#fff}
-.btn.tiny{padding:2px 7px;font-size:12px}
+.btn.tiny{padding:4px 8px;font-size:12px;min-height:26px;min-width:26px}
 .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .toolbar .spacer{flex:1}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{border:0;background:var(--panel);font:inherit;padding:7px 14px;cursor:pointer;color:var(--muted)}
 .seg button+button{border-left:1px solid var(--line)}
-.seg button[aria-pressed="true"]{background:var(--accent);color:#fff}
+.seg button[aria-pressed="true"]{background:var(--btn-bg);color:#fff}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-bottom:16px}
 .kpi{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px 14px}
 .kpi .k{font-size:12px;color:var(--muted)} .kpi .v{font-size:22px;font-weight:650;margin-top:2px}
@@ -70,7 +81,7 @@ td.range-in{width:132px;white-space:nowrap} td.range-in input{width:52px} .warn-
 .kpi .v small{font-size:13px;font-weight:500;color:var(--muted)}
 .slider-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .slider-row input[type=range]{flex:1;min-width:200px;accent-color:var(--accent2)}
-.slider-row .val{font-weight:700;font-size:18px;min-width:54px;color:var(--accent2)}
+.slider-row .val{font-weight:700;font-size:18px;min-width:54px;color:var(--accent2-text)}
 .warn{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:600;cursor:help}
 .upd{display:inline-block;background:var(--accent-soft);color:var(--accent);border-radius:4px;padding:0 5px;font-size:11.5px;font-weight:600;cursor:help}
 .guide{background:var(--accent-soft);border-radius:8px;padding:10px 14px;margin:10px 0 0;font-size:13px}
@@ -84,7 +95,7 @@ td .help{margin:2px 0 0}
 .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
 .card p{margin:6px 0 0;line-height:1.5}
 .card-k{font-weight:700;font-size:15px;color:var(--accent)}
-.example{border-left:4px solid var(--accent2)} .example .card-k{color:var(--accent2)} .example p{line-height:1.55;margin:6px 0}
+.example{border-left:4px solid var(--accent2)} .example .card-k{color:var(--accent2-text)} .example p{line-height:1.55;margin:6px 0}
 .steps{padding-left:20px;margin:6px 0} .steps li{margin:6px 0;line-height:1.5}
 .readme{background:var(--soft);border-radius:8px;padding:10px 14px;font-size:13px;line-height:1.5;margin-bottom:16px}
 .readme b{color:var(--ink)}
@@ -93,7 +104,7 @@ td .help{margin:2px 0 0}
 .badge-common{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11px;font-weight:600;cursor:help}
 .limits{max-width:960px} .limits p,.limits li{line-height:1.6} .limits h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
 .limits ul{padding-left:20px} .limits li{margin:4px 0}
-.toc{display:flex;flex-wrap:wrap;gap:6px 14px;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
+.toc{display:flex;flex-wrap:wrap;gap:2px 14px;background:var(--soft);border-radius:8px;padding:8px 12px;font-size:13px;margin:8px 0}
 .quote{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 6px 6px 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
@@ -126,7 +137,8 @@ input.invalid,input.invalid:focus{border-color:#c0392b;outline:2px solid #c0392b
 .uses i.smoking{background:#e3f0f4;color:#1f6f8b} .uses i.diabetes{background:#f6e7dc;color:#9a4f1a} .uses i.obesity{background:#e8eef9;color:#3a5a9a}
 @media (prefers-color-scheme: dark){ .uses i.smoking{background:#1f3640;color:#8fd0e6} .uses i.diabetes{background:#3d2a1c;color:#f0b98f} .uses i.obesity{background:#232f45;color:#a9c0ec} }
 .unused{color:var(--muted);font-size:11.5px;margin-left:6px;font-style:italic}
-.info{font:inherit;font-size:12px;line-height:1;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:50%;width:18px;height:18px;padding:0;margin-left:4px;cursor:pointer;vertical-align:1px}
+.info{font:inherit;font-size:12px;line-height:1;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:50%;width:24px;height:24px;padding:0;margin-left:4px;cursor:pointer;vertical-align:0}
+@media (pointer:coarse){.info{width:32px;height:32px}.btn.tiny{min-height:32px;min-width:32px}nav button{min-height:44px}}
 .info:hover,.info:focus-visible{border-color:var(--accent)}
 .tooltip.wide{max-width:440px;line-height:1.45}
 .out-wrap{border:1px solid var(--line);border-radius:8px}
@@ -136,6 +148,7 @@ td.def{white-space:nowrap}
 .rf-table th:first-child,.rf-table tr.rf-vals td:first-child{text-align:right}
 .rf-table td.range-in{width:150px} .rf-table td.range-in input{width:60px}
 .rf-table td.num-in{width:84px}
+@media (max-width:480px){.rf-table td,.rf-table th{padding-left:3px;padding-right:3px}.rf-table td.num-in{width:auto}}
 .rf-name{font-weight:600}
 dialog{border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:min(760px,94vw);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(0,0,0,.35)}
@@ -147,6 +160,8 @@ dialog textarea{width:100%;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Conso
 details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-weight:600}
 .refs li{margin-bottom:6px;font-size:13px}
 .chart-wrap{width:100%;overflow-x:auto}
+.toc a{padding:3px 0;min-height:24px;display:inline-flex;align-items:center}
+@media (pointer:coarse){input[type=range]{min-height:28px}}
 svg text{fill:var(--ink);font-family:inherit}
 .legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:4px 0 8px}
 .legend i{display:inline-block;vertical-align:middle;margin-right:6px}
@@ -189,13 +204,13 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .xp-card .k{font-size:12px;color:var(--muted);font-weight:600}
 .xp-card .v{font-size:26px;font-weight:700;margin:2px 0;font-variant-numeric:tabular-nums}
 .xp-card .d{font-size:12px;color:var(--muted);line-height:1.35}
-.xp-card.orange{border-top-color:var(--accent2)} .xp-card.orange .v{color:var(--accent2)}
+.xp-card.orange{border-top-color:var(--accent2)} .xp-card.orange .v{color:var(--accent2-text)}
 .xp-card.na .v{color:var(--muted);font-size:18px}
 .work{line-height:1.6} .work .formula{display:block;margin:8px 0;overflow-x:auto}
 .work .step{font-family:Cambria,Georgia,serif;font-size:15px;margin:2px 0 2px 14px}
 .work .when{background:var(--accent-soft);border-radius:6px;padding:8px 12px;margin-top:10px;font-size:13px}
 .xp-vis{display:grid;grid-template-columns:minmax(260px,1fr) minmax(300px,1.3fr);gap:16px}
-@media (max-width:1100px){.xp-vis{grid-template-columns:1fr}}
+@media (max-width:1100px){.xp-vis{grid-template-columns:minmax(0,1fr)}}
 .dots svg circle{transition:fill .35s ease}
 .xp-svg svg{display:block;width:100%;height:auto;cursor:crosshair}
 .xp-svg text{font-size:11px}
@@ -248,6 +263,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </style>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header>
   <div class="brand">
     <h1>PEACE</h1>
@@ -255,23 +271,23 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="byline">Lorenzo Botto, MD and Pierpaolo Mastroiacovo, MD – International Center on Birth Defects, ICBDSR, 2027</div>
   <nav role="tablist" id="tabs">
-    <button role="tab" data-tab="welcome" aria-selected="true">Start here</button>
-    <button role="tab" data-tab="inputs" aria-selected="false">1 · Population inputs</button>
-    <button role="tab" data-tab="results">2 · Results by risk factor</button>
-    <button role="tab" data-tab="compare">Compare risk factors</button>
-    <button role="tab" data-tab="explore">Explore the formulas</button>
-    <button role="tab" data-tab="ors">Odds ratios &amp; sources</button>
-    <button role="tab" data-tab="limits">Interpreting the estimates</button>
-    <button role="tab" data-tab="about">About &amp; FAQ</button>
+    <button role="tab" data-tab="welcome" id="tabbtn-welcome" aria-controls="tab-welcome" aria-selected="true" tabindex="0">Start here</button>
+    <button role="tab" data-tab="inputs" id="tabbtn-inputs" aria-controls="tab-inputs" aria-selected="false" tabindex="-1">1 · Population inputs</button>
+    <button role="tab" data-tab="results" id="tabbtn-results" aria-controls="tab-results" aria-selected="false" tabindex="-1">2 · Results by risk factor</button>
+    <button role="tab" data-tab="compare" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1">Compare risk factors</button>
+    <button role="tab" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1">Explore the formulas</button>
+    <button role="tab" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1">Odds ratios &amp; sources</button>
+    <button role="tab" data-tab="limits" id="tabbtn-limits" aria-controls="tab-limits" aria-selected="false" tabindex="-1">Interpreting the estimates</button>
+    <button role="tab" data-tab="about" id="tabbtn-about" aria-controls="tab-about" aria-selected="false" tabindex="-1">About &amp; FAQ</button>
   </nav>
 </header>
 <div class="invalid-bar" id="invalid-bar" role="status" aria-live="polite"></div>
 <div class="share-bar" id="share-bar" role="status" aria-live="polite"></div>
 
-<main>
+<main id="main" tabindex="-1">
 <noscript><div class="note" style="font-size:15px">PEACE needs JavaScript to fill in its tables and charts. Open this file in a web browser such as Chrome, Edge, Firefox or Safari. Previews inside Box, email or other apps often turn JavaScript off.</div></noscript>
 <!-- ============ WELCOME ============ -->
-<section class="tab active" id="tab-welcome" data-print="no">
+<section class="tab active" id="tab-welcome" role="tabpanel" aria-labelledby="tabbtn-welcome" tabindex="-1" data-print="no">
   <div class="panel hero">
     <h2>How many cases of birth defects and other adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes or obesity, and how many might be avoided if exposure fell?</h2>
     <p>PEACE estimates this for a country or region by combining published relative risks for each risk factor with local data on births, outcomes and exposures. The estimates assume that the associations are causal and carry the limitations described under <a href="#" data-goto="limits">Interpreting the estimates</a>. PEACE is free, runs in the browser and needs no statistical software.</p>
@@ -330,7 +346,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 
 <!-- ============ INPUTS ============ -->
-<section class="tab" id="tab-inputs" data-print="no">
+<section class="tab" id="tab-inputs" role="tabpanel" aria-labelledby="tabbtn-inputs" tabindex="-1" data-print="no">
   <div class="panel">
     <div class="toolbar">
       <div class="muted">Enter data for your population, or keep the defaults from the literature. Changes are saved in this browser automatically; edited values are highlighted.</div>
@@ -421,7 +437,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 
 <!-- ============ RESULTS ============ -->
-<section class="tab" id="tab-results">
+<section class="tab" id="tab-results" role="tabpanel" aria-labelledby="tabbtn-results" tabindex="-1">
   <div class="panel no-print">
     <div class="toolbar">
       <span class="seg" id="rf-seg"></span>
@@ -438,8 +454,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h2>Prevention scenario</h2>
     <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. The orange figures show how many cases would then be avoided.<br><span class="caution"><span class="warn-ic">⚠</span> Best case: assumes women who stop being exposed have the risk of women never exposed.</span></p>
     <div class="slider-row">
-      <span>If an intervention reduces exposure by</span>
-      <input type="range" id="red-slider" min="0" max="100" step="1">
+      <span id="red-lab">If an intervention reduces exposure by</span>
+      <input type="range" id="red-slider" aria-labelledby="red-lab" min="0" max="100" step="1">
       <span class="val" id="red-val"></span>
       <span class="muted" id="red-text"></span>
     </div>
@@ -454,26 +470,26 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       </span>
     </div>
     <div class="legend" id="chart-legend"></div>
-    <div class="chart-wrap" id="chart"></div>
+    <div class="chart-wrap" id="chart" tabindex="0" role="region" aria-label="Chart of attributable and preventable cases"></div>
   </div>
   <div class="panel">
     <h2>Detailed results</h2>
-    <div class="scroll"><table id="res-table"></table></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Results table"><table id="res-table"></table></div>
     <p class="small muted"><span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Subtotals (e.g. cardiovascular defects) include other rows. Ectopic pregnancy is measured per pregnancy, not per birth, so only its attributable fraction is shown. Case counts are rounded to 2 significant figures; the CSV download has full precision. Method: Levin’s formula with odds ratios as relative risks; cases prevented use the potential impact fraction (see About &amp; FAQ). UI = 95% uncertainty interval, from 10,000 Monte Carlo draws (fixed seed). <span id="ui-note"></span></p>
   </div>
 </section>
 
 <!-- ============ COMPARE ============ -->
-<section class="tab" id="tab-compare">
+<section class="tab" id="tab-compare" role="tabpanel" aria-labelledby="tabbtn-compare" tabindex="-1">
   <div class="panel">
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add estimates across risk factors: they overlap, because many women have more than one exposure.</p>
-    <div class="scroll" style="max-height:none"><table id="cmp-table"></table></div>
+    <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
   </div>
 </section>
 
 <!-- ============ EXPLORE ============ -->
-<section class="tab" id="tab-explore" data-print="no">
+<section class="tab" id="tab-explore" role="tabpanel" aria-labelledby="tabbtn-explore" tabindex="-1" data-print="no">
   <div class="panel">
     <h2>Explore how the attributable fraction behaves</h2>
     <p class="xp-lead">Move the sliders and watch how the attributable fraction responds to how common the exposure is and how strongly it is associated with the outcome. Compare four standard formulas side by side. This page is a sandbox: nothing here changes your population inputs or results.</p>
@@ -487,37 +503,37 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <div class="xp-load">
         <label class="small muted" for="xp-rf">Start from a PEACE estimate</label>
         <div class="toolbar">
-          <select id="xp-rf"></select><select id="xp-out"></select>
+          <select id="xp-rf"></select><select id="xp-out" aria-label="Outcome"></select>
           <button class="btn tiny" id="xp-load">Load</button>
         </div>
       </div>
       <div class="xp-row">
-        <div class="xp-lab"><span>Exposure prevalence, <i>p</i></span><span><input type="number" id="xp-p-n" min="0" max="100" step="0.1"> %</span></div>
-        <input type="range" id="xp-p" min="0" max="100" step="0.1">
+        <div class="xp-lab"><span id="xp-p-lab">Exposure prevalence, <i>p</i></span><span><input type="number" id="xp-p-n" aria-labelledby="xp-p-lab" min="0" max="100" step="0.1"> %</span></div>
+        <input type="range" id="xp-p" aria-labelledby="xp-p-lab" min="0" max="100" step="0.1">
         <div class="help">Share of the population (here, pregnant women) who are exposed.</div>
       </div>
       <div class="xp-row">
         <div class="xp-lab"><span>Effect measure</span>
           <span class="seg seg-sm" id="xp-meas"><button data-v="rr">Relative risk</button><button data-v="or">Odds ratio</button></span></div>
-        <div class="xp-lab"><span id="xp-r-lab">Relative risk, <i>RR</i></span><span><input type="number" id="xp-r-n" min="0.1" max="50" step="0.01"></span></div>
-        <input type="range" id="xp-r" min="-1" max="1.5" step="0.005">
+        <div class="xp-lab"><span id="xp-r-lab">Relative risk, <i>RR</i></span><span><input type="number" id="xp-r-n" aria-labelledby="xp-r-lab" min="0.1" max="50" step="0.01"></span></div>
+        <input type="range" id="xp-r" aria-labelledby="xp-r-lab" min="-1" max="1.5" step="0.005">
         <div class="help">Logarithmic scale, 0.1 to 30. Values below 1 mean the exposure is associated with fewer cases.</div>
       </div>
       <div class="xp-row">
-        <div class="xp-lab"><span>Outcome frequency, <i>P</i></span><span><input type="number" id="xp-P-n" min="0.01" max="5000" step="any"> /10,000</span></div>
-        <input type="range" id="xp-P" min="-2" max="3.699" step="0.01">
+        <div class="xp-lab"><span id="xp-P-lab">Outcome frequency, <i>P</i></span><span><input type="number" id="xp-P-n" aria-labelledby="xp-P-lab" min="0.01" max="5000" step="any"> /10,000</span></div>
+        <input type="range" id="xp-P" aria-labelledby="xp-P-lab" min="-2" max="3.699" step="0.01">
         <div class="help">Cases per 10,000 births, all women. Needed to correct an odds ratio and to turn shares into numbers of cases.</div>
       </div>
       <div class="xp-row">
-        <div class="xp-lab"><span>Exposure among cases, <i>p<sub>c</sub></i></span>
+        <div class="xp-lab"><span id="xp-pc-lab">Exposure among cases, <i>p<sub>c</sub></i></span>
           <span class="seg seg-sm" id="xp-pcm"><button data-v="auto">Derived</button><button data-v="set">Set</button></span></div>
-        <div class="xp-lab"><span class="small muted" id="xp-pc-note"></span><span><input type="number" id="xp-pc-n" min="0" max="100" step="0.1"> %</span></div>
-        <input type="range" id="xp-pc" min="0" max="100" step="0.1">
+        <div class="xp-lab"><span class="small muted" id="xp-pc-note"></span><span><input type="number" id="xp-pc-n" aria-labelledby="xp-pc-lab" min="0" max="100" step="0.1"> %</span></div>
+        <input type="range" id="xp-pc" aria-labelledby="xp-pc-lab" min="0" max="100" step="0.1">
         <div class="help">Used by Miettinen’s formula. “Derived” computes it from <i>p</i> and <i>RR</i>, which holds when there is no confounding. Set it yourself to see what happens when the relative risk has been adjusted for confounders.</div>
       </div>
       <div class="xp-row">
-        <div class="xp-lab"><span>Reduction in exposure</span><span><input type="number" id="xp-red-n" min="0" max="100" step="1"> %</span></div>
-        <input type="range" id="xp-red" min="0" max="100" step="1" class="xp-orange">
+        <div class="xp-lab"><span id="xp-red-lab">Reduction in exposure</span><span><input type="number" id="xp-red-n" aria-labelledby="xp-red-lab" min="0" max="100" step="1"> %</span></div>
+        <input type="range" id="xp-red" aria-labelledby="xp-red-lab" min="0" max="100" step="1" class="xp-orange">
         <div class="help">For the potential impact fraction: exposure falls from <i>p</i> to <i>p</i> × (1 − reduction).</div>
       </div>
     </div>
@@ -572,7 +588,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 
 <!-- ============ ORS ============ -->
-<section class="tab" id="tab-ors" data-print="no">
+<section class="tab" id="tab-ors" role="tabpanel" aria-labelledby="tabbtn-ors" tabindex="-1" data-print="no">
   <div class="panel">
     <div class="toolbar">
       <span class="seg" id="rf-seg2"></span>
@@ -581,7 +597,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     </div>
     <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br><span class="caution"><span class="warn-ic">⚠</span> They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</span></p>
     <div class="note" id="or-check" hidden></div>
-    <div class="scroll"><table id="or-table"></table></div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Odds ratios table"><table id="or-table"></table></div>
   </div>
   <div class="panel">
     <h2>References for odds ratios</h2>
@@ -590,7 +606,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 
 <!-- ============ LIMITATIONS ============ -->
-<section class="tab" id="tab-limits" data-print="no">
+<section class="tab" id="tab-limits" role="tabpanel" aria-labelledby="tabbtn-limits" tabindex="-1" data-print="no">
   <div class="panel limits">
     <h2>Interpreting the estimates: assumptions and limitations</h2>
     <p>PEACE uses the standard counterfactual definition. The attributable fraction is the proportion of cases that would not have occurred had the exposure been absent, all else being equal. Attributable cases apply that proportion to the expected number of cases. The estimates are only as valid as the assumptions below. When those assumptions fail, the estimates are more often too high than too low.</p>
@@ -604,7 +620,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-or">3. Odds ratios used as relative risks</h3>
     <p>The odds ratio approximates the relative risk only when the outcome is rare, below about 10%. For common outcomes the odds ratio lies further from 1 than the relative risk, so the attributable fraction is overestimated. The table below shows this for the outcomes in PEACE that affect 10% or more, with your current inputs. The relative risk is approximated with the Zhang–Yu correction, RR ≈ OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR), where P<sub>0</sub> is the risk among the unexposed, estimated from the outcome prevalence. This correction is itself approximate, and less reliable with adjusted odds ratios, so treat it as an indication of the size of the bias. Congenital anomalies are rare, so their estimates are not affected.</p>
-    <div class="scroll" style="max-height:none"><table id="or-rr-table"></table></div>
+    <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Odds ratio versus relative risk table"><table id="or-rr-table"></table></div>
 
     <h3 id="lim-exp">4. Exposure prevalence</h3>
     <ul>
@@ -658,7 +674,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 
 <!-- ============ ABOUT ============ -->
-<section class="tab" id="tab-about" data-print="no">
+<section class="tab" id="tab-about" role="tabpanel" aria-labelledby="tabbtn-about" tabindex="-1" data-print="no">
   <div class="panel">
     <h2>How to cite</h2>
     <p class="quote">Botto LD, Mastroiacovo P. PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere [web application]. International Center on Birth Defects (ICBD), ICBDSR; 2027. Available at: <a href="https://ldbotto.github.io/peace-tool/">https://ldbotto.github.io/peace-tool/</a>. Accessed <i>date</i>.</p>
@@ -873,11 +889,16 @@ function warnBadge(r){ return r.bad ? ` <span class="warn" title="The point esti
 
 // ---------- tabs ----------
 $$("#tabs button").forEach(b=>b.onclick=()=>{
-  $$("#tabs button").forEach(x=>x.setAttribute("aria-selected", x===b));
+  $$("#tabs button").forEach(x=>{ x.setAttribute("aria-selected", x===b); x.tabIndex = x===b?0:-1; });
   $$("section.tab").forEach(s=>s.classList.toggle("active", s.id==="tab-"+b.dataset.tab));
   renderAll();
 });
-$$("[data-goto]").forEach(b=>b.onclick=e=>{ e.preventDefault(); $(`#tabs button[data-tab="${b.dataset.goto}"]`).click(); scrollTo(0,0); });
+$("#tabs").addEventListener("keydown",e=>{
+  const bs=$$("#tabs button"), i=bs.indexOf(document.activeElement); if (i<0) return;
+  const j={ArrowRight:(i+1)%bs.length,ArrowLeft:(i-1+bs.length)%bs.length,Home:0,End:bs.length-1}[e.key];
+  if (j===undefined) return; e.preventDefault(); bs[j].focus(); bs[j].click();
+});
+$$("[data-goto]").forEach(b=>b.onclick=e=>{ e.preventDefault(); $(`#tabs button[data-tab="${b.dataset.goto}"]`).click(); scrollTo(0,0); $("#tab-"+b.dataset.goto).focus({preventScroll:true}); });
 
 // ---------- limitations tab ----------
 function renderLimits(){
@@ -1065,7 +1086,7 @@ function jumpTo(t){
   const tb=$(`#tabs button[data-tab="${t.tab}"]`); if (tb.getAttribute("aria-selected")!=="true") tb.click(); else renderAll();
   if (t.tab==="inputs"){ $("#out-filter").value=""; $("#out-show").value="all"; applyOutFilter(); }
   const el=document.getElementById(t.id); if(!el) return;
-  el.scrollIntoView({block:"center", behavior:"smooth"}); el.focus({preventScroll:true});
+  el.scrollIntoView({block:"center", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); el.focus({preventScroll:true});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
 
@@ -1168,7 +1189,7 @@ slider.oninput=()=>{ S.rf[S.active].reduction=+slider.value; save(); renderResul
 // ---------- results ----------
 function renderResults(){
   const C = compute(S.active), st=S.rf[S.active];
-  slider.value = st.reduction; $("#red-val").textContent = st.reduction+"%";
+  slider.value = st.reduction; slider.setAttribute("aria-valuetext", st.reduction+"% reduction in exposure"); $("#red-val").textContent = st.reduction+"%";
   $("#red-text").textContent = `→ exposure prevalence falls from ${(C.p*100).toFixed(1)}% to ${(C.p2*100).toFixed(1)}%`;
   $$("#metric-seg button").forEach(b=>b.setAttribute("aria-pressed", b.dataset.m===S.metric));
   const rfLow = esc(C.R.name.trim().toLowerCase());
@@ -1201,7 +1222,7 @@ function renderResults(){
     : `Intervals reflect the odds ratios only; enter a 95% range for ${C.R.name.trim().toLowerCase()} prevalence on the Population inputs tab to include exposure uncertainty.`;
   const T = $("#res-table");
   T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)</th><th>Source</th><th>Expected cases</th>
-      <th>PAF (95% UI)</th><th>Attributable cases (95% UI)</th><th style="color:var(--accent2)">Cases prevented (95% UI)</th><th>Remaining attributable</th></tr></thead>
+      <th>PAF (95% UI)</th><th>Attributable cases (95% UI)</th><th style="color:var(--accent2-text)">Cases prevented (95% UI)</th><th>Remaining attributable</th></tr></thead>
     <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="9">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
       <td>${esc(r.name)}${warnBadge(r)}${r.common?` <span class="badge-common" title="Common outcome (10% or more): the odds ratio overstates the risk, so this estimate is likely too high.">common</span>`:""}</td><td>${fN(r.prev10k)}</td>
       <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
@@ -1210,7 +1231,7 @@ function renderResults(){
       <td><b>${fP(r.paf)}</b> <span class="ci">(${fP(r.pafLo)}–${fP(r.pafHi)})</span></td>
       ${r.pafOnly ? `<td class="muted" colspan="3" style="text-align:center">${esc(NOCOUNT)}</td>` : `
       <td><b>${fC(r.att)}</b> <span class="ci">(${fC(r.attLo)}–${fC(r.attHi)})</span></td>
-      <td style="color:var(--accent2)"><b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span></td>
+      <td style="color:var(--accent2-text)"><b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span></td>
       <td>${fC(r.remaining)}</td>`}</tr>`).join("")).join("")}</tbody>`;
 }
 
@@ -1234,7 +1255,7 @@ function drawChart(C){
     const fmt=v=> m==="paf" ? v.toFixed(xMax<=10?1:0)+"%" : fC(v);
     const top=y0+headH, bot=top+G.rows.length*rowH;
     s+=`<text x="0" y="${y0+15}" font-size="13.5" font-weight="700" style="fill:var(--accent)">${esc(G.g.label)}</text>`;
-    s+=`<text x="${W-6}" y="${y0+15}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent2)">Cases prevented at ${red}% reduction</text>`;
+    s+=`<text x="${W-6}" y="${y0+15}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent2-text)">Cases prevented at ${red}% reduction</text>`;
     s+=`<text x="${W-6}" y="${y0+30}" text-anchor="end" font-size="11" style="fill:var(--muted)">(95% UI)</text>`;
     ticks.forEach(t=>{ s+=`<line x1="${x(t)}" x2="${x(t)}" y1="${top-4}" y2="${bot}" stroke="var(--line)"/>
        <text x="${x(t)}" y="${top-9}" text-anchor="middle" font-size="11" style="fill:var(--muted)">${fmt(t)}</text>`; });
@@ -1253,7 +1274,7 @@ function drawChart(C){
       s+=`<circle cx="${x(val(r))}" cy="${y}" r="5.5" fill="var(--accent)"/>`;
       s+=`<text x="${x(hi(r))+7}" y="${y+4}" font-size="11.5" style="fill:var(--muted)">${fmt(val(r))}</text>`;
       s+= r.pafOnly ? `<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="11" style="fill:var(--muted)">${fP(r.pif)} of cases</text>`
-        : `<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="12.5"><tspan font-weight="700" style="fill:var(--accent2)">${fC(r.prevented)}</tspan><tspan font-size="11" style="fill:var(--muted)"> (${fC(r.prevLo)}–${fC(r.prevHi)})</tspan></text>`;
+        : `<text x="${W-6}" y="${y+4}" text-anchor="end" font-size="12.5"><tspan font-weight="700" style="fill:var(--accent2-text)">${fC(r.prevented)}</tspan><tspan font-size="11" style="fill:var(--muted)"> (${fC(r.prevLo)}–${fC(r.prevHi)})</tspan></text>`;
       s+=`<rect x="0" y="${y-rowH/2}" width="${W}" height="${rowH}" fill="transparent" data-i="${idx}"/>`;
     });
     y0=bot+gap;
@@ -1510,6 +1531,7 @@ function xpSync(c){
   set("#xp-p",(XP.p*100).toFixed(1)); set("#xp-p-n",+(XP.p*100).toFixed(2));
   set("#xp-r",Math.log10(XP.r)); set("#xp-r-n",+XP.r.toFixed(3));
   set("#xp-P",Math.log10(XP.P)); set("#xp-P-n",+XP.P.toPrecision(3));
+  $("#xp-r").setAttribute("aria-valuetext", String(+XP.r.toFixed(3))); $("#xp-P").setAttribute("aria-valuetext", +XP.P.toPrecision(3)+" per 10,000 births");
   set("#xp-pc",(c.pc*100).toFixed(1)); set("#xp-pc-n",+(c.pc*100).toFixed(1));
   set("#xp-red",XP.red); set("#xp-red-n",XP.red);
   $("#xp-pc").disabled = XP.pcMode==="auto";
@@ -1707,7 +1729,7 @@ const slug=s=>(s||"region").toLowerCase().replace(/[^a-z0-9]+/g,"_").replace(/^_
 function download(name,text,type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000); }
 
 // ---------- about ----------
-function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+)/g,'<a href="$1" target="_blank" rel="noopener">$1</a>')
+function linkify(t){ return esc(t).replace(/(https?:\/\/[^\s<]+?)([.,;:)\]]*(?=\s|<|$))/g,'<a href="$1" target="_blank" rel="noopener">$1</a>$2')
   .replace(/\b([\w.+-]+@[\w-]+(?:\.[\w-]+)+)\b/g,'<a href="mailto:$1">$1</a>'); }
 function buildAbout(){
   $("#faq").innerHTML = DATA.faq.filter(f=>f.a).map(f=>`<dt>${esc(f.q)}</dt><dd>${f.a.split(/\s*\|\s*/).filter(Boolean).map(p=>`<p style="margin:4px 0">${linkify(p)}</p>`).join("")}</dd>`).join("");
