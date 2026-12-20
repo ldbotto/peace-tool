@@ -107,6 +107,9 @@ input.invalid,input.invalid:focus{border-color:#c0392b;outline:2px solid #c0392b
 @media (prefers-color-scheme: dark){ input.invalid,input.invalid:focus{border-color:#ff7b6b;outline-color:#ff7b6b} .err{color:#ff8f80} }
 .invalid-bar{display:none;background:#fdecea;color:#8a1f11;border-bottom:1px solid #f5c2bb;padding:8px 24px;font-size:13px}
 .invalid-bar.on{display:block}
+.share-bar{display:none;background:var(--accent-soft);color:var(--ink);border-bottom:1px solid var(--line);padding:8px 24px;font-size:13px}
+.share-bar.on{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.share-bar input{flex:1;min-width:220px;max-width:640px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
 .invalid-bar button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600;padding:0}
 @media (prefers-color-scheme: dark){ .invalid-bar{background:#3b1d19;color:#ffb4a8;border-color:#5c2a24} }
 .edits{margin:0} .edits summary{font-weight:600;color:var(--accent)} .edits summary.none{color:var(--muted);font-weight:500;cursor:default;list-style:none}
@@ -233,9 +236,10 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .rp-notes{margin-top:5px;font-size:7.9pt;color:#2c333a;columns:2;column-gap:16px}
 .rp-notes p{margin:0 0 3px;break-inside:avoid}
 .rp-notes b{color:#1d2329}
+.rp-link{margin-top:3px;font-size:7.6pt;color:#5d6670;word-break:break-all} .rp-link a{color:#1f6f8b}
 .rp-cite{margin-top:4px;border-top:1px solid #c9ced4;padding-top:3px;font-size:7.9pt;color:#2c333a}
 @media print{
-  header nav,.toolbar,.no-print,.invalid-bar,.out-tools,.info,dialog{display:none!important}
+  header nav,.toolbar,.no-print,.share-bar,.invalid-bar,.out-tools,.info,dialog{display:none!important}
   section.tab{display:block!important;page-break-after:always}
   section.tab[data-print="no"]{display:none!important}
   .scroll{max-height:none;overflow:visible;border:0}
@@ -262,6 +266,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </nav>
 </header>
 <div class="invalid-bar" id="invalid-bar" role="status" aria-live="polite"></div>
+<div class="share-bar" id="share-bar" role="status" aria-live="polite"></div>
 
 <main>
 <noscript><div class="note" style="font-size:15px">PEACE needs JavaScript to fill in its tables and charts. Open this file in a web browser such as Chrome, Edge, Firefox or Safari. Previews inside Box, email or other apps often turn JavaScript off.</div></noscript>
@@ -330,6 +335,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="toolbar">
       <div class="muted">Enter data for your population, or keep the defaults from the literature. Changes are saved in this browser automatically; edited values are highlighted.</div>
       <span class="spacer"></span>
+      <button class="btn" data-share>Copy link to these inputs</button>
       <button class="btn" id="btn-save">Save inputs to file</button>
       <button class="btn" id="btn-load">Load inputs from file</button>
       <input type="file" id="file-load" accept=".json,application/json" hidden>
@@ -420,6 +426,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="toolbar">
       <span class="seg" id="rf-seg"></span>
       <span class="spacer"></span>
+      <button class="btn" data-share>Copy link</button>
       <button class="btn" id="btn-csv">Download results (CSV)</button>
       <button class="btn primary" id="btn-report" title="A one-page summary of the selected risk factor: inputs, results with uncertainty, flags, methods and citation">One-page report (print / PDF)</button>
       <button class="btn" onclick="window.print()">Print all results</button>
@@ -1268,6 +1275,76 @@ function niceTicks(a,b,n){ const span=b-a||1, step0=span/n, mag=Math.pow(10,Math
   for(let v=0; v<=b+step*0.999; v+=step) out.push(+v.toFixed(10)); if(out.length<2) out.push(step); return out; }
 const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
 
+// ---------- shareable link ----------
+// The link holds only the values that differ from the defaults, after "#peace=" (base64url of a small JSON).
+// Nothing is sent anywhere: browsers do not send the part after "#" to the server. Notes are not included.
+const SHARE_BASE = "https://ldbotto.github.io/peace-tool/";
+const b64u = {
+  enc: str=>{ const by=new TextEncoder().encode(str); let bin=""; by.forEach(c=>bin+=String.fromCharCode(c)); return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); },
+  dec: t=>{ t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; const bin=atob(t); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }};
+const same=(a,b)=> a==null||b==null ? a===b : Math.abs(a-b)<=1e-9;
+function shareDiff(st){
+  const D={v:1};
+  if (st.region.trim()) D.r=st.region.trim();
+  if (!same(st.births,DEF.births)) D.b=st.births;
+  const rf={}; DATA.riskFactors.forEach(R=>{ const x={}; ["prev","prevLo","prevHi","bias","reduction"].forEach(k=>{ if(!same(st.rf[R.id][k],DEF.rf[R.id][k])) x[k]=st.rf[R.id][k]; }); if(Object.keys(x).length) rf[R.id]=x; });
+  if (Object.keys(rf).length) D.f=rf;
+  const o={}; DATA.outcomes.forEach(x=>{ if(!same(st.outcomes[x.row],DEF.outcomes[x.row])) o[x.row]=st.outcomes[x.row]; });
+  if (Object.keys(o).length) D.o=o;
+  const ors={}; DATA.riskFactors.forEach(R=>{ const x={}; st.ors[R.id].forEach((v,i)=>{ const d=DEF.ors[R.id][i];
+    if(["or","lo","hi"].some(k=>!same(v[k],d[k]))) x[R.rows[i].deRow]=[v.or,v.lo,v.hi]; }); if(Object.keys(x).length) ors[R.id]=x; });
+  if (Object.keys(ors).length) D.x=ors;
+  if (st.active!==DATA.riskFactors[0].id) D.a=st.active;
+  if (st.metric!=="paf") D.m=st.metric;
+  return D;
+}
+function shareURL(st){ const base = /^https?:$/.test(location.protocol) ? location.origin+location.pathname : SHARE_BASE;
+  return base+"#peace="+b64u.enc(JSON.stringify(shareDiff(st))); }
+// rebuild a full state from a link; values that fail the input checks are skipped and counted
+function stateFromLink(code){
+  const D=JSON.parse(b64u.dec(code)); let skipped=0;
+  const j=defaults(); const ok=(c,ok)=>{ if(!ok) skipped++; return ok; };
+  if (typeof D.r==="string") j.region=D.r.slice(0,200);
+  if (D.b!=null && ok(1, isFinite(D.b) && D.b>0)) j.births=+D.b;
+  for (const id in (D.f||{})) { if(!j.rf[id]) { skipped++; continue; } for (const k in D.f[id]) { const v=D.f[id][k];
+    if (!["prev","prevLo","prevHi","bias","reduction"].includes(k)) { skipped++; continue; }
+    const good = k==="reduction" ? isFinite(v)&&v>=0&&v<=100 : (k==="prevLo"||k==="prevHi") && v==null ? true : !checkRf(k,+v,String(v));
+    if (ok(1,good)) j.rf[id][k] = v==null ? null : +v; } }
+  for (const row in (D.o||{})) { const v=D.o[row]; if (ok(1, row in j.outcomes && !checkOut(+v))) j.outcomes[row]=+v; }
+  for (const id in (D.x||{})) { const R=DATA.riskFactors.find(r=>r.id===id); if(!R){ skipped++; continue; }
+    for (const row in D.x[id]) { const i=R.rows.findIndex(x=>String(x.deRow)===row), v=D.x[id][row];
+      if (ok(1, i>=0 && Array.isArray(v) && v.length===3 && v.every(n=>isFinite(n)&&n>0))) j.ors[id][i]={or:+v[0],lo:+v[1],hi:+v[2]}; } }
+  if (j.rf[D.a]) j.active=D.a;
+  if (D.m==="att"||D.m==="paf") j.metric=D.m;
+  j.notes=S.notes; // notes are not shared; keep this browser's
+  return {st:j, skipped};
+}
+function shareBar(html){ const b=$("#share-bar"); b.innerHTML=html; b.classList.toggle("on", !!html); }
+function applyShared(st){ S=st; INVALID.clear(); ORINV.clear(); save(); buildInputs(); renderAll(); }
+function openFromHash(){
+  const m=location.hash.match(/^#peace=([A-Za-z0-9_-]+)$/); if(!m) return;
+  history.replaceState(null,"",location.pathname+location.search); // the link is used once; later edits are not tied to it
+  let res; try{ res=stateFromLink(m[1]); }catch(e){ shareBar(`<span>This link could not be read; it may be incomplete. Your inputs are unchanged.</span> <button class="btn tiny" data-close>Close</button>`); return; }
+  const mine=editList().length; // edits in this browser before applying
+  const prev=S; S=res.st; const nShared=editList().length; S=prev;
+  const note = `${res.skipped?` ${res.skipped} value${res.skipped===1?" was":"s were"} not valid and ${res.skipped===1?"was":"were"} left at the default.`:""}`;
+  const desc = `${nShared} value${nShared===1?"":"s"} changed from the defaults${res.st.region?` · ${esc(res.st.region)}`:""}`;
+  if (!mine){ applyShared(res.st); shareBar(`<span><b>Opened shared inputs</b> (${desc}).${note}</span> <button class="btn tiny" data-close>Close</button>`); return; }
+  shareBar(`<span><b>This link holds shared inputs</b> (${desc}).${note} Your own inputs in this browser are different (${mine} change${mine===1?"":"s"} from the defaults).</span>
+    <button class="btn tiny primary" data-use>Use shared inputs</button> <button class="btn tiny" data-keep>Keep my inputs</button>`);
+  $("#share-bar [data-use]").onclick=()=>{ const backup=JSON.parse(JSON.stringify(S)); applyShared(res.st);
+    shareBar(`<span><b>Shared inputs loaded.</b></span> <button class="btn tiny" data-undo>Undo: restore my inputs</button> <button class="btn tiny" data-close>Close</button>`);
+    $("#share-bar [data-undo]").onclick=()=>{ applyShared(backup); shareBar(`<span>Your inputs are restored.</span> <button class="btn tiny" data-close>Close</button>`); }; };
+  $("#share-bar [data-keep]").onclick=()=>shareBar("");
+}
+$("#share-bar").addEventListener("click",e=>{ if(e.target.closest("[data-close]")) shareBar(""); });
+document.addEventListener("click",async e=>{ if(!e.target.closest("[data-share]")) return;
+  const url=shareURL(S); let copied=false;
+  try{ await navigator.clipboard.writeText(url); copied=true; }catch(err){}
+  shareBar(`<span><b>${copied?"Link copied.":"Copy this link:"}</b> It opens PEACE with these inputs (notes are not included).</span><input type="text" readonly aria-label="Link to these inputs" value="${esc(url)}"> <button class="btn tiny" data-close>Close</button>`);
+  const f=$("#share-bar input"); f.focus(); f.select(); });
+addEventListener("hashchange", openFromHash);
+
 // ---------- one-page report ----------
 function buildReport(){
   const C=compute(S.active), st=S.rf[S.active], R=C.R, rfn=rfShort(R), rfl=rfn.toLowerCase(), red=st.reduction;
@@ -1333,6 +1410,7 @@ function buildReport(){
      <p><b>Method.</b> Attributable fraction by Levin’s formula, PAF = p(OR − 1) / [1 + p(OR − 1)], with p the adjusted exposure prevalence and the odds ratio from published meta-analyses approximating the relative risk. Attributable cases = PAF × prevalence × births / 10,000.${showPrev?` Cases prevented use the potential impact fraction for a ${red}% proportional reduction in exposure.`:""} 95% uncertainty intervals: Monte Carlo, ${nf0.format(MC_N)} draws (fixed seed), from the odds-ratio CI${useR?` and the exposure-prevalence range`:` only; no range was entered for exposure prevalence`}. Uncertainty in outcome prevalence and births is not included.</p>
      <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; most odds ratios are not adjusted for confounding. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
    </div>
+   ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
    <div class="rp-cite"><b>Cite as:</b> ${esc(cite)}</div>
   </div>`;
   // fit to one page: lay the report out at the narrower printable width (A4, 12 mm margins) and shrink it if it is
@@ -1651,8 +1729,9 @@ window.addEventListener("beforeprint",()=>{ if(document.body.classList.contains(
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); renderAll();
+openFromHash();
 // test hook
-window.PEACE = {compute, get state(){return S;}, DATA, buildReport};
+window.PEACE = {compute, get state(){return S;}, DATA, buildReport, shareURL:()=>shareURL(S)};
 })();
 </script>
 </body>
