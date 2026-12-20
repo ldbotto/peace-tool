@@ -6,3 +6,9 @@ Thumbs.db
 *.xlsx
 *.pdf
 *.docx
+
+# video build output
+video/frames/
+video/*.json
+video/list.txt
+video/*.mp4
