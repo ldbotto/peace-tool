@@ -41,6 +41,9 @@ section.tab{display:none} section.tab.active{display:block}
 .panel h2{font-size:16px;margin:0 0 10px}
 .panel h3{font-size:14px;margin:14px 0 6px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
+.intro-video video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#123c4c;border-radius:8px}
+.intro-video details{margin-top:10px;max-width:960px} .transcript p{margin:6px 0;line-height:1.5}
+a.btn{text-decoration:none;display:inline-block}
 .grid2{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.4fr);gap:16px}
 .grid2>*,.xp-grid>*,.xp-vis>*{min-width:0}
 .panel a[href^=http],.refs a,.panel li,.panel p{overflow-wrap:anywhere}
@@ -294,7 +297,17 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
       <button class="btn" data-goto="results">See the example results</button>
+      <a class="btn" href="#intro-video" id="intro-link">▶ Watch the introduction (2:49)</a>
     </div>
+  </div>
+
+  <div class="panel intro-video" id="intro-video">
+    <h2>Watch the introduction <span class="muted small">(2 min 49 s, captions on screen, no sound)</span></h2>
+    <video id="intro-player" controls preload="none" playsinline poster="media/peace_intro_poster.jpg" aria-label="PEACE introduction video">
+      <source src="media/peace_intro_1080.mp4" media="(min-width: 901px)" type="video/mp4">
+      <source src="media/peace_intro_720.mp4" type="video/mp4">
+    </video>
+    <details class="small"><summary>Transcript</summary><div class="transcript"><p><b>Title.</b> PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere. How many adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes and obesity, and how many could be prevented?</p><p><b>About PEACE.</b> PEACE is a free web tool for public health programmes, researchers and birth defect registries. It runs in the browser: nothing to install. It combines published relative risks with your local data on births, outcomes and exposures.</p><p><b>Step 1: your population.</b> Start by describing your population: a name and the number of births. Enter how common each risk factor is among pregnant women. The defaults are illustrative values from the literature; ⓘ shows each source. Then enter how often each outcome occurs, per 10,000 births. Values can be pasted from a spreadsheet or uploaded as a CSV file. Out-of-range values are flagged as you type. Inputs are saved in your browser, and can be saved to a file.</p><p><b>Step 2: results.</b> Results are shown for one risk factor at a time, here smoking in pregnancy. For each outcome: the attributable fraction, the share of cases attributable to the risk factor, with a 95% uncertainty interval. Switch to the number of cases attributable to the risk factor in your population. Choose another risk factor: pre-gestational diabetes, or obesity before pregnancy.</p><p><b>Prevention scenario.</b> What if an intervention reduced exposure? Move the slider to set a reduction. The orange figures show the cases that could be avoided if exposure fell by 30%. This is a best case: it assumes women who stop being exposed have the risk of women never exposed.</p><p><b>Compare risk factors.</b> Compare smoking, diabetes and obesity side by side, outcome by outcome.</p><p><b>Formula sandbox.</b> Explore the formulas is a sandbox: four standard formulas for the attributable fraction, side by side. Move the sliders and watch how the fraction responds to how common the exposure is and how strong the association. Worked examples show one idea at a time, such as why an odds ratio overstates the effect when the outcome is common.</p><p><b>Evidence.</b> Every odds ratio shows its source. You can replace any value with better local evidence. Values corrected or added since the original workbook are marked, with the reason. The estimates assume causal effects and transferable relative risks. Interpreting the estimates explains the limits.</p><p><b>Share and report.</b> Share your exact inputs with a link: it opens PEACE with the same values. Or create a one-page report with inputs, results, uncertainty, methods and citation, to print or save as PDF.</p><p><b>Closing.</b> PEACE is free to use in any browser at ldbotto.github.io/peace-tool. Cite as: Botto LD, Mastroiacovo P. PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere [web application]. International Center on Birth Defects (ICBD), ICBDSR; 2027.</p></div></details>
   </div>
 
   <h2 class="w-h">What PEACE estimates</h2>
@@ -2742,6 +2755,11 @@ const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
 // The link holds only the values that differ from the defaults, after "#peace=" (base64url of a small JSON).
 // Nothing is sent anywhere: browsers do not send the part after "#" to the server. Notes are not included.
 const SHARE_BASE = "https://ldbotto.github.io/peace-tool/";
+// introduction video: served next to the app; a copy opened from a file uses the published files
+(()=>{ const v=$("#intro-player"); if(!v) return;
+  if (!/^https?:$/.test(location.protocol)){ v.poster=SHARE_BASE+"media/peace_intro_poster.jpg";
+    v.querySelectorAll("source").forEach(x=>x.src=SHARE_BASE+x.getAttribute("src")); v.load(); }
+  $("#intro-link").onclick=e=>{ e.preventDefault(); $("#intro-video").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); v.focus({preventScroll:true}); }; })();
 const b64u = {
   enc: str=>{ const by=new TextEncoder().encode(str); let bin=""; by.forEach(c=>bin+=String.fromCharCode(c)); return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); },
   dec: t=>{ t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; const bin=atob(t); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }};
