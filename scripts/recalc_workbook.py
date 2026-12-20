@@ -42,6 +42,9 @@ for name, path in sheets.items():
             ft, mr = masters[si]; m1 = re.match(r'([A-Z]+)(\d+)', mr); m2 = re.match(r'([A-Z]+)(\d+)', k[1])
             form[k] = ('n', None, shift(ft, int(m2.group(2)) - int(m1.group(2)), ci(m2.group(1)) - ci(m1.group(1))))
 memo = {}
+RNG = re.compile(r"(?:('(?:[^']|'')+'|[A-Za-z_][A-Za-z0-9_.>]*)!)?\$?([A-Z]{1,3})\$?(\d+):\$?([A-Z]{1,3})\$?(\d+)")
+def rngv(s, c1, r1, c2, r2): return [ev(s, cs(c) + str(r)) for c in range(c1, c2 + 1) for r in range(r1, r2 + 1)]
+def SUM(*a): return sum(x for v in a for x in (v if isinstance(v, list) else [v]) if isinstance(x, (int, float)))
 def ev(name, r):
     k = (name, r)
     if k in memo: return memo[k]
@@ -50,7 +53,10 @@ def ev(name, r):
     def rep(m):
         sh = m.group(1); s = sh.strip("'").replace("''", "'") if sh else name
         return 'ev(%r,%r)' % (s, m.group(3) + m.group(5))
-    expr = REF.sub(rep, f)
+    def rng(m):  # A1:B2 ranges -> rngv(sheet, c1, r1, c2, r2); numeric args so REF below leaves them alone
+        sh = m.group(1); s = sh.strip("'").replace("''", "'") if sh else name
+        return 'rngv(%r,%d,%d,%d,%d)' % (s, ci(m.group(2)), int(m.group(3)), ci(m.group(4)), int(m.group(5)))
+    expr = REF.sub(rep, RNG.sub(rng, f))
     try: x = eval(expr)
     except ZeroDivisionError: x = '#DIV/0!'
     memo[k] = x; return x
