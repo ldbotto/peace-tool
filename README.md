@@ -10,8 +10,8 @@ PEACE estimates how many cases of adverse pregnancy, perinatal, child and congen
 
 Or open `peace_app.html` in any browser by double-clicking it. It needs no install and no internet connection, and can be emailed or shared as a single file.
 
-- **Population inputs:** region, births, risk-factor prevalence with bias factor (real ÷ reported), and outcome prevalence per 10,000. Edits are kept in the browser and can be saved to or loaded from a JSON file.
-- **Results by risk factor:** PAF and attributable cases with 95% CIs, and a prevention-scenario slider showing the cases prevented. Congenital anomalies and other outcomes are shown separately. Results can be exported to CSV or printed.
+- **Population inputs:** region, births, risk-factor prevalence with an optional 95% range and a bias factor (real ÷ reported), and outcome prevalence per 10,000. Edits are kept in the browser and can be saved to or loaded from a JSON file.
+- **Results by risk factor:** PAF and attributable cases with 95% uncertainty intervals, and a prevention-scenario slider showing the cases prevented. Congenital anomalies and other outcomes are shown separately. Results can be exported to CSV or printed.
 - **Compare risk factors:** attributable cases and PAF side by side.
 - **Explore the formulas:** a sandbox for seeing how exposure prevalence, relative risk and outcome frequency drive the attributable fraction. It compares Levin's formula, Levin's formula with the odds ratio converted to a relative risk (Zhang–Yu), Miettinen's case-based formula and the potential impact fraction, with the working shown step by step. It has an icon array of 100 cases, a PAF-by-prevalence chart, a clickable PAF map, worked example scenarios, and an illustration of why PAFs for several risk factors cannot be added. It does not change the population inputs.
 - **Odds ratios & sources:** odds ratios and 95% CIs are editable, and the meta-analysis references are listed.
@@ -25,7 +25,14 @@ Levin's formula, using population exposure prevalence *p* and the odds ratio as 
     PIF                = (p − p′)(RR − 1) / [1 + p(RR − 1)],  p′ = p × (1 − reduction)
     cases prevented    = PIF × expected cases
 
-The 95% limits apply the same formula to the odds-ratio confidence limits. Attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
+**Uncertainty intervals.** The 95% uncertainty intervals come from a Monte Carlo simulation with 10,000 draws and a fixed seed, so the same inputs always give the same interval. In each draw:
+
+- log(OR) ~ Normal(log OR, SE), with SE = [log(upper) − log(lower)] / (2 × 1.96) from the published 95% CI;
+- if a 95% range is entered for exposure prevalence, logit(adjusted prevalence) ~ Normal, with SD derived from the range in the same way; the same prevalence draws are shared by all outcomes.
+
+The interval is the 2.5th to 97.5th percentile of the PAF draws. Attributable cases (PAF × expected cases) and the potential impact fraction (reduction × PAF, for a proportional cut in exposure) use the same percentiles. Without a prevalence range, the interval reflects the odds ratio only and is close to the earlier method of putting the odds-ratio limits into the formula. Uncertainty in outcome prevalence and births, bias in the odds ratios and doubts about causality are not included. The CSV records the prevalence range used and the interval method for each row.
+
+Attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
 
 ## Repository layout
 
