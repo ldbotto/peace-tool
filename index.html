@@ -201,6 +201,39 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .joint-bars .bar.sum{background:repeating-linear-gradient(45deg,var(--muted),var(--muted) 4px,transparent 4px,transparent 8px);border:1px solid var(--muted)}
 .joint-bars .bar.joint{background:var(--accent2)}
 .joint-bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+/* one-page report: hidden on screen, the only thing printed when body.print-report */
+.report{display:none}
+@media print{
+  body.print-report > *:not(#report){display:none!important}
+  body.print-report{background:#fff}
+  body.print-report #report{display:block}
+}
+@page{margin:11mm 12mm}
+.report{color:#1d2329;font-size:8.8pt;line-height:1.32;font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.report *{color-adjust:exact;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2px solid #1f6f8b;padding-bottom:4px;margin-bottom:6px}
+.rp-head h1{margin:0;font-size:15pt;color:#1f6f8b;letter-spacing:.02em}
+.rp-head .sub{font-size:9pt;color:#5d6670}
+.rp-head .meta{text-align:right;font-size:8.2pt;color:#5d6670;white-space:nowrap}
+.rp-in{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;background:#f0f2f4;border-radius:5px;padding:5px 8px;margin-bottom:6px}
+.rp-in .k{font-size:7.8pt;color:#5d6670;text-transform:uppercase;letter-spacing:.03em} .rp-in .v{font-weight:650}
+.rp-warn{background:#fff4e0;color:#7a4500;border-radius:4px;padding:3px 7px;margin:0 0 6px;font-size:8.6pt}
+.rp table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.rp th{font-size:7.8pt;color:#5d6670;font-weight:600;text-align:right;border-bottom:1px solid #c9ced4;padding:2px 4px;background:none;position:static}
+.rp td{padding:1.3px 3px;border-bottom:1px solid #eceef1;text-align:right;white-space:nowrap}
+.rp th:first-child,.rp td:first-child{text-align:left;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis}
+.rp th{white-space:normal;vertical-align:bottom}
+.rp tr.g td{background:#e3f0f4;color:#1f6f8b;font-weight:700;font-size:8pt;text-transform:uppercase;letter-spacing:.04em;text-align:left;padding:2px 4px}
+.rp .ci{color:#5d6670;font-size:7.4pt}
+.rp .fl{color:#a15c00;font-weight:700;font-size:7.6pt;margin-left:2px}
+.rp td.bar{width:118px;padding:0 3px}
+.rp td.bar svg{display:block}
+.rp tr.ax td{border:0;padding:0 4px}
+.rp .prev{color:#a8561d}
+.rp-notes{margin-top:5px;font-size:7.9pt;color:#2c333a;columns:2;column-gap:16px}
+.rp-notes p{margin:0 0 3px;break-inside:avoid}
+.rp-notes b{color:#1d2329}
+.rp-cite{margin-top:4px;border-top:1px solid #c9ced4;padding-top:3px;font-size:7.9pt;color:#2c333a}
 @media print{
   header nav,.toolbar,.no-print,.invalid-bar,.out-tools,.info,dialog{display:none!important}
   section.tab{display:block!important;page-break-after:always}
@@ -388,7 +421,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <span class="seg" id="rf-seg"></span>
       <span class="spacer"></span>
       <button class="btn" id="btn-csv">Download results (CSV)</button>
-      <button class="btn" onclick="window.print()">Print / PDF</button>
+      <button class="btn primary" id="btn-report" title="A one-page summary of the selected risk factor: inputs, results with uncertainty, flags, methods and citation">One-page report (print / PDF)</button>
+      <button class="btn" onclick="window.print()">Print all results</button>
     </div>
   </div>
   <div class="readme no-print"><b>How to read these results.</b> The <b>attributable fraction</b> is the proportion of all cases of an outcome attributable to the risk factor. The <b>attributable cases</b> are the same proportion expressed as a number of cases in the population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you set below. The ranges in brackets are 95% uncertainty intervals from 10,000 Monte Carlo draws. They include the odds ratio’s confidence interval and, if a 95% range is entered on the inputs tab, uncertainty in exposure prevalence.<br><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
@@ -639,6 +673,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 </section>
 </main>
 <footer id="foot"></footer>
+<div id="report" class="report" aria-hidden="true"></div>
 <div class="tooltip" id="tip"></div>
 
 <script>
@@ -2564,6 +2599,83 @@ function niceTicks(a,b,n){ const span=b-a||1, step0=span/n, mag=Math.pow(10,Math
   for(let v=0; v<=b+step*0.999; v+=step) out.push(+v.toFixed(10)); if(out.length<2) out.push(step); return out; }
 const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
 
+// ---------- one-page report ----------
+function buildReport(){
+  const C=compute(S.active), st=S.rf[S.active], R=C.R, rfn=rfShort(R), rfl=rfn.toLowerCase(), red=st.reduction;
+  const today=new Date(), dstr=today.toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  const combined=new Set((UPDATES.combinedOutcomes||[]).map(x=>x.trim().toLowerCase()));
+  const useR=prevRangeStatus(st).use, edits=editList(), nInvalid=INVALID.size+ORINV.size;
+  const orEdited=new Set(), d=DEF.ors[S.active];
+  S.ors[S.active].forEach((o,i)=>{ if(["or","lo","hi"].some(k=>Math.abs(o[k]-d[i][k])>1e-9)) orEdited.add(i); });
+  // flags, keyed by letter; only those that occur are explained
+  const FL={a:"95% CI of the odds ratio includes 1: the data are compatible with no excess cases.",
+    b:"Wide interval: the upper limit is more than three times the lower limit.",
+    c:"Common outcome (10% or more): the odds ratio overstates the relative risk, so the estimate is likely too high.",
+    d:"Measured per pregnancy, not per birth: attributable fraction only.",
+    e:"Odds ratio outside its own 95% CI: check the source.",
+    f:"Odds ratio edited by the user (PEACE default not used).",
+    t:"Total of the anomalies listed below it: not additive with them."};
+  const used=new Set();
+  const flags=(r,i)=>{ const f=[];
+    if(r.lo<=1) f.push("a"); else if(!r.pafOnly && r.attLo>0 && r.attHi>3*r.attLo) f.push("b");
+    if(r.common) f.push("c"); if(r.pafOnly) f.push("d"); if(r.bad) f.push("e"); if(orEdited.has(i)) f.push("f");
+    if(combined.has(r.name.trim().toLowerCase())) f.push("t");
+    f.forEach(x=>used.add(x)); return f.length?`<span class="fl">${f.join(",")}</span>`:""; };
+  const idx=new Map(C.rows.map((r,i)=>[r,i]));
+  const showPrev=red>0, W=114, Hh=11;
+  const groups=byGroup(C.rows).map(({g,rows})=>({g,rows:[...rows].sort((a,b)=>(a.pafOnly-b.pafOnly)||(b.att-a.att)||(b.paf-a.paf))}));
+  const body=groups.map(({g,rows})=>{
+    const counted=rows.filter(r=>!r.pafOnly), xMax=Math.max(1e-9,...counted.map(r=>r.attHi));
+    const ticks=niceTicks(0,xMax,3), top=ticks[ticks.length-1], x=v=>2+(W-6)*Math.max(0,v)/top;
+    const bar=r=> r.pafOnly ? "" : `<svg width="${W}" height="${Hh}" viewBox="0 0 ${W} ${Hh}" aria-hidden="true">
+        <line x1="${x(r.attLo)}" x2="${x(r.attHi)}" y1="6" y2="6" stroke="#1f6f8b" stroke-width="1.4" opacity=".6"/>
+        <line x1="${x(r.attLo)}" x2="${x(r.attLo)}" y1="3" y2="9" stroke="#1f6f8b" opacity=".6"/><line x1="${x(r.attHi)}" x2="${x(r.attHi)}" y1="3" y2="9" stroke="#1f6f8b" opacity=".6"/>
+        ${showPrev?`<line x1="${x(r.remaining)}" x2="${x(r.att)}" y1="6" y2="6" stroke="#c26a2b" stroke-width="3" opacity=".55"/>`:""}
+        <circle cx="${x(r.att)}" cy="6" r="3.2" fill="#1f6f8b"/></svg>`;
+    const axis=`<svg width="${W}" height="11" viewBox="0 0 ${W} 11" aria-hidden="true">${ticks.map(t=>`<text x="${x(t)}" y="9" font-size="7" text-anchor="${t===0?"start":t===top?"end":"middle"}" fill="#5d6670">${fC(t)}</text>`).join("")}</svg>`;
+    return `<tr class="g"><td colspan="${showPrev?7:6}">${esc(g.label)} (${rows.length})</td></tr>`+
+      `<tr class="ax"><td></td><td></td><td></td><td></td><td></td><td class="bar">${axis}</td>${showPrev?"<td></td>":""}</tr>`+
+      rows.map(r=>{ const i=idx.get(r); return `<tr><td title="${esc(r.name)}">${esc(r.name)}${flags(r,i)}</td>
+        <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
+        <td>${fN(r.prev10k)}</td>
+        <td><b>${fP(r.paf)}</b> <span class="ci">(${(r.pafLo*100).toFixed(1)}–${(r.pafHi*100).toFixed(1)})</span></td>
+        <td>${r.pafOnly?`<span class="ci">—</span>`:`<b>${fC(r.att)}</b> <span class="ci">(${fC(r.attLo)}–${fC(r.attHi)})</span>`}</td>
+        <td class="bar">${bar(r)}</td>
+        ${showPrev?`<td class="prev">${r.pafOnly?`${fP(r.pif)} of cases`:`<b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span>`}</td>`:""}</tr>`; }).join("");
+  }).join("");
+  const cite = ($("#tab-about .quote")?.textContent||"").replace(/Accessed\s*date\.?/i, `Accessed ${dstr}.`);
+  const region = S.region.trim() || "Region not specified";
+  const nEditOut = edits.filter(e=>e.id.startsWith("out-")).length;
+  $("#report").innerHTML = `<div class="rp">
+   <div class="rp-head"><div><h1>PEACE · ${esc(rfn)}</h1><div class="sub">Cases of pregnancy, perinatal, child and congenital-anomaly outcomes attributable to ${esc(rfl)} (${esc(R.help||RF_HELP[R.id]||"").replace(/\.$/,"").toLowerCase()}) · ${esc(region)}</div></div>
+     <div class="meta">Generated ${esc(dstr)}<br>ldbotto.github.io/peace-tool</div></div>
+   <div class="rp-in">
+     <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div></div>
+     <div><div class="k">${esc(rfn)} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%${useR?` <span class="ci">(95% range ${Math.min(100,st.prevLo*st.bias).toFixed(1)}–${Math.min(100,st.prevHi*st.bias).toFixed(1)}%)</span>`:""}</div>
+       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div></div>
+     <div><div class="k">Prevention scenario</div><div class="v">${red?`${red}% reduction in exposure`:"None"}</div>${red?`<div class="ci">prevalence ${(C.p*100).toFixed(1)}% → ${(C.p2*100).toFixed(1)}%</div>`:""}</div>
+     <div><div class="k">Changed from PEACE defaults</div><div class="v">${edits.length?`${edits.length} value${edits.length===1?"":"s"}`:"None"}</div>${edits.length?`<div class="ci">${[S.births!==DEF.births?"births":"", nEditOut?`${nEditOut} outcome prevalence${nEditOut===1?"":"s"}`:"", orEdited.size?`${orEdited.size} odds ratio${orEdited.size===1?"":"s"} (flag f)`:"", edits.some(e=>e.id.startsWith("rf-"))?"exposure inputs":""].filter(Boolean).join(", ")}</div>`:""}</div>
+   </div>
+   ${nInvalid?`<div class="rp-warn">⚠ ${nInvalid} input ${nInvalid===1?"entry is":"entries are"} not valid; these results use the last valid values.</div>`:""}
+   <table><thead><tr><th>Outcome</th><th>Odds ratio (95% CI)</th><th>Prevalence /10,000</th><th>Attributable fraction (95% UI)</th><th>Attributable cases (95% UI)</th><th style="text-align:left">Attributable cases and 95% UI${showPrev?`; <span style="color:#a8561d">orange = prevented</span>`:""}</th>${showPrev?`<th class="prev">Prevented at ${red}% reduction (95% UI)</th>`:""}</tr></thead>
+   <tbody>${body}</tbody></table>
+   <div class="rp-notes">
+     ${[...used].sort().map(k=>`<p><span class="fl">${k}</span> ${esc(FL[k])}</p>`).join("")}
+     <p><b>Method.</b> Attributable fraction by Levin’s formula, PAF = p(OR − 1) / [1 + p(OR − 1)], with p the adjusted exposure prevalence and the odds ratio from published meta-analyses approximating the relative risk. Attributable cases = PAF × prevalence × births / 10,000.${showPrev?` Cases prevented use the potential impact fraction for a ${red}% proportional reduction in exposure.`:""} 95% uncertainty intervals: Monte Carlo, ${nf0.format(MC_N)} draws (fixed seed), from the odds-ratio CI${useR?` and the exposure-prevalence range`:` only; no range was entered for exposure prevalence`}. Uncertainty in outcome prevalence and births is not included.</p>
+     <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; most odds ratios are not adjusted for confounding. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
+   </div>
+   <div class="rp-cite"><b>Cite as:</b> ${esc(cite)}</div>
+  </div>`;
+  // fit to one page: lay the report out at the narrower printable width (A4, 12 mm margins) and shrink it if it is
+  // taller than the shorter printable height (US Letter, 11 mm margins)
+  const rp=$("#report"), mm=96/25.4;
+  rp.style.cssText=`display:block;position:absolute;left:-10000px;top:0;width:${186*mm}px`;
+  const h=rp.scrollHeight, z=Math.min(1, (254*mm)/h);
+  rp.style.cssText = z<1 ? `zoom:${z.toFixed(3)}` : "";
+}
+$("#btn-report").onclick=()=>{ buildReport(); document.body.classList.add("print-report"); window.print(); };
+window.addEventListener("afterprint",()=>document.body.classList.remove("print-report"));
+
 // ---------- compare ----------
 function renderCompare(){
   const Cs = DATA.riskFactors.map(r=>compute(r.id));
@@ -2866,12 +2978,12 @@ function renderAll(){
   updateFoot();
 }
 window.addEventListener("resize",()=>{ if($("#tab-results").classList.contains("active")) drawChart(compute(S.active)); });
-window.addEventListener("beforeprint",()=>{ renderResults(); renderCompare(); });
+window.addEventListener("beforeprint",()=>{ if(document.body.classList.contains("print-report")) return; renderResults(); renderCompare(); });
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); renderAll();
 // test hook
-window.PEACE = {compute, get state(){return S;}, DATA};
+window.PEACE = {compute, get state(){return S;}, DATA, buildReport};
 })();
 </script>
 </body>
