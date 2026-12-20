@@ -98,7 +98,49 @@ td .help{margin:2px 0 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
 td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+/* inputs: validation, edit counter, outcome tools, source tips, paste dialog */
+input.invalid,input.invalid:focus{border-color:#c0392b;outline:2px solid #c0392b;outline-offset:-1px;background:var(--panel)}
+.err{font-size:11.5px;color:#c0392b;font-weight:600;text-align:left;white-space:normal;margin-top:2px;line-height:1.3}
+.err:empty{display:none}
+@media (prefers-color-scheme: dark){ input.invalid,input.invalid:focus{border-color:#ff7b6b;outline-color:#ff7b6b} .err{color:#ff8f80} }
+.invalid-bar{display:none;background:#fdecea;color:#8a1f11;border-bottom:1px solid #f5c2bb;padding:8px 24px;font-size:13px}
+.invalid-bar.on{display:block}
+.invalid-bar button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600;padding:0}
+@media (prefers-color-scheme: dark){ .invalid-bar{background:#3b1d19;color:#ffb4a8;border-color:#5c2a24} }
+.edits{margin:0} .edits summary{font-weight:600;color:var(--accent)} .edits summary.none{color:var(--muted);font-weight:500;cursor:default;list-style:none}
+.edits summary.none::-webkit-details-marker{display:none}
+.edits ul{margin:6px 0 0;padding:8px 12px 8px 28px;background:var(--soft);border-radius:8px;max-height:260px;overflow:auto;font-size:13px}
+.edits li{margin:2px 0} .edits button{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:0;text-align:left;text-decoration:underline}
+.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{box-shadow:0 0 0 3px var(--accent2)}100%{box-shadow:0 0 0 0 transparent}}
+.out-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.out-tools select{max-width:230px}
+.out-tools input[type=search]{max-width:170px}
+.uses{display:inline-flex;gap:3px;margin-left:6px;vertical-align:1px}
+.uses i{font-style:normal;font-size:10.5px;font-weight:700;line-height:1;padding:2px 4px;border-radius:3px;background:var(--soft);color:var(--muted);cursor:help}
+.uses i.smoking{background:#e3f0f4;color:#1f6f8b} .uses i.diabetes{background:#f6e7dc;color:#9a4f1a} .uses i.obesity{background:#e8eef9;color:#3a5a9a}
+@media (prefers-color-scheme: dark){ .uses i.smoking{background:#1f3640;color:#8fd0e6} .uses i.diabetes{background:#3d2a1c;color:#f0b98f} .uses i.obesity{background:#232f45;color:#a9c0ec} }
+.unused{color:var(--muted);font-size:11.5px;margin-left:6px;font-style:italic}
+.info{font:inherit;font-size:12px;line-height:1;border:1px solid var(--line);background:var(--panel);color:var(--accent);border-radius:50%;width:18px;height:18px;padding:0;margin-left:4px;cursor:pointer;vertical-align:1px}
+.info:hover,.info:focus-visible{border-color:var(--accent)}
+.tooltip.wide{max-width:440px;line-height:1.45}
+.out-wrap{border:1px solid var(--line);border-radius:8px}
+.out-wrap thead th{top:0}
+td.def{white-space:nowrap}
+.rf-table tr.rf-head td{border-bottom:0;padding-top:10px;text-align:left} .rf-table tr.rf-head .help{display:inline} .rf-table tr.rf-vals td{padding-top:2px}
+.rf-table th:first-child,.rf-table tr.rf-vals td:first-child{text-align:right}
+.rf-table td.range-in{width:150px} .rf-table td.range-in input{width:60px}
+.rf-table td.num-in{width:84px}
+.rf-name{font-weight:600}
+dialog{border:1px solid var(--line);border-radius:var(--radius);padding:0;max-width:min(760px,94vw);width:100%;background:var(--panel);color:var(--ink);box-shadow:0 10px 40px rgba(0,0,0,.25)}
+dialog::backdrop{background:rgba(0,0,0,.35)}
+.dlg-h{display:flex;align-items:center;gap:8px;padding:12px 16px;border-bottom:1px solid var(--line)} .dlg-h h2{margin:0;font-size:16px}
+.dlg-b{padding:12px 16px;max-height:70vh;overflow:auto} .dlg-f{display:flex;gap:8px;justify-content:flex-end;padding:12px 16px;border-top:1px solid var(--line)}
+dialog textarea{width:100%;font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.pv{margin-top:10px;font-size:13px} .pv table{margin-top:6px} .pv td,.pv th{padding:4px 8px}
+.pv .bad td{color:#c0392b}
 details{margin-top:8px} summary{cursor:pointer;color:var(--accent);font-weight:600}
 .refs li{margin-bottom:6px;font-size:13px}
 .chart-wrap{width:100%;overflow-x:auto}
@@ -160,7 +202,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .joint-bars .bar.joint{background:var(--accent2)}
 .joint-bars .v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
 @media print{
-  header nav,.toolbar,.no-print{display:none!important}
+  header nav,.toolbar,.no-print,.invalid-bar,.out-tools,.info,dialog{display:none!important}
   section.tab{display:block!important;page-break-after:always}
   section.tab[data-print="no"]{display:none!important}
   .scroll{max-height:none;overflow:visible;border:0}
@@ -186,6 +228,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <button role="tab" data-tab="about">About &amp; FAQ</button>
   </nav>
 </header>
+<div class="invalid-bar" id="invalid-bar" role="status" aria-live="polite"></div>
 
 <main>
 <noscript><div class="note" style="font-size:15px">PEACE needs JavaScript to fill in its tables and charts. Open this file in a web browser such as Chrome, Edge, Firefox or Safari. Previews inside Box, email or other apps often turn JavaScript off.</div></noscript>
@@ -259,6 +302,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <input type="file" id="file-load" accept=".json,application/json" hidden>
       <button class="btn" id="btn-reset">Reset all to defaults</button>
     </div>
+    <details class="edits" id="edits"><summary></summary><ul></ul></details>
     <div class="guide">
       <b>How to use PEACE</b>
       <ol>
@@ -275,43 +319,66 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field">1. Country or region
           <input type="text" id="in-region" placeholder="e.g. the name of your country or region">
-          <span class="hint">The population you are describing: a country, region, state or city. It is used only to label results and downloads.</span>
+          <span class="hint">Used only to label results and downloads.</span>
         </label>
         <label class="field">2. Total births in time period
-          <input type="number" id="in-births" min="0" step="1000">
-          <span class="hint">All births (live births, plus stillbirths if your outcome data include them) in the period you want to study, usually one year. Sources: national vital statistics or birth registries. Case counts scale with this number.</span>
+          <input type="text" inputmode="numeric" id="in-births" autocomplete="off" aria-describedby="err-births births-hint">
+          <span class="err" id="err-births"></span>
+          <span class="hint" id="births-hint">All births in the period, usually one year. Case counts scale with this number.</span>
         </label>
+        <details class="small"><summary>More about births</summary><p class="help">Count live births, plus stillbirths if your outcome data include them. Good sources are national vital statistics or birth registries.</p></details>
       </div>
       <div class="panel">
         <h2>Risk factor prevalence</h2>
-        <p class="help">The percentage of pregnant women in your population with each exposure, defined as shown under its name. Good sources are national pregnancy or health surveys, birth certificate data, or published studies from your country. The defaults are illustrative values from United States birth-certificate data, 2016–2021 (sources below). Replace them with local data where you can.</p>
-        <table>
-          <thead><tr><th>Risk factor</th><th>4. Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values &gt; 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
+        <p class="help">Percentage of pregnant women with each exposure, defined as shown under its name. The defaults are illustrative United States values, 2016–2021 <span class="muted">(ⓘ shows each source)</span>.</p>
+        <table class="rf-table">
+          <thead><tr><th>4. Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values above 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
         </table>
-        <p class="small muted"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. If you are unsure, leave it at 1. Results use the adjusted prevalence.<br><b>95% range</b> (optional) = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals include uncertainty in exposure prevalence as well as in the odds ratio. The bias factor is applied to the range too. Leave both boxes empty to treat the prevalence as known.</p>
-        <details><summary>Sources for default exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
+        <p class="small muted" style="margin:8px 0 0"><b>Bias factor</b>: true ÷ reported prevalence; leave at 1 if unsure. <b>95% range</b>: optional; adds uncertainty in prevalence to the intervals.</p>
+        <details class="small"><summary>More about the bias factor and range</summary>
+          <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. Results use the adjusted prevalence.</p>
+          <p class="help"><b>95% range</b> = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals include uncertainty in exposure prevalence as well as in the odds ratio. The bias factor is applied to the range too. Leave both boxes empty to treat the prevalence as known.</p>
+          <p class="help">Good sources of exposure prevalence are national pregnancy or health surveys, birth-certificate data, or published studies from your country.</p>
+        </details>
+        <details class="small"><summary>Sources for default exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
       </div>
       <div class="panel">
         <h2>6. Notes</h2>
         <p class="help">Record where your numbers came from and how reliable you think they are. Notes are saved with your inputs.</p>
-        <textarea id="in-notes" rows="5" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
+        <textarea id="in-notes" rows="5" aria-label="Notes" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
       </div>
     </div>
     <div class="panel">
-      <div class="toolbar" style="margin-bottom:8px">
-        <h2 style="margin:0">3. Outcome prevalence <span class="muted small">(per 10,000 births)</span></h2>
-        <span class="spacer"></span>
-        <input type="search" id="out-filter" placeholder="Filter outcomes…" style="max-width:220px">
+      <h2>3. Outcome prevalence <span class="muted small">(per 10,000 births)</span></h2>
+      <p class="help">Cases per 10,000 births (1 in 1,000 = 10). For anomalies, include stillbirths and terminations where possible. Enter 0 to leave an outcome out. Letters show which risk factors use each outcome.</p>
+      <div class="out-tools">
+        <input type="search" id="out-filter" placeholder="Filter outcomes…" aria-label="Filter outcomes by name">
+        <select id="out-show" aria-label="Which outcomes to show">
+          <option value="all">All outcomes</option>
+          <option value="used">Used by any risk factor</option>
+        </select>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn" id="btn-paste">Paste or upload values…</button>
+        <button class="btn" id="btn-template">Download template (CSV)</button>
       </div>
-      <p class="help">Cases per 10,000 births (1 in 1,000 = 10). For anomalies, include stillbirths and terminations where possible. Enter 0 to leave an outcome out.</p>
-      <div class="scroll"><table>
-        <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th></th></tr></thead>
+      <div class="out-wrap"><table>
+        <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th><span class="sr">Reset</span></th></tr></thead>
         <tbody id="out-inputs"></tbody>
       </table></div>
       <details><summary>Sources for default outcome prevalence</summary><ul class="refs" id="out-refs"></ul></details>
     </div>
   </div>
+  <dialog id="paste-dlg" aria-labelledby="paste-title">
+    <div class="dlg-h"><h2 id="paste-title">Paste or upload outcome prevalence</h2><span style="flex:1"></span><button class="btn tiny" id="paste-x" aria-label="Close">✕</button></div>
+    <div class="dlg-b">
+      <p class="help" style="margin-top:0">Paste two columns from a spreadsheet, outcome name and prevalence per 10,000 (tab, comma or semicolon separated), or upload the filled-in template. Names are matched to the outcome list; nothing changes until you press Apply.</p>
+      <textarea id="paste-text" rows="8" aria-label="Pasted values" placeholder="Anencephaly&#9;3.2&#10;Spina bifida&#9;4.9"></textarea>
+      <div style="margin-top:8px"><button class="btn" id="paste-file-btn">Upload CSV…</button><input type="file" id="paste-file" accept=".csv,.tsv,.txt,text/csv,text/plain" hidden></div>
+      <div class="pv" id="paste-preview" aria-live="polite"></div>
+    </div>
+    <div class="dlg-f"><button class="btn" id="paste-cancel">Cancel</button><button class="btn primary" id="paste-apply" disabled>Apply</button></div>
+  </dialog>
 </section>
 
 <!-- ============ RESULTS ============ -->
@@ -472,6 +539,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <button class="btn" id="btn-reset-or">Reset odds ratios for this risk factor</button>
     </div>
     <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br><span class="caution"><span class="warn-ic">⚠</span> They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</span></p>
+    <div class="note" id="or-check" hidden></div>
     <div class="scroll"><table id="or-table"></table></div>
   </div>
   <div class="panel">
@@ -788,56 +856,262 @@ const RF_HELP = {
   smoking: "During pregnancy.",
   diabetes: "Diagnosed before pregnancy.",
   obesity: "Before pregnancy."};
+const RF_SHORT = {smoking:"Smoking", diabetes:"Pre-gestational diabetes", obesity:"Obesity"};
+const RF_LETTER = {smoking:"S", diabetes:"D", obesity:"O"};
+const rfShort = r => RF_SHORT[r.id] || r.name.trim();
+const nfInt = new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
+const fDef = x => String(+(+x).toPrecision(6)); // defaults at full precision (as stored)
+// risk factors that use each outcome (data-entry row)
+const USES = {}; DATA.riskFactors.forEach(R=>R.rows.forEach(x=>(USES[x.deRow]=USES[x.deRow]||[]).push(R.id)));
+// source of each default outcome prevalence, from the workbook's reference list ("Outcome: reference")
+const OUT_SRC = (()=>{
+  const norm = s=>String(s).toLowerCase().replace(/[^a-z0-9]/g,"");
+  const refs = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>({head:norm(x.split(":")[0]), text:x.trim()}));
+  const by = h=>refs.filter(r=>r.head===norm(h)).map(r=>r.text);
+  const fixed = {55:["Overweight / obesity"], 56:["Overweight"], 57:["Obesity"], 52:["Asthma","Wheezing"]};
+  const m = {};
+  DATA.outcomes.forEach(o=>{
+    const n = o.name.toLowerCase();
+    let t = fixed[o.row] ? fixed[o.row].flatMap(by)
+      : /cryptorchidism|craniosynostosis/.test(n) ? by("Cryptorchidism and Craniosynostosis")
+      : o.row>=31 && o.row<=42 ? by("Cardiovascular defects, all and selected")
+      : o.row>=26 && o.row<=50 ? by("Selected major congenital malformations, excluding those specified below")
+      : refs.filter(r=>r.head===norm(o.name) || (norm(o.name).length>6 && (r.head.startsWith(norm(o.name).slice(0,-1)) || norm(o.name).startsWith(r.head)))).map(r=>r.text);
+    m[o.row] = t.join("\n\n"); });
+  return m; })();
+
+// ----- validation: an invalid entry is shown with a message and left out; results keep the last valid value -----
+const INVALID = new Map();   // input id -> message
+const ORINV = new Map();     // "rf|i|k" -> {raw, msg}: odds-ratio entries not accepted, shown until fixed
+function parseBirths(raw){
+  const t = String(raw).trim().replace(/[\s\u00a0\u202f]/g,"");
+  if (!t) return {err:"Enter the number of births."};
+  if (/^\d+$/.test(t) || /^\d{1,3}([,.']\d{3})+$/.test(t)) { const v=+t.replace(/[,.']/g,""); return v>0 ? {v} : {err:"Births must be above 0."}; }
+  return {err:"Enter a whole number, for example 250,000."};
+}
+function numIn(i){ // value of a number input; NaN if empty or not a number
+  if (i.validity && i.validity.badInput) return NaN; const t=i.value.trim(); return t==="" ? NaN : +t; }
+function checkRf(k, v, raw){
+  if (k==="prevLo"||k==="prevHi"){ if (raw==="") return ""; if (!isFinite(v)) return "Enter a number."; return v<0||v>100 ? "Between 0 and 100." : ""; }
+  if (!isFinite(v)) return "Enter a number.";
+  if (k==="prev") return v<0||v>100 ? "Must be between 0 and 100." : "";
+  if (k==="bias") return v<=0 ? "Must be above 0." : v>10 ? "Must be 10 or less." : "";
+  return "";
+}
+const checkOut = v => !isFinite(v) ? "Enter a number." : v<0 ? "Cannot be negative." : v>10000 ? "Per 10,000 births: at most 10,000." : "";
+function setInvalid(i, msg, errEl){
+  i.classList.toggle("invalid", !!msg); i.setAttribute("aria-invalid", msg ? "true" : "false");
+  if (errEl) errEl.textContent = msg ? msg+" Results use the last valid value." : "";
+  if (msg) INVALID.set(i.id, msg); else INVALID.delete(i.id);
+  updateInvalidBar();
+}
+function updateInvalidBar(){
+  const n = INVALID.size + ORINV.size + orProblems().filter(x=>x.hard).length, bar=$("#invalid-bar");
+  bar.classList.toggle("on", n>0);
+  bar.innerHTML = n ? `<b>${n} ${n===1?"entry is":"entries are"} not valid.</b> Results use the last valid values until ${n===1?"it is":"they are"} fixed. <button type="button" id="invalid-go">Show ${n===1?"it":"them"}</button>` : "";
+  if (n) $("#invalid-go").onclick = ()=>{ const first=[...INVALID.keys()][0];
+    if (first) jumpTo({tab:"inputs", id:first}); else if (ORINV.size){ const [rf,i,k]=[...ORINV.keys()][0].split("|"); jumpTo({tab:"ors", rf, id:`or-${i}-${k}`}); } else { const p=orProblems().find(x=>x.hard); jumpTo({tab:"ors", rf:p.rf, id:`or-${p.i}-lo`}); } };
+}
+// odds ratios that need checking: not positive, lower limit above upper (hard), or point estimate outside its CI (soft)
+function orProblems(){
+  const out=[];
+  DATA.riskFactors.forEach(R=>S.ors[R.id].forEach((o,i)=>{ const name=outName[R.rows[i].deRow];
+    if (o.lo>o.hi) out.push({rf:R.id,i,name,hard:true,msg:`lower limit (${fOR(o.lo)}) is above upper limit (${fOR(o.hi)})`});
+    else if (!(o.lo<=o.or && o.or<=o.hi)) out.push({rf:R.id,i,name,hard:false,msg:`odds ratio ${fOR(o.or)} is outside its 95% CI (${fOR(o.lo)}–${fOR(o.hi)})`}); }));
+  return out;
+}
+
+// ----- source tips (ⓘ buttons): hover, focus or click shows the source; Escape hides it -----
+const infoBtn = (label, text) => text ? `<button type="button" class="info" aria-label="Source: ${esc(label)}" data-src="${esc(text)}">i</button>` : "";
+(function srcTips(){
+  const tip=$("#tip"); let pinned=null;
+  const show=b=>{ tip.classList.add("wide"); tip.textContent=b.dataset.src; tip.style.opacity=1; b.setAttribute("aria-describedby","tip"); tip.setAttribute("role","tooltip");
+    const r=b.getBoundingClientRect(), w=Math.min(440, innerWidth-24);
+    tip.style.left=Math.max(12, Math.min(r.left, innerWidth-w-12))+"px"; tip.style.top=(r.bottom+6)+"px";
+    const h=tip.getBoundingClientRect().height; if (r.bottom+6+h>innerHeight-8) tip.style.top=Math.max(8, r.top-6-h)+"px"; };
+  const hide=b=>{ if(pinned && pinned!==b) return; tip.style.opacity=0; tip.classList.remove("wide"); if(b) b.removeAttribute("aria-describedby"); pinned=null; };
+  document.addEventListener("mouseover",e=>{ const b=e.target.closest(".info[data-src]"); if(b) show(b); });
+  document.addEventListener("mouseout",e=>{ const b=e.target.closest(".info[data-src]"); if(b && pinned!==b) hide(b); });
+  document.addEventListener("focusin",e=>{ const b=e.target.closest(".info[data-src]"); if(b) show(b); });
+  document.addEventListener("focusout",e=>{ const b=e.target.closest(".info[data-src]"); if(b){ pinned=null; hide(b); } });
+  document.addEventListener("click",e=>{ const b=e.target.closest(".info[data-src]"); if(b){ pinned = pinned===b ? null : b; if(pinned) show(b); else hide(b); } else if(pinned) { const p=pinned; pinned=null; hide(p); } });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape" && tip.style.opacity==="1"){ pinned=null; hide(document.activeElement); } });
+  addEventListener("scroll",()=>{ if(tip.classList.contains("wide")){ pinned=null; hide(); } }, {passive:true});
+})();
+
 function buildInputs(){
-  $("#in-region").value=S.region; $("#in-births").value=S.births; $("#in-notes").value=S.notes;
-  $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>`<tr>
-     <td>${esc(r.label)}${(r.help||RF_HELP[r.id])?`<div class="help">${esc(r.help||RF_HELP[r.id])}</div>`:""}</td>
-     <td class="num-in"><input type="number" step="0.1" min="0" max="100" data-rf="${r.id}" data-k="prev"></td>
-     <td class="num-in range-in"><input type="number" step="0.1" min="0" max="100" data-rf="${r.id}" data-k="prevLo" placeholder="low" aria-label="${esc(r.label)} prevalence, lower limit"> – <input type="number" step="0.1" min="0" max="100" data-rf="${r.id}" data-k="prevHi" placeholder="high" aria-label="${esc(r.label)} prevalence, upper limit"><div class="warn-range" id="rng-${r.id}"></div></td>
-     <td class="num-in"><input type="number" step="0.05" min="0" data-rf="${r.id}" data-k="bias"></td>
-     <td id="adj-${r.id}"></td></tr>`).join("");
+  INVALID.clear();
+  $("#in-region").value=S.region; $("#in-notes").value=S.notes;
+  $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>{ const nm=esc(rfShort(r)), help=r.help||RF_HELP[r.id]||"";
+    const f=(k,step,extra,label)=>`<input type="number" step="${step}" ${extra} id="rf-${r.id}-${k}" data-rf="${r.id}" data-k="${k}" aria-label="${nm}: ${label}" aria-describedby="err-${r.id} rng-${r.id}">`;
+    return `<tr class="rf-head"><td colspan="4"><span class="rf-name">${nm}</span>${help?` <span class="help">${esc(help)}</span>`:""}</td></tr>
+     <tr class="rf-vals">
+     <td class="num-in">${f("prev","0.1",'min="0" max="100"',"prevalence (%)")}</td>
+     <td class="num-in range-in">${f("prevLo","0.1",'min="0" max="100" placeholder="low"',"prevalence, lower limit of 95% range")} – ${f("prevHi","0.1",'min="0" max="100" placeholder="high"',"prevalence, upper limit of 95% range")}</td>
+     <td class="num-in">${f("bias","0.05",'min="0"',"bias factor")}</td>
+     <td id="adj-${r.id}"></td></tr>
+     <tr class="err-row"><td colspan="4" style="padding:0 8px;border:0"><div class="err" id="err-${r.id}"></div><div class="err" id="rng-${r.id}"></div></td></tr>`; }).join("");
+  // exposure source tips next to each risk factor name
+  DATA.riskFactors.forEach(r=>{ const td=$(`#rf-${r.id}-prev`).closest("tr").previousElementSibling.querySelector(".rf-name"); td.insertAdjacentHTML("afterend", infoBtn(`default ${rfShort(r)} prevalence`, r.exposureRef)); });
+  const sel=$("#out-show"); sel.innerHTML = `<option value="all">All outcomes</option><option value="used">Used by any risk factor</option>` +
+    DATA.riskFactors.map(r=>`<option value="${r.id}">Used by ${esc(rfShort(r).toLowerCase())}</option>`).join("");
   $("#out-inputs").innerHTML = byGroup(DATA.outcomes).map(({g,rows})=>`<tr class="grp"><td colspan="4">${esc(g.label)}</td></tr>`+
-    rows.map(o=>`<tr data-name="${esc(o.name.toLowerCase())}">
-     <td>${esc(o.name)}</td>
-     <td class="num-in"><input type="number" step="any" min="0" data-out="${o.row}"></td>
-     <td class="muted">${fN(o.prev)}</td>
-     <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default">↺</button></td></tr>`).join("")).join("");
+    rows.map(o=>{ const u=USES[o.row]||[], nm=esc(o.name);
+      return `<tr data-name="${esc(o.name.toLowerCase())}" data-uses="${u.join(" ")}">
+     <td>${nm}${u.length ? `<span class="uses">${u.map(id=>{ const R=DATA.riskFactors.find(r=>r.id===id); return `<i class="${id}" title="Used by ${esc(rfShort(R).toLowerCase())}" aria-label="used by ${esc(rfShort(R).toLowerCase())}">${RF_LETTER[id]||id[0].toUpperCase()}</i>`; }).join("")}</span>` : `<span class="unused" title="No risk factor in PEACE uses this outcome, so its value does not affect any result.">not used</span>`}
+       <div class="err" id="err-out-${o.row}"></div></td>
+     <td class="num-in"><input type="number" step="any" min="0" id="out-${o.row}" data-out="${o.row}" aria-label="${nm}: prevalence per 10,000 births" aria-describedby="err-out-${o.row}"></td>
+     <td class="muted def">${fDef(o.prev)}${infoBtn(`default prevalence of ${o.name}`, OUT_SRC[o.row])}</td>
+     <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default" aria-label="Reset ${nm} to default">↺</button></td></tr>`; }).join("")).join("");
   $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>`).join("");
   $("#out-refs").innerHTML = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>`<li>${linkify(x)}</li>`).join("");
-  syncInputs();
+  $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births"));
+  syncInputs(); applyOutFilter();
 }
 function syncInputs(){
   $$("#rf-inputs input").forEach(i=>{ const v=S.rf[i.dataset.rf][i.dataset.k], d=DEF.rf[i.dataset.rf][i.dataset.k];
-     if (document.activeElement!==i) i.value = v==null ? "" : +v.toFixed(6);
+     if (document.activeElement!==i && !INVALID.has(i.id)) i.value = v==null ? "" : +v.toFixed(6);
      i.classList.toggle("changed", v==null||d==null ? v!==d : Math.abs(v-d)>1e-9); });
   DATA.riskFactors.forEach(r=>{ const st=S.rf[r.id], adj=st.prev*st.bias;
-     $("#rng-"+r.id).textContent = prevRangeStatus(st).msg;
+     const msgs=["prev","bias"].map(k=>INVALID.get(`rf-${r.id}-${k}`)).filter(Boolean);
+     $("#err-"+r.id).textContent = msgs.length ? msgs.join(" ")+" Results use the last valid value." : "";
+     const rk=["prevLo","prevHi"].map(k=>INVALID.get(`rf-${r.id}-${k}`)).filter(Boolean)[0];
+     $("#rng-"+r.id).textContent = rk ? "95% range: "+rk : prevRangeStatus(st).msg ? "95% range: "+prevRangeStatus(st).msg+" It is not used until fixed." : "";
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
-  $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out]; i.value=v;
+  $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
+     if (document.activeElement!==i && !INVALID.has(i.id)) i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
+  renderEdits();
 }
+function applyOutFilter(){
+  const q=$("#out-filter").value.trim().toLowerCase(), show=$("#out-show").value;
+  let grp=null, any=false;
+  $$("#out-inputs tr").forEach(tr=>{
+    if (tr.classList.contains("grp")){ if(grp) grp.style.display = any ? "" : "none"; grp=tr; any=false; return; }
+    const u=tr.dataset.uses ? tr.dataset.uses.split(" ") : [];
+    const ok = (!q || tr.dataset.name.includes(q)) && (show==="all" || (show==="used" ? u.length>0 : u.includes(show)));
+    tr.style.display = ok ? "" : "none"; if(ok) any=true; });
+  if(grp) grp.style.display = any ? "" : "none";
+}
+// ----- values changed from the defaults, each linked to its field -----
+function editList(){
+  const L=[];
+  if (Math.abs(S.births-DEF.births)>1e-9) L.push({label:`Births: ${nfInt.format(DEF.births)} → ${nfInt.format(S.births)}`, tab:"inputs", id:"in-births"});
+  const kn={prev:"prevalence", prevLo:"range, low", prevHi:"range, high", bias:"bias factor"};
+  DATA.riskFactors.forEach(R=>["prev","prevLo","prevHi","bias"].forEach(k=>{ const v=S.rf[R.id][k], d=DEF.rf[R.id][k];
+    if (v==null && d==null) return; if (v!=null && d!=null && Math.abs(v-d)<=1e-9) return;
+    L.push({label:`${rfShort(R)} ${kn[k]}: ${d==null?"empty":fDef(d)} → ${v==null?"empty":fDef(v)}`, tab:"inputs", id:`rf-${R.id}-${k}`}); }));
+  DATA.outcomes.forEach(o=>{ const v=S.outcomes[o.row], d=DEF.outcomes[o.row];
+    if (Math.abs(v-d)>1e-9) L.push({label:`${o.name}: ${fDef(d)} → ${fDef(v)} per 10,000`, tab:"inputs", id:`out-${o.row}`}); });
+  DATA.riskFactors.forEach(R=>S.ors[R.id].forEach((o,i)=>{ const d=DEF.ors[R.id][i];
+    if (["or","lo","hi"].some(k=>Math.abs(o[k]-d[k])>1e-9))
+      L.push({label:`Odds ratio, ${rfShort(R).toLowerCase()} → ${outName[R.rows[i].deRow]}: ${fOR(d.or)} (${fOR(d.lo)}–${fOR(d.hi)}) → ${fOR(o.or)} (${fOR(o.lo)}–${fOR(o.hi)})`, tab:"ors", rf:R.id, id:`or-${i}-or`}); }));
+  return L;
+}
+let EDITS=[];
+function renderEdits(){
+  EDITS=editList(); const d=$("#edits"), n=EDITS.length, sm=d.querySelector("summary");
+  sm.className = n ? "" : "none"; if(!n) d.open=false;
+  sm.textContent = n ? `${n} value${n===1?"":"s"} changed from the defaults` : "All values are at their defaults.";
+  sm.tabIndex = n ? 0 : -1;
+  d.querySelector("ul").innerHTML = EDITS.map((e,k)=>`<li><button type="button" data-edit="${k}">${esc(e.label)}</button></li>`).join("");
+}
+$("#edits").addEventListener("click",e=>{ const s=e.target.closest("summary"); if(s && !EDITS.length){ e.preventDefault(); return; }
+  const b=e.target.closest("[data-edit]"); if(b) jumpTo(EDITS[+b.dataset.edit]); });
+function jumpTo(t){
+  if (t.rf && t.rf!==S.active){ S.active=t.rf; save(); }
+  const tb=$(`#tabs button[data-tab="${t.tab}"]`); if (tb.getAttribute("aria-selected")!=="true") tb.click(); else renderAll();
+  if (t.tab==="inputs"){ $("#out-filter").value=""; $("#out-show").value="all"; applyOutFilter(); }
+  const el=document.getElementById(t.id); if(!el) return;
+  el.scrollIntoView({block:"center", behavior:"smooth"}); el.focus({preventScroll:true});
+  el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
+}
+
 $("#in-region").oninput=e=>{S.region=e.target.value; save(); updateFoot();};
-$("#in-births").oninput=e=>{ const v=parseFloat(e.target.value); if(isFinite(v)&&v>=0){S.births=v; save();} };
+$("#in-births").oninput=e=>{ const r=parseBirths(e.target.value);
+  setInvalid(e.target, r.err||"", $("#err-births")); if(!r.err){ S.births=r.v; save(); renderEdits(); } };
+$("#in-births").onblur=e=>{ if(!INVALID.has("in-births")) e.target.value=nfInt.format(S.births); };
 $("#in-notes").oninput=e=>{S.notes=e.target.value; save();};
-$("#rf-inputs").addEventListener("input",e=>{ const i=e.target, v=parseFloat(i.value), k=i.dataset.k;
-  if(!i.dataset.rf) return;
-  if((k==="prevLo"||k==="prevHi") && i.value.trim()===""){ S.rf[i.dataset.rf][k]=null; save(); syncInputs(); return; }
-  if(isFinite(v) && v>=0){ S.rf[i.dataset.rf][k]=v; save(); syncInputs(); }});
-$("#out-inputs").addEventListener("input",e=>{ const i=e.target, v=parseFloat(i.value);
-  if(i.dataset.out && isFinite(v) && v>=0){ S.outcomes[i.dataset.out]=v; save(); i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); }});
+$("#rf-inputs").addEventListener("input",e=>{ const i=e.target, k=i.dataset.k; if(!i.dataset.rf) return;
+  const raw=i.value.trim(), v=numIn(i), msg=checkRf(k, v, (i.validity&&i.validity.badInput)?"x":raw);
+  setInvalid(i, msg, null);
+  if(!msg){ S.rf[i.dataset.rf][k] = (k==="prevLo"||k==="prevHi") && raw==="" ? null : v; save(); }
+  syncInputs(); });
+$("#out-inputs").addEventListener("input",e=>{ const i=e.target; if(!i.dataset.out) return;
+  const v=numIn(i), msg=checkOut(v); setInvalid(i, msg, $("#err-out-"+i.dataset.out));
+  if(!msg){ S.outcomes[i.dataset.out]=v; save(); i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); renderEdits(); }});
 $("#out-inputs").addEventListener("click",e=>{ const b=e.target.closest("[data-reset]"); if(!b) return;
-  S.outcomes[b.dataset.reset]=DEF.outcomes[b.dataset.reset]; save(); syncInputs(); });
-$("#out-filter").oninput=e=>{ const q=e.target.value.trim().toLowerCase();
-  $$("#out-inputs tr").forEach(tr=>tr.style.display = tr.classList.contains("grp") ? (q ? "none" : "") : (!q || tr.dataset.name.includes(q) ? "" : "none")); };
+  const r=b.dataset.reset; S.outcomes[r]=DEF.outcomes[r]; save(); setInvalid($("#out-"+r), "", $("#err-out-"+r)); $("#out-"+r).value=S.outcomes[r]; syncInputs(); });
+$("#out-filter").oninput=applyOutFilter;
+$("#out-show").onchange=applyOutFilter;
 $("#btn-reset").onclick=()=>{ if(!confirm("Reset all inputs and odds ratios to the PEACE defaults? Your edits in this browser will be lost.")) return;
-  S=defaults(); save(); buildInputs(); renderAll(); };
+  S=defaults(); ORINV.clear(); save(); buildInputs(); renderAll(); };
 $("#btn-save").onclick=()=>{
   const out={app:"PEACE", version:1, saved:new Date().toISOString(), ...S};
   download(`peace_inputs_${slug(S.region)}.json`, JSON.stringify(out,null,2), "application/json"); };
 $("#btn-load").onclick=()=>$("#file-load").click();
 $("#file-load").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
-  rd.onload=()=>{ try{ S=merge(JSON.parse(rd.result)); save(); buildInputs(); renderAll(); }catch(err){ alert("Could not read that file: "+err.message); } };
+  rd.onload=()=>{ try{ S=merge(JSON.parse(rd.result)); ORINV.clear(); save(); buildInputs(); renderAll(); }catch(err){ alert("Could not read that file: "+err.message); } };
   rd.readAsText(f); e.target.value=""; };
+
+// ----- paste or upload outcome prevalence -----
+const normName = s=>String(s).toLowerCase().replace(/&/g,"and").replace(/[^a-z0-9]/g,"");
+const NAME_IDX = (()=>{ const m=new Map(); DATA.outcomes.forEach(o=>{ m.set(normName(o.name), o.row); m.set(String(o.row), o.row); });
+  // names as they appear in the original workbook, before corrections and renames
+  [["Overweight / Obesity",55],["Overweight",56],["Obesity",57],["Weezing",54],["Abruptio placenta",11]].forEach(([n,r])=>{ if(!m.has(normName(n)) && DATA.outcomes.some(o=>o.row===r)) m.set(normName(n), r); });
+  return m; })();
+function splitLine(line, delim){
+  if (delim!==",") return line.split(delim).map(x=>x.trim());
+  const out=[]; let cur="", q=false;
+  for (let i=0;i<line.length;i++){ const c=line[i];
+    if (q){ if(c==='"' && line[i+1]==='"'){ cur+='"'; i++; } else if(c==='"') q=false; else cur+=c; }
+    else if (c==='"') q=true; else if (c===","){ out.push(cur.trim()); cur=""; } else cur+=c; }
+  out.push(cur.trim()); return out;
+}
+function parseNum(t, delim){ t=String(t).trim().replace(/[\s\u00a0\u202f]/g,""); if(!t) return NaN;
+  if (delim!=="," && /^-?\d+,\d+$/.test(t)) t=t.replace(",","."); // decimal comma
+  return /^-?(\d+\.?\d*|\.\d+)(e-?\d+)?$/i.test(t) ? +t : NaN; }
+function parsePaste(text){
+  const lines=text.replace(/^\ufeff/,"").split(/\r?\n/).filter(l=>l.trim());
+  if (!lines.length) return {rows:[]};
+  const outside = (l,ch)=>{ let n=0,q=false; for(const c of l){ if(c==='"') q=!q; else if(!q && c===ch) n++; } return n; };
+  const delim = lines.some(l=>l.includes("\t")) ? "\t" : outside(lines[0],";")>outside(lines[0],",") ? ";" : ",";
+  let col=null; const rows=[];
+  lines.forEach((l,n)=>{ const c=splitLine(l, delim);
+    if (n===0 && c.slice(1).every(x=>isNaN(parseNum(x,delim)))){ // header row: use the "your value" column if there is one
+      const k=c.findIndex(h=>/your/i.test(h)); col = k>0 ? k : null; return; }
+    const name=c[0]; let raw;
+    if (col!=null) raw=c[col]; else { const nums=c.slice(1).filter(x=>x!==""); raw=nums[nums.length-1]; }
+    if (col!=null && (raw==null || raw==="")) return; // template row left blank
+    const row = NAME_IDX.get(normName(name)), v=parseNum(raw, delim);
+    rows.push({name, row, v, raw:raw??"", err: row==null ? "outcome not recognised" : checkOut(v)}); });
+  return {rows};
+}
+let PASTE=[];
+function previewPaste(){
+  const {rows}=parsePaste($("#paste-text").value); PASTE=rows.filter(r=>!r.err);
+  const bad=rows.filter(r=>r.err), changed=PASTE.filter(r=>Math.abs(S.outcomes[r.row]-r.v)>1e-9);
+  $("#paste-apply").disabled = !PASTE.length;
+  $("#paste-apply").textContent = PASTE.length ? `Apply ${PASTE.length} value${PASTE.length===1?"":"s"}` : "Apply";
+  if (!rows.length){ $("#paste-preview").innerHTML=""; return; }
+  const out=DATA.outcomes.reduce((m,o)=>(m[o.row]=o.name,m),{});
+  $("#paste-preview").innerHTML = `<b>${PASTE.length} matched</b> (${changed.length} different from the current value)${bad.length?`, <b style="color:#c0392b">${bad.length} not used</b>`:""}.
+    <table><thead><tr><th>Pasted name</th><th>Matched outcome</th><th>Current</th><th>New</th><th></th></tr></thead><tbody>${
+    rows.map(r=>`<tr class="${r.err?"bad":""}"><td>${esc(r.name)}</td><td>${r.row!=null?esc(out[r.row]):"–"}</td><td>${r.row!=null?fDef(S.outcomes[r.row]):""}</td><td>${esc(r.raw)}</td><td>${r.err?esc(r.err):""}</td></tr>`).join("")}</tbody></table>`;
+}
+const dlg=$("#paste-dlg");
+$("#btn-paste").onclick=()=>{ $("#paste-text").value=""; previewPaste(); dlg.showModal(); $("#paste-text").focus(); };
+$("#paste-text").oninput=previewPaste;
+$("#paste-x").onclick=$("#paste-cancel").onclick=()=>dlg.close();
+$("#paste-file-btn").onclick=()=>$("#paste-file").click();
+$("#paste-file").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
+  rd.onload=()=>{ $("#paste-text").value=rd.result; previewPaste(); }; rd.readAsText(f); e.target.value=""; };
+$("#paste-apply").onclick=()=>{ PASTE.forEach(r=>{ S.outcomes[r.row]=r.v; INVALID.delete("out-"+r.row); }); save(); dlg.close(); buildInputs(); renderAll(); };
+$("#btn-template").onclick=()=>{
+  const lines=["outcome,risk_factors_using_it,default_per_10000,your_value_per_10000"];
+  DATA.outcomes.forEach(o=>lines.push([o.name,(USES[o.row]||[]).map(id=>rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase()).join("; "),fDef(DEF.outcomes[o.row]),
+    Math.abs(S.outcomes[o.row]-DEF.outcomes[o.row])>1e-9 ? fDef(S.outcomes[o.row]) : ""].map(csvCell).join(",")));
+  download("peace_outcome_prevalence_template.csv", "\ufeff"+lines.join("\r\n"), "text/csv"); };
 
 // ---------- risk-factor selectors ----------
 function buildSeg(el){
@@ -1177,22 +1451,54 @@ function renderJoint(){
 
 // ---------- odds ratio editor ----------
 function renderORs(){
+  const act=document.activeElement && document.activeElement.id;
   const R = DATA.riskFactors.find(r=>r.id===S.active), ors=S.ors[S.active], d=DEF.ors[S.active];
-  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th>Source</th><th></th></tr></thead>
-   <tbody>${R.rows.map((row,i)=>{ const o=ors[i], bad=!(o.lo<=o.or&&o.or<=o.hi);
-     return `<tr><td>${esc(outName[row.deRow])}${bad?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}</td>
-     ${["or","lo","hi"].map(k=>`<td class="num-in"><input type="number" step="0.01" min="0" data-i="${i}" data-k="${k}" value="${+o[k].toFixed(4)}" class="${Math.abs(o[k]-d[i][k])>1e-9?"changed":""}"></td>`).join("")}
+  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th>Source</th><th><span class="sr">Reset</span></th></tr></thead>
+   <tbody>${R.rows.map((row,i)=>{ const o=ors[i], nm=esc(outName[row.deRow]);
+     const inv=["or","lo","hi"].map(k=>ORINV.get(`${S.active}|${i}|${k}`)).filter(Boolean);
+     const msgs = inv.map(x=>x.msg+" Results use the last valid value.");
+     if (o.lo>o.hi) msgs.push(`The lower limit is above the upper limit; correct one of them.`);
+     else if (!(o.lo<=o.or&&o.or<=o.hi)) msgs.push(`The odds ratio is outside its own 95% CI; check the source.`);
+     return `<tr><td>${nm}${!(o.lo<=o.or&&o.or<=o.hi)?' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>':""}${row.updated?` <span class="upd" title="${esc(row.updated.note)}">updated</span>`:""}<div class="err" id="err-or-${i}">${esc(msgs.join(" "))}</div></td>
+     ${["or","lo","hi"].map(k=>{ const x=ORINV.get(`${S.active}|${i}|${k}`), lab={or:"odds ratio",lo:"95% CI lower limit",hi:"95% CI upper limit"}[k];
+       const flag = x || (k!=="or" && o.lo>o.hi) || (k==="or" && !(o.lo<=o.or&&o.or<=o.hi) && !(o.lo>o.hi));
+       return `<td class="num-in"><input type="number" step="0.01" min="0" id="or-${i}-${k}" data-i="${i}" data-k="${k}" value="${x?esc(x.raw):+o[k].toFixed(4)}" aria-label="${nm}: ${lab}" aria-describedby="err-or-${i}" aria-invalid="${!!flag}" class="${[Math.abs(o[k]-d[i][k])>1e-9?"changed":"", flag?"invalid":""].join(" ")}"></td>`; }).join("")}
      <td class="muted">${fOR(d[i].or)} (${fOR(d[i].lo)}–${fOR(d[i].hi)})</td>
      <td class="src">${srcCell(row.source)}</td>
-     <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default">↺</button></td></tr>`; }).join("")}</tbody>`;
+     <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default" aria-label="Reset ${nm} odds ratio to default">↺</button></td></tr>`; }).join("")}</tbody>`;
   $("#or-refs").innerHTML = R.refs.map(x=>`<li>${linkify(x)}</li>`).join("");
+  orSummary();
+  if (act && document.getElementById(act)) document.getElementById(act).focus();
+  updateInvalidBar(); renderEdits();
 }
-$("#or-table").addEventListener("change",e=>{ const i=e.target; if(!i.dataset.k) return; const v=parseFloat(i.value);
-  if(isFinite(v)&&v>0){ S.ors[S.active][+i.dataset.i][i.dataset.k]=v; save(); } renderORs(); });
-$("#or-table").addEventListener("click",e=>{ const b=e.target.closest("[data-reset-or]"); if(!b) return;
-  S.ors[S.active][+b.dataset.resetOr]={...DEF.ors[S.active][+b.dataset.resetOr]}; save(); renderORs(); });
-$("#btn-reset-or").onclick=()=>{ S.ors[S.active]=DEF.ors[S.active].map(x=>({...x})); save(); renderORs(); };
+$("#or-table").addEventListener("change",e=>{ const i=e.target; if(!i.dataset.k) return; const key=`${S.active}|${i.dataset.i}|${i.dataset.k}`, v=numIn(i);
+  if(isFinite(v)&&v>0){ ORINV.delete(key); S.ors[S.active][+i.dataset.i][i.dataset.k]=v; save(); }
+  else ORINV.set(key, {raw:i.value, msg: isFinite(v) ? "Must be above 0." : "Enter a number."});
+  refreshORs(); });
+$("#or-table").addEventListener("click",e=>{ const b=e.target.closest("[data-reset-or]"); if(!b) return; const i=+b.dataset.resetOr;
+  ["or","lo","hi"].forEach(k=>ORINV.delete(`${S.active}|${i}|${k}`));
+  S.ors[S.active][i]={...DEF.ors[S.active][i]}; save(); renderORs(); });
+$("#btn-reset-or").onclick=()=>{ [...ORINV.keys()].filter(k=>k.startsWith(S.active+"|")).forEach(k=>ORINV.delete(k));
+  S.ors[S.active]=DEF.ors[S.active].map(x=>({...x})); save(); renderORs(); };
 
+// update messages, highlights and the summary without rebuilding the inputs (keeps keyboard focus)
+function refreshORs(){
+  const ors=S.ors[S.active], d=DEF.ors[S.active];
+  ors.forEach((o,i)=>{ const inv=["or","lo","hi"].map(k=>ORINV.get(`${S.active}|${i}|${k}`)).filter(Boolean), msgs=inv.map(x=>x.msg+" Results use the last valid value.");
+    const swapped=o.lo>o.hi, outside=!swapped && !(o.lo<=o.or&&o.or<=o.hi);
+    if (swapped) msgs.push("The lower limit is above the upper limit; correct one of them."); else if (outside) msgs.push("The odds ratio is outside its own 95% CI; check the source.");
+    const e=$("#err-or-"+i); if(!e) return; e.textContent=msgs.join(" ");
+    const badge=e.parentElement.querySelector(".warn"); if (!(o.lo<=o.or&&o.or<=o.hi)) { if(!badge) e.insertAdjacentHTML("beforebegin",' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>'); } else if (badge) badge.remove();
+    ["or","lo","hi"].forEach(k=>{ const el=$(`#or-${i}-${k}`), x=ORINV.get(`${S.active}|${i}|${k}`), flag=!!x || (k!=="or" && swapped) || (k==="or" && outside);
+      el.classList.toggle("invalid", flag); el.setAttribute("aria-invalid", flag); el.classList.toggle("changed", !x && Math.abs(o[k]-d[i][k])>1e-9); }); });
+  orSummary(); updateInvalidBar(); renderEdits();
+}
+function orSummary(){
+  const P=orProblems(), here=P.filter(x=>x.rf===S.active), other=P.length-here.length, nInv=[...ORINV.keys()].filter(k=>k.startsWith(S.active+"|")).length, n=here.length+nInv;
+  const note=$("#or-check"); note.hidden = !n && !other;
+  note.innerHTML = [n ? `<b>${n} odds ratio${n===1?"":"s"} on this tab need${n===1?"s":""} checking</b> (highlighted below).` : "",
+    other ? `${other} more for ${[...new Set(P.filter(x=>x.rf!==S.active).map(x=>rfShort(DATA.riskFactors.find(r=>r.id===x.rf)).toLowerCase()))].join(" and ")}.` : ""].filter(Boolean).join(" ");
+}
 // ---------- CSV ----------
 $("#btn-csv").onclick=()=>{
   const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_prevalence_lo_pct","exposure_prevalence_hi_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source",
