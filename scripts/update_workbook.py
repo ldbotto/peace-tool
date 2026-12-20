@@ -155,6 +155,94 @@ get_cell('us', 'B1'); set_text('us', 'B1', 'Illustrative only (2026): attributab
     'childbearing age, which is higher than smoking during pregnancy, so these counts overstate the cases attributable to smoking in pregnancy. '
     'The previous relative risks (1.31 and 1.49) had no source in the workbook. Territories have no smoking data and are left blank.')
 
+# 6c. Added odds ratios: new outcome rows on a risk-factor sheet (data/updates.json "orAdditions"), inserted after
+#     row afterRow so outcomes stay in data-entry order. Rows below shift down, with every reference to them
+#     (formulas on the sheet and on the results dashboard, merged cells, conditional formats, pictures).
+from copy import deepcopy
+REF_RE = re.compile(r"(?:('(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(])")
+def shift_refs(ftext, at, n, on_sheet, sheet_name):
+    """Shift row numbers >= at by n in references that point to sheet_name (unqualified refs count when on_sheet)."""
+    def rep(m):
+        sh = m.group(1); target = sh.strip("'").replace("''", "'") if sh else None
+        if (target == sheet_name) if sh else on_sheet:
+            r = int(m.group(5))
+            if r >= at: return (sh + '!' if sh else '') + m.group(2) + m.group(3) + m.group(4) + str(r + n)
+        return m.group(0)
+    return REF_RE.sub(rep, ftext)
+def shift_ref_attr(ref, at, n):
+    return ':'.join(re.sub(r'(\$?[A-Z]+\$?)(\d+)', lambda m: m.group(1) + str(int(m.group(2)) + n if int(m.group(2)) >= at else int(m.group(2))), x) for x in ref.split(':'))
+def insert_rows(sh, at, n):
+    root = trees[sh].getroot(); data = root.find('d:sheetData', N); name = NAMES[sh]
+    for row in reversed(data.findall(q('row'))):
+        r = int(row.get('r'))
+        for c in row.findall(q('c')):
+            f = c.find(q('f'))
+            if f is not None:
+                if f.text: f.text = shift_refs(f.text, at, n, True, name)
+                if f.get('ref'): f.set('ref', shift_ref_attr(f.get('ref'), at, n))
+            if r >= at: c.set('r', re.sub(r'\d+$', str(r + n), c.get('r')))
+        if r >= at: row.set('r', str(r + n))
+    for tag, attr in (('mergeCell', 'ref'), ('conditionalFormatting', 'sqref'), ('dimension', 'ref'), ('selection', 'sqref'), ('selection', 'activeCell')):
+        for el in root.iter(q(tag)):
+            if el.get(attr): el.set(attr, ' '.join(shift_ref_attr(x, at, n) for x in el.get(attr).split()))
+    for k, t in trees.items():   # references from other sheets
+        if k == sh: continue
+        for f in t.getroot().iter(q('f')):
+            if f.text and name in f.text.replace('&gt;', '>'): f.text = shift_refs(f.text, at, n, False, name)
+    # pictures and shapes anchored at or below the insertion point (0-based rows in the drawing)
+    rels = open(P('xl/worksheets/_rels', SHEETS[sh] + '.rels')).read()
+    for tgt in re.findall(r'Target="\.\./drawings/(drawing\d+\.xml)"', rels):
+        dp = P('xl/drawings', tgt); dx = open(dp).read()
+        dx = re.sub(r'(<xdr:(?:from|to)>.*?<xdr:row>)(\d+)(</xdr:row>)', lambda m: m.group(1) + str(int(m.group(2)) + n if int(m.group(2)) >= at - 1 else int(m.group(2))) + m.group(3), dx, flags=re.S)
+        open(dp, 'w').write(dx)
+A = U.get('orAdditions')
+if A:
+    sh = A['riskFactor']; at = A['afterRow'] + 1; n = len(A['rows'])
+    root = trees[sh].getroot(); data = root.find('d:sheetData', N)
+    tmpl = data.find('d:row[@r="%d"]' % A['afterRow'], N)
+    insert_rows(sh, at, n)
+    for i, (sn, ref, o, nv) in enumerate(LOG):   # earlier log entries name cells by their new address
+        m = re.match(r'([A-Z]+)(\d+)$', ref)
+        if sn == NAMES[sh] and m and int(m.group(2)) >= at: LOG[i] = (sn, m.group(1) + str(int(m.group(2)) + n), o, nv)
+    FORM = {'K': 'B{r}*B$4/10000', 'M': '(B$6*(D{r}-1))/((1+B$6*(D{r}-1)))', 'O': '(B$6*(F{r}-1))/((1+B$6*(F{r}-1)))',
+            'Q': '(B$6*(H{r}-1))/((1+B$6*(H{r}-1)))', 'T': 'M{r}*$K{r}', 'V': 'O{r}*$K{r}', 'X': 'Q{r}*$K{r}',
+            'AA': 'T{r}-AB{r}', 'AB': 'K{r}*(B$6*AA$6*(D{r}-1))/(1+B$6*(D{r}-1))'}
+    prev = tmpl
+    for i, a in enumerate(A['rows']):
+        r = at + i; row = deepcopy(tmpl); row.set('r', str(r))
+        assert cur(cell('dash', 'A%d' % a['deRow'])).strip() == a['outcome'], a
+        for c in row.findall(q('c')):
+            col = re.match(r'[A-Z]+', c.get('r')).group(0); c.set('r', '%s%d' % (col, r))
+            f = c.find(q('f'))
+            if col == 'B': f.text = "'data entry DASHBOARD'!B%d" % a['deRow']
+            elif col in FORM:
+                for ch in list(c): c.remove(ch)
+                etree.SubElement(c, q('f')).text = FORM[col].format(r=r); etree.SubElement(c, q('v')).text = '0'
+            elif col in ('D', 'F', 'H'):
+                c.find(q('v')).text = repr(float(a[{'D': 'or', 'F': 'lo', 'H': 'hi'}[col]]))
+            elif col == 'J':
+                for ch in list(c): c.remove(ch)
+                c.attrib.pop('t', None)
+        prev.addnext(row); prev = row
+        ca = cell(sh, 'A%d' % r); [ca.remove(ch) for ch in list(ca)]; ca.attrib.pop('t', None)
+        set_text(sh, 'A%d' % r, a['outcome'])
+        for col in ('D', 'F', 'H'): LOG.append((NAMES[sh], '%s%d' % (col, r), None, a[{'D': 'or', 'F': 'lo', 'H': 'hi'}[col]]))
+        # results dashboard: attributable cases and fraction for this outcome
+        for col, src_col in (('D', 'T'), ('E', 'M')):
+            c = cell('res', '%s%d' % (col, a['deRow'])); assert c.find(q('f')) is None
+            etree.SubElement(c, q('f')).text = "'%s'!%s%d" % (NAMES[sh], src_col, r); etree.SubElement(c, q('v')).text = '0'
+            LOG.append((NAMES['res'], '%s%d' % (col, a['deRow']), None, "='%s'!%s%d" % (NAMES[sh], src_col, r)))
+    # the reference, in a new row after the last reference on the sheet (same layout as that row)
+    last = max((rw for rw in data.findall(q('row')) if (lambda c: c is not None and cur(c))(rw.find('d:c[@r="A%s"]' % rw.get('r'), N))), key=lambda rw: int(rw.get('r')))
+    lr = int(last.get('r')); nr = deepcopy(last); nr.set('r', str(lr + 1))
+    for c in nr.findall(q('c')): c.set('r', re.sub(r'\d+$', str(lr + 1), c.get('r')))
+    last.addnext(nr)
+    mc = root.find('d:mergeCells', N); m0 = [x for x in mc if re.match(r'A%d:' % lr, x.get('ref'))]
+    if m0:
+        e = deepcopy(m0[0]); e.set('ref', re.sub(r'\d+', str(lr + 1), e.get('ref'))); mc.append(e); mc.set('count', str(len(mc)))
+    set_text(sh, 'A%d' % (lr + 1), A['ref'] + ' ' + A['note'])
+    dim = root.find('d:dimension', N); dim.set('ref', re.sub(r'\d+$', str(lr + 1), dim.get('ref')))
+
 # 7. Text corrections in all shared strings (FAQ, labels, references)
 fixes = [(r['find'], r['replace']) for r in U['replaceText']]
 fixes = [(f, "'bias factor' field on the data entry dashboard") if 'Population inputs' in r else (f, r) for f, r in fixes]
@@ -179,10 +267,12 @@ for f, r in fixes:
 # write sheets and strings
 for k, t in trees.items(): t.write(P('xl/worksheets', SHEETS[k]), xml_declaration=True, encoding='UTF-8', standalone=True)
 
-# calcChain: drop cells that are no longer formulas (Diabetes D12/F12/H12, sheetId 20)
-cc = open(P('xl/calcChain.xml')).read()
-for r in ('D12', 'F12', 'H12'): cc = cc.replace('<c r="%s" i="20"/>' % r, '')
-open(P('xl/calcChain.xml'), 'w').write(cc)
+# calcChain: removed (rows were inserted and cells changed); Excel rebuilds it on the full recalculation at open
+os.remove(P('xl/calcChain.xml'))
+rl = open(P('xl/_rels/workbook.xml.rels')).read()
+rl = re.sub(r'<Relationship [^>]*Target="calcChain.xml"/>', '', rl); open(P('xl/_rels/workbook.xml.rels'), 'w').write(rl)
+ct = open(P('[Content_Types].xml')).read()
+ct = re.sub(r'<Override PartName="/xl/calcChain.xml"[^>]*/>', '', ct); open(P('[Content_Types].xml'), 'w').write(ct)
 
 # workbook: full recalculation on open
 wb = open(P('xl/workbook.xml')).read()
@@ -194,7 +284,7 @@ def col(i): return chr(65 + i)
 rows = [('PEACE workbook: corrections applied in 2026 (matching the PEACE web app, https://ldbotto.github.io/peace-tool/)',),
         ('Cases prevented now use the potential impact fraction: K x p x r x (RR - 1) / [1 + p(RR - 1)], where p is the adjusted exposure prevalence and r the reduction. The earlier formula, expected cases x [PAF(p) - PAF(p\u2032)], understated cases prevented by a factor of 1 / [1 + p\u2032(RR - 1)].',),
         (),
-        ('Sheet', 'Cell', 'Previous value', 'New value')] + [tuple(map(str, l)) for l in LOG]
+        ('Sheet', 'Cell', 'Previous value', 'New value')] + [tuple('(empty)' if x is None else str(x) for x in l) for l in LOG]
 xr = []
 for i, r in enumerate(rows, 1):
     cs = ''.join('<c r="%s%d" t="inlineStr"%s><is><t xml:space="preserve">%s</t></is></c>' % (col(j), i, ' s="0"', esc(v)) for j, v in enumerate(r))
