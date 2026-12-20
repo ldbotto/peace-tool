@@ -36,6 +36,19 @@ The interval is the 2.5th to 97.5th percentile of the PAF draws. Attributable ca
 
 Attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
 
+## Accessibility
+
+The app is checked with axe-core (WCAG 2.1 AA rules) on every tab, at desktop size in light and dark mode and on a phone-sized screen, with no violations. It includes:
+
+- labels for every control, with spoken values for the sliders;
+- keyboard tabs: arrow keys, Home and End;
+- a skip link to the main content;
+- keyboard-focusable scroll areas for tables and charts;
+- colour contrast of at least 4.5:1 for text;
+- touch targets of at least 24 px, or 32 px on touch screens;
+- no horizontal scrolling at 390 px width;
+- reduced motion when the system asks for it.
+
 ## Repository layout
 
 | Path | What it is |
