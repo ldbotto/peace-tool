@@ -45,6 +45,7 @@ Attributable fractions and attributable cases match the workbook's formulas exac
 | `data/updates.json` | Corrections applied on top of the workbook data (see below). |
 | `scripts/build.sh` | Rebuilds the app, optionally re-extracting the data from a workbook first. |
 | `scripts/dump.R`, `scripts/extract.R` | Read the .xlsx (values and formulas) and write `peace_data.json`. |
+| `scripts/update_workbook.py`, `scripts/recalc_workbook.py` | Write the corrections in `data/updates.json` back into the Excel workbook. |
 
 ## Rebuilding
 
@@ -57,6 +58,14 @@ After updating the Excel workbook (same sheet layout):
     bash scripts/build.sh path/to/peace_tool_YYYY.xlsx
 
 Re-extracting needs R with `xml2` and `jsonlite`.
+
+## Updating the Excel workbook
+
+To bring the original workbook in line with the app:
+
+    python3 scripts/update_workbook.py peace_tool_2026_open.xlsx peace_tool_2026_updated.xlsx
+
+This writes the corrections below into the workbook: the four updated odds ratios with their references, the new default exposure prevalences and their references, the potential impact fraction for cases prevented (column AB of each risk-factor sheet), a blank region, a 0% default reduction, the renamed child outcomes, notes on the outcomes the app leaves out or shows as a fraction only, and the text and contact-address fixes. The FAQ wording rewritten for the web app is not copied, because it refers to the app's tabs. The workbook's XML is edited directly, so formatting, images and comments are kept. Every formula's cached value is recomputed, Excel recalculates on opening, and a new "Corrections 2026" sheet lists each changed cell with its old and new value. The "US example" sheet holds static values and is not changed. Needs Python 3 with `lxml`.
 
 ## Corrections to the workbook
 
