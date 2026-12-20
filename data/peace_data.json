@@ -608,6 +608,46 @@
           "xl_prev": 0
         },
         {
+          "label": "Anencephaly",
+          "deRow": 26,
+          "or": 2.72,
+          "lo": 2.16,
+          "hi": 3.44,
+          "xl_paf": 0.0152440225312168,
+          "xl_att": 5.76224051679994,
+          "xl_prev": 0
+        },
+        {
+          "label": "Spina bifida",
+          "deRow": 27,
+          "or": 1.89,
+          "lo": 1.15,
+          "hi": 3.09,
+          "xl_paf": 0.00794634973859386,
+          "xl_att": 3.99701391851271,
+          "xl_prev": 0
+        },
+        {
+          "label": "Neural tube defects",
+          "deRow": 28,
+          "or": 2.74,
+          "lo": 1.46,
+          "hi": 5.14,
+          "xl_paf": 0.0154185455762755,
+          "xl_att": 15.5110568497332,
+          "xl_prev": 0
+        },
+        {
+          "label": "Hydrocephaly",
+          "deRow": 29,
+          "or": 3.46,
+          "lo": 1.62,
+          "hi": 7.42,
+          "xl_paf": 0.021660437904788,
+          "xl_att": 12.3681100436339,
+          "xl_prev": 0
+        },
+        {
           "label": "Cardiovascular defect",
           "deRow": 31,
           "or": 3.8,
@@ -668,7 +708,7 @@
           "xl_prev": 0
         }
       ],
-      "refs": ["Pre-eclampsia: Duckitt K, Harrington D. Risk factors for pre-eclampsia at antenatal booking: systematic review of controlled studies. BMJ. 2005 Mar 12;330(7491):565. Epub 2005 Mar 2. Review. PubMed PMID: 15743856; PubMed Central PMCID: PMC554027.", "Perinatal death: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Updated 2026: replaces 2.94 (1.33–6.67). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "Preterm birth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Updated 2026: replaces 1.43 (1.11–1.82). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes. Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "Heart defects: Simeone RM, Devine OJ, Marcinkevage JA, Gilboa SM, Razzaghi H, Bardenheier BH, Sharma AJ, Honein MA. Diabetes and congenital heart defects: a systematic review, meta-analysis, and modeling project. Am J Prev Med. 2015 Feb;48(2):195-204. doi: 10.1016/j.amepre.2014.09.002. Epub 2014 Oct 14. PubMed PMID: 25326416; PubMedCentral PMCID: PMC4455032."]
+      "refs": ["Pre-eclampsia: Duckitt K, Harrington D. Risk factors for pre-eclampsia at antenatal booking: systematic review of controlled studies. BMJ. 2005 Mar 12;330(7491):565. Epub 2005 Mar 2. Review. PubMed PMID: 15743856; PubMed Central PMCID: PMC554027.", "Perinatal death: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Updated 2026: replaces 2.94 (1.33–6.67). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "Preterm birth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Updated 2026: replaces 1.43 (1.11–1.82). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes. Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes.", "Heart defects: Simeone RM, Devine OJ, Marcinkevage JA, Gilboa SM, Razzaghi H, Bardenheier BH, Sharma AJ, Honein MA. Diabetes and congenital heart defects: a systematic review, meta-analysis, and modeling project. Am J Prev Med. 2015 Feb;48(2):195-204. doi: 10.1016/j.amepre.2014.09.002. Epub 2014 Oct 14. PubMed PMID: 25326416; PubMedCentral PMCID: PMC4455032.", "Anencephaly, spina bifida, neural tube defects and hydrocephaly: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes. Added 2026 from Zhang et al. 2022 (Table 3). Most included studies counted live births only, which may bias estimates for neural tube defects, anencephaly most, because many affected pregnancies end in termination or stillbirth. Neural tube defects include anencephaly and spina bifida, so these rows are not additive."]
     },
     {
       "id": "obesity",
