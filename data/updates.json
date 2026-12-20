@@ -76,6 +76,11 @@
       "or": 2.25,
       "lo": 2.03,
       "hi": 2.5,
+      "from": {
+        "or": 3.39,
+        "lo": 3.78,
+        "hi": 4.08
+      },
       "ref": "Sudden infant death: Zhang K, Wang X. Maternal smoking and increased risk of sudden infant death syndrome: a meta-analysis. Leg Med (Tokyo). 2013;15(3):115-121. doi:10.1016/j.legalmed.2012.10.007. PubMed PMID: 23219585.",
       "note": "Updated 2026: replaces the workbook value (OR 3.39, 95% CI 3.78–4.08; Mitchell & Milerad 2006), whose point estimate lay outside its own CI."
     },
@@ -85,6 +90,11 @@
       "or": 1.99,
       "lo": 1.82,
       "hi": 2.17,
+      "from": {
+        "or": 4,
+        "lo": 2.7,
+        "hi": 6.25
+      },
       "ref": "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
       "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
     },
@@ -94,6 +104,11 @@
       "or": 3.46,
       "lo": 3.06,
       "hi": 3.91,
+      "from": {
+        "or": 1.42857142857143,
+        "lo": 1.11111111111111,
+        "hi": 1.81818181818182
+      },
       "ref": "Preterm birth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178.",
       "note": "Updated 2026: replaces 1.43 (1.11–1.82). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
     },
@@ -103,6 +118,11 @@
       "or": 2.94,
       "lo": 2.18,
       "hi": 3.98,
+      "from": {
+        "or": 2.94,
+        "lo": 1.33,
+        "hi": 6.67
+      },
       "ref": "Perinatal death: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178.",
       "note": "Updated 2026: replaces 2.94 (1.33–6.67). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
     }

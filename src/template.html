@@ -620,7 +620,8 @@ const CONTACT = UPDATES.contact || "";
   (UPDATES.orUpdates||[]).forEach(u=>{
     const R = DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
     const row = R.rows.find(x=>x.label.trim().toLowerCase()===u.outcome.toLowerCase()); if(!row) return;
-    row.updated = {from:{or:row.or,lo:row.lo,hi:row.hi}, note:u.note||""};
+    // u.from: the superseded workbook value, kept in updates.json so it survives a rebuild from the updated workbook
+    row.updated = {from:u.from||{or:row.or,lo:row.lo,hi:row.hi}, note:u.note||""};
     Object.assign(row, {or:u.or, lo:u.lo, hi:u.hi});
     if (u.ref){ const pre=u.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
