@@ -86,11 +86,23 @@ for sh, ref, row in [('dash', 'A55', '55'), ('dash', 'A56', '56'), ('dash', 'A57
                      ('res', 'A55', '55'), ('res', 'A56', '56'), ('res', 'A57', '57')]:
     set_text(sh, ref, REN[row])
 
-# 6. Notes on outcomes the app leaves out or shows as a fraction only
-NOTE_X = 'Note (2026): the PEACE web app leaves this outcome out, because it mostly occurs without a birth, so case counts per birth do not apply. '
-NOTE_E = 'Note (2026): measured per pregnancy, not per birth, so the PEACE web app shows the attributable fraction only. '
-for ref, note in [('A66', NOTE_X), ('A74', NOTE_X), ('A67', NOTE_E)]:
-    set_text('dash', ref, note + cur(cell('dash', ref)))
+# 6. Notes on outcomes the app leaves out or shows as a fraction only: written in empty column H beside the
+#    outcome's reference (A:G is merged), so the reference text, which the app matches by outcome name, is unchanged
+NOTE_X = 'Note (2026): the PEACE web app leaves this outcome out, because it mostly occurs without a birth, so case counts per birth do not apply.'
+NOTE_E = 'Note (2026): measured per pregnancy, not per birth, so the PEACE web app shows the attributable fraction only.'
+def new_cell(sh, ref):
+    m = re.match(r'([A-Z]+)(\d+)', ref); root = trees[sh].getroot()
+    row = root.find('.//d:sheetData/d:row[@r="%s"]' % m.group(2), N)
+    key = lambda r: (len(r), r)
+    c = etree.Element(q('c')); c.set('r', ref)
+    after = [x for x in row.findall(q('c')) if key(re.match(r'[A-Z]+', x.get('r')).group(0)) < key(m.group(1))]
+    if row.find('d:c[@r="%s"]' % ref, N) is not None: raise SystemExit('cell exists: ' + ref)
+    (after[-1].addnext(c) if after else row.insert(0, c))
+    spans = row.get('spans')
+    if spans: lo, hi = map(int, spans.split(':')); row.set('spans', '%d:%d' % (lo, max(hi, 8)))
+for ref, note, lab in [('H66', NOTE_X, 'Female infertility'), ('H74', NOTE_X, 'Spontaneous abortion'), ('H67', NOTE_E, 'Ectopic pregnancy')]:
+    assert cur(cell('dash', 'A' + ref[1:])).startswith(lab), ref
+    new_cell('dash', ref); set_text('dash', ref, note)
 
 # 7. Text corrections in all shared strings (FAQ, labels, references)
 fixes = [(r['find'], r['replace']) for r in U['replaceText']]
