@@ -62,7 +62,11 @@ OR_CELLS = [('smoking', 29, 'Sudden infant death', 'A50'),
             ('diabetes', 11, 'Perinatal death', 'A23'),
             ('diabetes', 10, 'Stillbirth', None),
             ('obesity', 16, 'Large for gestational age', 'A43'),
-            ('obesity', 17, 'Macrosomia > 4,000 g', 'A44')]
+            ('obesity', 17, 'Macrosomia > 4,000 g', 'A44'),
+            ('smoking', 11, 'Placenta previa', 'A40'),
+            ('smoking', 25, 'Clubfoot', '+A45'),          # same source (Hackshaw, A45): the note is added to it
+            ('smoking', 27, 'Craniosynostosis', '+A45'),
+            ('smoking', 34, 'Acute lymphoblastic leukemia', 'A54')]
 def append_ref(sh, text):
     # a new reference row after the last reference on the sheet (same layout and merge as that row)
     root = trees[sh].getroot(); data = root.find('d:sheetData', N)
@@ -81,7 +85,8 @@ for sh, row, outcome, refcell in OR_CELLS:
     assert lab == outcome, (sh, row, lab)
     o = OR[(sh, outcome)]
     set_num(sh, 'D%d' % row, o['or']); set_num(sh, 'F%d' % row, o['lo']); set_num(sh, 'H%d' % row, o['hi'])
-    if refcell: set_text(sh, refcell, o['ref'] + ' ' + o['note'])
+    if refcell and refcell[0] == '+': set_text(sh, refcell[1:], cur(cell(sh, refcell[1:])).rstrip() + ' ' + o['note'])
+    elif refcell: set_text(sh, refcell, o['ref'] + ' ' + o['note'])
     else: append_ref(sh, o['ref'] + ' ' + o['note'])   # the workbook gave no reference for this outcome
 
 # 2. Exposure prevalence defaults (stored as proportions) and their references
