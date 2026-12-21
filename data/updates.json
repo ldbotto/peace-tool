@@ -75,6 +75,14 @@
     {
       "find": "Epub 2014 Mar 14. Review. PubMed PMID: 24631708.",
       "replace": "Review. PubMed PMID: 24631708. By type: Table 3, 'Obese' (BMI ≥ 30) vs normal weight (BMI 18.5–24.9), fixed-effect pooled odds ratios. The workbook did not name the source of the by-type odds ratios; confirmed against Table 3 in 2026. Tetralogy of Fallot is the least robust: the excess rests on severe obesity (Cai: moderate obesity 1.14, 0.93–1.39), and a Swedish cohort with measured BMI found none for obesity class I (Persson M, Razaz N, Edstedt Bonamy AK, Villamor E, Cnattingius S. Maternal overweight and obesity and risk of congenital heart defects. J Am Coll Cardiol. 2019;73(1):44-53. doi:10.1016/j.jacc.2018.10.050. PubMed PMID: 30621950)."
+    },
+    {
+      "find": "Pregnancy Hypertens. 2014 Jul;4(3):236. doi: 10.1016/j.preghy.2014.03.022. Epub 2014 Jul 9. PubMed PMID: 26104625",
+      "replace": "Obstet Gynecol. 2014;123(4):857-67. doi:10.1097/AOG.0000000000000170. PubMed PMID: 24785615; PMCID: PMC4254698. Obese vs normal weight, unadjusted: depression in pregnancy OR 1.43 (1.27–1.61), 29 studies; postpartum OR 1.30 (1.20–1.42), 16 studies. (Previously cited as the conference abstract, Pregnancy Hypertens 2014;4(3):236.)"
+    },
+    {
+      "find": "Pediatr Pulmonol. 2015 Apr;50(4):353-62.",
+      "replace": "Pediatr Pulmonol. 2015;50(4):353-62 (wheezing: children under 6 years, OR 1.36; asthma: wheezing or asthma at 6 years or older, OR 1.22)."
     }
   ],
   "orUpdates": [
@@ -175,6 +183,60 @@
       },
       "ref": "Macrosomia > 4,000 g and > 4,500 g: Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013;8(4):e61627. doi:10.1371/journal.pone.0061627. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788. Obese vs normal weight: birth weight > 4,000 g (high birth weight, 12 studies) OR 2.00 (1.84–2.18) (Figure S2); ≥ 4,500 g (macrosomia, 10 studies) OR 3.23 (2.39–4.37) (Figure S3).",
       "note": "Updated 2026: replaces 2.08 (1.95–2.23), which was Yu's estimate for large for gestational age entered in error. Yu's estimate for birth weight > 4,000 g is 2.00 (1.84–2.18)."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Placenta previa",
+      "or": 1.42,
+      "lo": 1.3,
+      "hi": 1.54,
+      "from": {
+        "or": 1.58,
+        "lo": 1.04,
+        "hi": 2.12
+      },
+      "ref": "Placenta previa: Shobeiri F, Jenabi E. Smoking and placenta previa: a meta-analysis. J Matern Fetal Neonatal Med. 2017;30(24):2985-2990. doi:10.1080/14767058.2016.1271405. PubMed PMID: 27936997. Smokers vs non-smokers, random effects: OR 1.42 (1.30–1.54), 9.1 million participants.",
+      "note": "Updated 2026: replaces 1.58 (1.04–2.12), which was attributed to Faiz & Ananth 2003 (whose abstract gives no smoking estimate); 1.58 is the pooled odds ratio of Castles et al. 1999, whose confidence interval could not be checked. Shobeiri 2017 is a more recent and larger meta-analysis."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Clubfoot",
+      "or": 1.28,
+      "lo": 1.1,
+      "hi": 1.47,
+      "from": {
+        "or": 1.26,
+        "lo": 1.1,
+        "hi": 1.47
+      },
+      "note": "Corrected 2026: Hackshaw 2011 (Hum Reprod Update 17:589–604) reports 1.28 (1.10–1.47) for clubfoot (12 studies); 1.26 was its estimate for limb reduction defects, entered in error."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Craniosynostosis",
+      "or": 1.33,
+      "lo": 1.03,
+      "hi": 1.73,
+      "from": {
+        "or": 1.33,
+        "lo": 1.09,
+        "hi": 1.73
+      },
+      "note": "Corrected 2026: Hackshaw 2011 (Hum Reprod Update 17:589–604) reports 1.33 (1.03–1.73) for craniosynostosis (5 studies); the lower limit was mistyped as 1.09."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Acute lymphoblastic leukemia",
+      "or": 0.99,
+      "lo": 0.93,
+      "hi": 1.06,
+      "from": {
+        "or": 1.1,
+        "lo": 1.02,
+        "hi": 1.19
+      },
+      "ref": "Acute lymphoblastic leukemia: Zhou Y, Zhang S, Li Z, Zhu J, Bi Y, Bai Y, Wang H. Maternal benzene exposure during pregnancy and risk of childhood acute lymphoblastic leukemia: a meta-analysis of epidemiologic studies. PLoS One. 2014;9(10):e110466. doi:10.1371/journal.pone.0110466. PubMed PMID: 25333868; PMCID: PMC4198238. Maternal smoking during pregnancy: OR 0.99 (0.93–1.06). Consistent with Chunxia D et al. Medicine (Baltimore). 2019;98(28):e16454 (OR 1.00, 0.95–1.06; doi:10.1097/MD.0000000000016454).",
+      "note": "Updated 2026: replaces 1.10 (1.02–1.19) from Yan et al. 2015, whose authors published a correction (Pediatr Blood Cancer 2016;63:953–4) stating that, because studies had been counted more than once, its conclusions were not reliable; in the corrected analysis smoking was not associated with childhood leukaemia. Two other meta-analyses find no association, so smoking accounts for essentially no cases."
     }
   ],
   "excludeOutcomes": [
@@ -218,7 +280,7 @@
   "orSources": {
     "smoking": {
       "9": "Castles 1999",
-      "10": "Faiz 2003",
+      "10": "Shobeiri 2017",
       "11": "Ananth 1999",
       "17": "Marufu 2015",
       "20": "Shah 2000",
@@ -240,7 +302,7 @@
       "54": "Silvestri 2015",
       "56": "Riedel 2014",
       "57": "Riedel 2014",
-      "58": "Yan 2015",
+      "58": "Zhou 2014",
       "59": "Antonopoulos 2011"
     },
     "diabetes": {

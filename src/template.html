@@ -935,7 +935,8 @@ function fN(x){ if(!isFinite(x)) return "–"; const a=Math.abs(x);
 // Estimated case counts: 2 significant figures (the inputs do not support more precision); the CSV keeps full precision
 const nf2 = new Intl.NumberFormat(undefined,{maximumSignificantDigits:2});
 const fC = x => !isFinite(x) ? "–" : x===0 ? "0" : nf2.format(x);
-const fP = (x,d=1)=> isFinite(x) ? (x*100).toFixed(d)+"%" : "–";
+const fix0 = s => /^-0(\.0+)?$/.test(s) ? s.slice(1) : s;   // no minus sign on a value that rounds to zero
+const fP = (x,d=1)=> isFinite(x) ? fix0((x*100).toFixed(d))+"%" : "–";
 const fOR = x => isFinite(x) ? (+x).toFixed(2) : "–";
 // effect estimate as entered, and the relative risk actually used when the conversion changes it
 function effCell(r){ return `${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span>${r.measure==="RR"?` <span class="ci" title="The source reports a relative risk, so it is used as it is.">RR as reported</span>`:""}`+
@@ -1322,7 +1323,7 @@ function drawChart(C){
     const maxV=Math.max(...G.rows.map(hi), ...G.rows.map(val), 1e-9);
     const ticks=niceTicks(0,maxV,5), xMax=ticks[ticks.length-1];
     const x=v=>L+(PR-L)*Math.max(0,v)/xMax;
-    const fmt=v=> m==="paf" ? v.toFixed(xMax<=10?1:0)+"%" : fC(v);
+    const fmt=v=> m==="paf" ? fix0(v.toFixed(xMax<=10?1:0))+"%" : fC(v);
     const top=y0+headH, bot=top+G.rows.length*rowH;
     s+=`<text x="0" y="${y0+15}" font-size="13.5" font-weight="700" style="fill:var(--accent)">${esc(G.g.label)}</text>`;
     s+=`<text x="${W-6}" y="${y0+15}" text-anchor="end" font-size="12" font-weight="700" style="fill:var(--accent2-text)">Cases prevented at ${red}% reduction</text>`;
