@@ -1,6 +1,6 @@
 # PEACE introduction video: narration script
 
-Video: `peace_intro.mp4`, 1920×1080, 2 min 49 s, silent, with captions on screen. Subtitles: `peace_intro.srt`.
+Silent cut: `peace_intro.mp4`, 1920×1080, 2 min 49 s, with captions on screen. The times below refer to it. The narrated video (3 min 2 s) is made from it with `voiceover.py`, which holds frames where the voice needs more time; its subtitles are `peace_intro.srt`.
 
 The script is paced at about 2.5 words per second, a calm speaking rate. Each block fits its time window with a little spare. If a read runs long, stretch the video, not the voice: tell me and I'll lengthen that scene.
 
