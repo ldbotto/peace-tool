@@ -289,6 +289,7 @@ def esc(s): return str(s).replace('&', '&amp;').replace('<', '&lt;').replace('>'
 def col(i): return chr(65 + i)
 rows = [('PEACE workbook: corrections applied in 2026 (matching the PEACE web app, https://ldbotto.github.io/peace-tool/)',),
         ('Cases prevented now use the potential impact fraction: K x p x r x (RR - 1) / [1 + p(RR - 1)], where p is the adjusted exposure prevalence and r the reduction. The earlier formula, expected cases x [PAF(p) - PAF(p\u2032)], understated cases prevented by a factor of 1 / [1 + p\u2032(RR - 1)].',),
+        ('Odds ratios: this workbook uses each odds ratio directly as a relative risk in Levin\u2019s formula. The web app, by default, converts odds ratios to relative risks for the outcome and exposure prevalence entered (Zhang\u2013Yu), which lowers the estimates for common outcomes (10% or more) and leaves rare outcomes such as congenital anomalies practically unchanged. With the conversion switched off, the app gives the same results as this workbook.',),
         (),
         ('Sheet', 'Cell', 'Previous value', 'New value')] + [tuple('(empty)' if x is None else str(x) for x in l) for l in LOG]
 xr = []
