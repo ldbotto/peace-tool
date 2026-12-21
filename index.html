@@ -389,7 +389,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name and projected births below; both can be changed. It does not change the risk factor or outcome values, so enter local figures for those too (WHO obesity estimates are offered in step 4). For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name and projected births below; both can be changed. It does not change the risk factor or outcome values, so enter local figures for those too (published estimates for risk factors are offered in step 4). For a state, province, city or other area, skip this and enter your own.</span>
         </label>
         <label class="field">1. Name of your country or area
           <input type="text" id="in-region" placeholder="e.g. a country, province or city">
@@ -2053,10 +2053,26 @@ const UPDATES = {
     }
   ],
   "exposurePresets": {
+    "diabetes": {
+      "prompt": "Use a pooled regional estimate…",
+      "about": "pre-gestational diabetes estimates",
+      "source": "Chivese 2022, pooled estimate",
+      "flag": "few countries per region",
+      "caution": "Undiagnosed diabetes is mostly not counted, and older studies may understate current prevalence. Prefer a national figure.",
+      "note": "Pre-gestational diabetes (type 1 or 2) in pregnancy, pooled by International Diabetes Federation region, with 95% confidence intervals. Studies published 2010–2020 from 17 countries; differences between studies are large (I² 91.5% or higher), and the authors caution against applying the estimates to countries without data. Not offered: Africa (two studies, both from Ethiopia) and Asia (one study from China carries 98.6% of the weight; interval 0.0–4.2%). No studies from South America were found. Country estimates are not offered because their published intervals do not reflect the differences between studies. The interval for the Middle East and North Africa follows the text and figure 3 of the paper (1.8–3.1); its abstract gives 1.5–3.1. Source: Chivese T, Hoegfeldt CA, Werfalli M, et al. IDF Diabetes Atlas: The prevalence of pre-existing diabetes in pregnancy – A systematic review and meta-analysis of studies published during 2010–2020. Diabetes Res Clin Pract. 2022;183:109049. https://doi.org/10.1016/j.diabres.2021.109049",
+      "options": [
+        {"label": "Australasia", "prev": 0.6, "lo": 0.4, "hi": 1.0, "detail": "Studies from Australia, Fiji and New Zealand."},
+        {"label": "Europe", "prev": 0.5, "lo": 0.4, "hi": 0.7, "detail": "Studies from Finland, Malta, Spain, Sweden and the United Kingdom."},
+        {"label": "Middle East and North Africa", "prev": 2.4, "lo": 1.8, "hi": 3.1, "detail": "Studies from Israel, Qatar and Saudi Arabia only."},
+        {"label": "North America", "prev": 0.6, "lo": 0.2, "hi": 1.1, "detail": "Studies from Canada, Cuba and the United States."},
+        {"label": "All 17 countries studied", "prev": 0.6, "lo": 0.3, "hi": 1.0, "detail": "Not a world estimate: most studies are from North America and Europe."}
+      ]
+    },
     "obesity": {
       "prompt": "Use a WHO estimate for all women 18+…",
       "about": "WHO obesity estimates",
       "source": "WHO estimate for all women aged 18+, 2024",
+      "flag": "may overstate obesity before pregnancy",
       "caution": "Covers all women aged 18 and over, not pregnant women, and may overstate obesity before pregnancy. Prefer a local figure for pregnant women, or lower the bias factor if you know the difference.",
       "note": "Obesity (BMI ≥ 30) among all women aged 18 and over, by country, 2024: crude estimates with 95% uncertainty intervals. These are not figures for pregnant women and may overstate obesity before pregnancy, because they include older women. For comparison, the United States estimate is 43.0% for all women (2024), against 29.0% before pregnancy among women giving birth (2019). The interval does not cover this difference. National data on pregnant women are preferable. Source: World Health Organization, Global Health Observatory, Obesity among adults, BMI ≥ 30 kg/m² (crude estimate) (%), indicator NCD_BMI_30C; accessed 21 December 2026; CC BY 4.0. https://ghoapi.azureedge.net/api/NCD_BMI_30C WHO does not endorse PEACE.",
       "options": [
@@ -2262,8 +2278,12 @@ const UPDATES = {
       ]
     },
     "smoking": {
-      "source": "Lange 2018, WHO regional estimate",
-      "note": "Smoking during pregnancy by WHO region, with 95% confidence intervals. Studies published 1985–2016; estimates for many countries are modelled, and prevalence varies widely within regions. National data are preferable. Source: Lange S, Probst C, Rehm J, Popova S. Lancet Glob Health. 2018;6(7):e769-e776. https://doi.org/10.1016/S2214-109X(18)30223-7",
+      "prompt": "Use a country or regional estimate…",
+      "about": "smoking estimates",
+      "source": "Lange 2018, smoking during pregnancy",
+      "flag": "from studies published 1985–2016",
+      "caution": "Based on studies published 1985–2016. Where smoking has fallen since, this overstates current prevalence; prefer a recent national figure.",
+      "note": "Smoking during pregnancy by country and WHO region, with 95% confidence intervals. Studies published 1985–2016. Estimates marked “modelled” were predicted from national data such as smoking among women and income, because there was one study or none. Many of these figures are dated: the United States estimate is 17.4%, against 4.6% on 2021 birth certificates. National data are preferable. Source: Lange S, Probst C, Rehm J, Popova S. National, regional, and global prevalence of smoking during pregnancy in the general population: a systematic review and meta-analysis. Lancet Glob Health. 2018;6(7):e769-e776 and appendix table A4. https://doi.org/10.1016/S2214-109X(18)30223-7",
       "options": [
         {"label": "African Region", "prev": 0.8, "lo": 0, "hi": 2.2},
         {"label": "Region of the Americas", "prev": 5.9, "lo": 3.2, "hi": 8.6},
@@ -2271,7 +2291,181 @@ const UPDATES = {
         {"label": "European Region", "prev": 8.1, "lo": 4.0, "hi": 12.2},
         {"label": "South-East Asia Region", "prev": 1.2, "lo": 0.7, "hi": 1.7},
         {"label": "Western Pacific Region", "prev": 1.2, "lo": 0, "hi": 3.7},
-        {"label": "World", "prev": 1.7, "lo": 0, "hi": 4.5}
+        {"label": "World", "prev": 1.7, "lo": 0, "hi": 4.5},
+        {"code": "AFG", "label": "Afghanistan", "prev": 0.5, "lo": 0.0, "hi": 0.9, "modelled": true},
+        {"code": "ALB", "label": "Albania", "prev": 1.4, "lo": 0.7, "hi": 2.1, "modelled": true},
+        {"code": "DZA", "label": "Algeria", "prev": 2.3, "lo": 1.4, "hi": 3.2, "modelled": true},
+        {"code": "AGO", "label": "Angola", "prev": 1.6, "lo": 0.8, "hi": 2.3, "modelled": true},
+        {"code": "ATG", "label": "Antigua and Barbuda", "prev": 0.5, "lo": 0.0, "hi": 0.9, "modelled": true},
+        {"code": "ARG", "label": "Argentina", "prev": 11.0, "lo": 9.0, "hi": 12.9, "modelled": true},
+        {"code": "ARM", "label": "Armenia", "prev": 1.7, "lo": 0.9, "hi": 2.5, "modelled": true},
+        {"code": "AUS", "label": "Australia", "prev": 24.4, "lo": 19.1, "hi": 30.2},
+        {"code": "AUT", "label": "Austria", "prev": 13.5, "lo": 11.4, "hi": 15.6, "modelled": true},
+        {"code": "AZE", "label": "Azerbaijan", "prev": 1.1, "lo": 0.5, "hi": 1.8, "modelled": true},
+        {"code": "BHS", "label": "Bahamas", "prev": 3.7, "lo": 2.5, "hi": 4.8, "modelled": true},
+        {"code": "BHR", "label": "Bahrain", "prev": 3.7, "lo": 2.5, "hi": 4.9, "modelled": true},
+        {"code": "BGD", "label": "Bangladesh", "prev": 0.5, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "BRB", "label": "Barbados", "prev": 0.9, "lo": 0.3, "hi": 1.5, "modelled": true},
+        {"code": "BLR", "label": "Belarus", "prev": 5.8, "lo": 4.4, "hi": 7.2, "modelled": true},
+        {"code": "BEL", "label": "Belgium", "prev": 14.7, "lo": 12.9, "hi": 16.6},
+        {"code": "BLZ", "label": "Belize", "prev": 0.9, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "BEN", "label": "Benin", "prev": 1.0, "lo": 0.4, "hi": 1.6, "modelled": true},
+        {"code": "BTN", "label": "Bhutan", "prev": 0.8, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "BOL", "label": "Bolivia", "prev": 4.1, "lo": 2.9, "hi": 5.4, "modelled": true},
+        {"code": "BIH", "label": "Bosnia and Herzegovina", "prev": 5.8, "lo": 4.3, "hi": 7.2, "modelled": true},
+        {"code": "BWA", "label": "Botswana", "prev": 1.9, "lo": 1.1, "hi": 2.8, "modelled": true},
+        {"code": "BRA", "label": "Brazil", "prev": 14.7, "lo": 11.2, "hi": 18.5},
+        {"code": "BRN", "label": "Brunei Darussalam", "prev": 1.7, "lo": 0.9, "hi": 2.6, "modelled": true},
+        {"code": "BGR", "label": "Bulgaria", "prev": 29.4, "lo": 26.6, "hi": 32.2, "modelled": true},
+        {"code": "BFA", "label": "Burkina Faso", "prev": 0.6, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "BDI", "label": "Burundi", "prev": 0.3, "lo": 0.0, "hi": 0.6, "modelled": true},
+        {"code": "CPV", "label": "Cabo Verde", "prev": 1.9, "lo": 1.0, "hi": 2.7, "modelled": true},
+        {"code": "KHM", "label": "Cambodia", "prev": 0.4, "lo": 0.0, "hi": 0.8, "modelled": true},
+        {"code": "CMR", "label": "Cameroon", "prev": 1.2, "lo": 0.5, "hi": 1.9, "modelled": true},
+        {"code": "CAN", "label": "Canada", "prev": 20.9, "lo": 17.8, "hi": 24.2},
+        {"code": "CAF", "label": "Central African Republic", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "TCD", "label": "Chad", "prev": 0.4, "lo": 0.0, "hi": 0.8, "modelled": true},
+        {"code": "CHL", "label": "Chile", "prev": 24.9, "lo": 22.3, "hi": 27.6, "modelled": true},
+        {"code": "CHN", "label": "China", "prev": 3.0, "lo": 1.0, "hi": 5.8},
+        {"code": "COL", "label": "Colombia", "prev": 3.6, "lo": 2.5, "hi": 4.8, "modelled": true},
+        {"code": "COM", "label": "Comoros", "prev": 0.5, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "COG", "label": "Congo", "prev": 1.7, "lo": 0.9, "hi": 2.5, "modelled": true},
+        {"code": "CRI", "label": "Costa Rica", "prev": 2.5, "lo": 1.6, "hi": 3.5, "modelled": true},
+        {"code": "CIV", "label": "Côte d’Ivoire", "prev": 1.2, "lo": 0.5, "hi": 1.9, "modelled": true},
+        {"code": "HRV", "label": "Croatia", "prev": 16.9, "lo": 8.5, "hi": 27.5},
+        {"code": "CYP", "label": "Cyprus", "prev": 7.5, "lo": 5.8, "hi": 9.1, "modelled": true},
+        {"code": "CZE", "label": "Czechia", "prev": 10.0, "lo": 8.2, "hi": 11.9, "modelled": true},
+        {"code": "COD", "label": "Democratic Republic of the Congo", "prev": 0.7, "lo": 0.2, "hi": 1.2, "modelled": true},
+        {"code": "DNK", "label": "Denmark", "prev": 25.2, "lo": 18.6, "hi": 32.4},
+        {"code": "DJI", "label": "Djibouti", "prev": 3.0, "lo": 2.0, "hi": 4.1, "modelled": true},
+        {"code": "DMA", "label": "Dominica", "prev": 1.4, "lo": 0.6, "hi": 2.1, "modelled": true},
+        {"code": "DOM", "label": "Dominican Republic", "prev": 2.4, "lo": 1.6, "hi": 3.2},
+        {"code": "ECU", "label": "Ecuador", "prev": 2.0, "lo": 1.2, "hi": 2.9, "modelled": true},
+        {"code": "EGY", "label": "Egypt", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "SLV", "label": "El Salvador", "prev": 2.1, "lo": 1.2, "hi": 3.0, "modelled": true},
+        {"code": "GNQ", "label": "Equatorial Guinea", "prev": 0.6, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "EST", "label": "Estonia", "prev": 6.4, "lo": 4.9, "hi": 7.9, "modelled": true},
+        {"code": "SWZ", "label": "Eswatini", "prev": 0.4, "lo": 0.0, "hi": 0.8, "modelled": true},
+        {"code": "ETH", "label": "Ethiopia", "prev": 0.3, "lo": 0.0, "hi": 0.7, "modelled": true},
+        {"code": "FJI", "label": "Fiji", "prev": 1.4, "lo": 0.7, "hi": 2.2, "modelled": true},
+        {"code": "FIN", "label": "Finland", "prev": 22.4, "lo": 17.2, "hi": 28.0},
+        {"code": "FRA", "label": "France", "prev": 19.7, "lo": 15.6, "hi": 24.0},
+        {"code": "GAB", "label": "Gabon", "prev": 3.5, "lo": 2.4, "hi": 4.7, "modelled": true},
+        {"code": "GMB", "label": "Gambia", "prev": 1.5, "lo": 0.7, "hi": 2.2, "modelled": true},
+        {"code": "GEO", "label": "Georgia", "prev": 4.2, "lo": 2.9, "hi": 5.4, "modelled": true},
+        {"code": "DEU", "label": "Germany", "prev": 16.6, "lo": 13.2, "hi": 20.4},
+        {"code": "GHA", "label": "Ghana", "prev": 1.2, "lo": 0.5, "hi": 1.8, "modelled": true},
+        {"code": "GRC", "label": "Greece", "prev": 15.5, "lo": 13.9, "hi": 17.3},
+        {"code": "GRD", "label": "Grenada", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "GTM", "label": "Guatemala", "prev": 2.0, "lo": 1.5, "hi": 2.6},
+        {"code": "GIN", "label": "Guinea", "prev": 0.7, "lo": 0.2, "hi": 1.2, "modelled": true},
+        {"code": "GNB", "label": "Guinea-Bissau", "prev": 0.9, "lo": 0.4, "hi": 1.5, "modelled": true},
+        {"code": "GUY", "label": "Guyana", "prev": 0.6, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "HTI", "label": "Haiti", "prev": 1.6, "lo": 0.9, "hi": 2.4, "modelled": true},
+        {"code": "HND", "label": "Honduras", "prev": 1.5, "lo": 0.7, "hi": 2.2, "modelled": true},
+        {"code": "HUN", "label": "Hungary", "prev": 13.2, "lo": 11.1, "hi": 15.3, "modelled": true},
+        {"code": "ISL", "label": "Iceland", "prev": 4.5, "lo": 3.3, "hi": 5.8},
+        {"code": "IND", "label": "India", "prev": 1.4, "lo": 1.1, "hi": 1.7},
+        {"code": "IDN", "label": "Indonesia", "prev": 1.4, "lo": 0.7, "hi": 2.1, "modelled": true},
+        {"code": "IRQ", "label": "Iraq", "prev": 1.8, "lo": 1.0, "hi": 2.6, "modelled": true},
+        {"code": "IRL", "label": "Ireland", "prev": 38.4, "lo": 25.4, "hi": 52.4},
+        {"code": "ISR", "label": "Israel", "prev": 9.0, "lo": 5.7, "hi": 12.8},
+        {"code": "ITA", "label": "Italy", "prev": 16.1, "lo": 11.0, "hi": 21.9},
+        {"code": "JAM", "label": "Jamaica", "prev": 1.4, "lo": 0.7, "hi": 2.2, "modelled": true},
+        {"code": "JPN", "label": "Japan", "prev": 7.3, "lo": 6.1, "hi": 8.5},
+        {"code": "JOR", "label": "Jordan", "prev": 9.1, "lo": 7.8, "hi": 10.6},
+        {"code": "KAZ", "label": "Kazakhstan", "prev": 2.1, "lo": 1.2, "hi": 2.9, "modelled": true},
+        {"code": "KEN", "label": "Kenya", "prev": 0.4, "lo": 0.0, "hi": 0.9, "modelled": true},
+        {"code": "KIR", "label": "Kiribati", "prev": 5.2, "lo": 3.9, "hi": 6.6, "modelled": true},
+        {"code": "KWT", "label": "Kuwait", "prev": 3.5, "lo": 2.4, "hi": 4.7, "modelled": true},
+        {"code": "KGZ", "label": "Kyrgyzstan", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "LAO", "label": "Laos", "prev": 1.1, "lo": 0.5, "hi": 1.8, "modelled": true},
+        {"code": "LVA", "label": "Latvia", "prev": 7.7, "lo": 6.1, "hi": 9.4, "modelled": true},
+        {"code": "LBN", "label": "Lebanon", "prev": 9.2, "lo": 7.4, "hi": 11.0, "modelled": true},
+        {"code": "LSO", "label": "Lesotho", "prev": 0.5, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "LBR", "label": "Liberia", "prev": 1.0, "lo": 0.4, "hi": 1.7, "modelled": true},
+        {"code": "LTU", "label": "Lithuania", "prev": 7.5, "lo": 5.5, "hi": 9.8},
+        {"code": "LUX", "label": "Luxembourg", "prev": 10.0, "lo": 8.1, "hi": 11.8, "modelled": true},
+        {"code": "MDG", "label": "Madagascar", "prev": 0.7, "lo": 0.2, "hi": 1.2, "modelled": true},
+        {"code": "MWI", "label": "Malawi", "prev": 0.3, "lo": 0.0, "hi": 0.7, "modelled": true},
+        {"code": "MYS", "label": "Malaysia", "prev": 2.1, "lo": 1.2, "hi": 3.0, "modelled": true},
+        {"code": "MDV", "label": "Maldives", "prev": 1.0, "lo": 0.4, "hi": 1.7, "modelled": true},
+        {"code": "MLI", "label": "Mali", "prev": 0.7, "lo": 0.2, "hi": 1.2, "modelled": true},
+        {"code": "MLT", "label": "Malta", "prev": 4.3, "lo": 3.0, "hi": 5.5, "modelled": true},
+        {"code": "MHL", "label": "Marshall Islands", "prev": 1.9, "lo": 1.0, "hi": 2.7, "modelled": true},
+        {"code": "MUS", "label": "Mauritius", "prev": 0.8, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "MEX", "label": "Mexico", "prev": 3.7, "lo": 2.6, "hi": 4.9, "modelled": true},
+        {"code": "MDA", "label": "Moldova", "prev": 1.7, "lo": 0.9, "hi": 2.5, "modelled": true},
+        {"code": "MNG", "label": "Mongolia", "prev": 2.7, "lo": 1.7, "hi": 3.7, "modelled": true},
+        {"code": "MNE", "label": "Montenegro", "prev": 4.9, "lo": 3.6, "hi": 6.2, "modelled": true},
+        {"code": "MAR", "label": "Morocco", "prev": 1.4, "lo": 0.6, "hi": 2.1, "modelled": true},
+        {"code": "MOZ", "label": "Mozambique", "prev": 1.2, "lo": 0.8, "hi": 1.6},
+        {"code": "MMR", "label": "Myanmar", "prev": 0.7, "lo": 0.2, "hi": 1.2, "modelled": true},
+        {"code": "NAM", "label": "Namibia", "prev": 1.0, "lo": 0.4, "hi": 1.6, "modelled": true},
+        {"code": "NPL", "label": "Nepal", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "NLD", "label": "Netherlands", "prev": 18.6, "lo": 13.7, "hi": 24.1},
+        {"code": "NZL", "label": "New Zealand", "prev": 21.9, "lo": 14.5, "hi": 30.4},
+        {"code": "NIC", "label": "Nicaragua", "prev": 1.9, "lo": 1.0, "hi": 2.7, "modelled": true},
+        {"code": "NER", "label": "Niger", "prev": 0.4, "lo": 0.0, "hi": 0.7, "modelled": true},
+        {"code": "NGA", "label": "Nigeria", "prev": 1.3, "lo": 0.0, "hi": 4.7},
+        {"code": "MKD", "label": "North Macedonia", "prev": 4.0, "lo": 2.8, "hi": 5.2, "modelled": true},
+        {"code": "NOR", "label": "Norway", "prev": 18.5, "lo": 14.0, "hi": 23.5},
+        {"code": "OMN", "label": "Oman", "prev": 1.8, "lo": 1.0, "hi": 2.6, "modelled": true},
+        {"code": "PAK", "label": "Pakistan", "prev": 3.5, "lo": 2.8, "hi": 4.3},
+        {"code": "PAN", "label": "Panama", "prev": 2.6, "lo": 1.7, "hi": 3.6, "modelled": true},
+        {"code": "PRY", "label": "Paraguay", "prev": 2.5, "lo": 1.5, "hi": 3.4, "modelled": true},
+        {"code": "PER", "label": "Peru", "prev": 3.7, "lo": 2.5, "hi": 4.8, "modelled": true},
+        {"code": "PHL", "label": "Philippines", "prev": 2.0, "lo": 1.2, "hi": 2.9},
+        {"code": "POL", "label": "Poland", "prev": 6.0, "lo": 4.5, "hi": 7.4, "modelled": true},
+        {"code": "PRT", "label": "Portugal", "prev": 9.2, "lo": 7.6, "hi": 10.9},
+        {"code": "QAT", "label": "Qatar", "prev": 2.2, "lo": 1.3, "hi": 3.1, "modelled": true},
+        {"code": "ROU", "label": "Romania", "prev": 4.3, "lo": 3.1, "hi": 5.6, "modelled": true},
+        {"code": "RUS", "label": "Russia", "prev": 12.8, "lo": 11.3, "hi": 14.2},
+        {"code": "RWA", "label": "Rwanda", "prev": 0.4, "lo": 0.0, "hi": 0.8, "modelled": true},
+        {"code": "LCA", "label": "Saint Lucia", "prev": 0.3, "lo": 0.0, "hi": 0.6, "modelled": true},
+        {"code": "VCT", "label": "Saint Vincent and the Grenadines", "prev": 1.1, "lo": 0.4, "hi": 1.7, "modelled": true},
+        {"code": "WSM", "label": "Samoa", "prev": 0.9, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "STP", "label": "São Tomé and Príncipe", "prev": 1.7, "lo": 0.9, "hi": 2.5, "modelled": true},
+        {"code": "SAU", "label": "Saudi Arabia", "prev": 2.3, "lo": 1.3, "hi": 3.2, "modelled": true},
+        {"code": "SEN", "label": "Senegal", "prev": 0.8, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "SRB", "label": "Serbia", "prev": 6.0, "lo": 4.5, "hi": 7.5, "modelled": true},
+        {"code": "SYC", "label": "Seychelles", "prev": 1.2, "lo": 0.5, "hi": 1.9, "modelled": true},
+        {"code": "SLE", "label": "Sierra Leone", "prev": 1.0, "lo": 0.4, "hi": 1.6, "modelled": true},
+        {"code": "SGP", "label": "Singapore", "prev": 4.2, "lo": 3.0, "hi": 5.5, "modelled": true},
+        {"code": "SVK", "label": "Slovakia", "prev": 4.3, "lo": 3.1, "hi": 5.6, "modelled": true},
+        {"code": "SVN", "label": "Slovenia", "prev": 4.3, "lo": 3.1, "hi": 5.6, "modelled": true},
+        {"code": "SLB", "label": "Solomon Islands", "prev": 0.9, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "ZAF", "label": "South Africa", "prev": 22.1, "lo": 6.5, "hi": 43.5},
+        {"code": "KOR", "label": "South Korea", "prev": 1.9, "lo": 1.2, "hi": 2.7},
+        {"code": "SSD", "label": "South Sudan", "prev": 0.4, "lo": 0.0, "hi": 0.7, "modelled": true},
+        {"code": "ESP", "label": "Spain", "prev": 26.0, "lo": 22.4, "hi": 29.7},
+        {"code": "LKA", "label": "Sri Lanka", "prev": 0.3, "lo": 0.0, "hi": 0.6, "modelled": true},
+        {"code": "SDN", "label": "Sudan", "prev": 0.6, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "SUR", "label": "Suriname", "prev": 2.6, "lo": 1.6, "hi": 3.6, "modelled": true},
+        {"code": "SWE", "label": "Sweden", "prev": 10.9, "lo": 5.1, "hi": 18.4},
+        {"code": "CHE", "label": "Switzerland", "prev": 8.0, "lo": 5.0, "hi": 11.5},
+        {"code": "TJK", "label": "Tajikistan", "prev": 0.5, "lo": 0.0, "hi": 0.9, "modelled": true},
+        {"code": "TZA", "label": "Tanzania", "prev": 0.2, "lo": 0.0, "hi": 0.6},
+        {"code": "THA", "label": "Thailand", "prev": 1.2, "lo": 0.7, "hi": 1.7},
+        {"code": "TLS", "label": "Timor-Leste", "prev": 0.6, "lo": 0.1, "hi": 1.1, "modelled": true},
+        {"code": "TGO", "label": "Togo", "prev": 0.7, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "TON", "label": "Tonga", "prev": 0.8, "lo": 0.3, "hi": 1.4, "modelled": true},
+        {"code": "TTO", "label": "Trinidad and Tobago", "prev": 0.4, "lo": 0.0, "hi": 0.8, "modelled": true},
+        {"code": "TUN", "label": "Tunisia", "prev": 2.0, "lo": 1.1, "hi": 2.8, "modelled": true},
+        {"code": "TUR", "label": "Türkiye", "prev": 15.2, "lo": 11.9, "hi": 18.7},
+        {"code": "TKM", "label": "Turkmenistan", "prev": 1.2, "lo": 0.5, "hi": 1.8, "modelled": true},
+        {"code": "UGA", "label": "Uganda", "prev": 0.6, "lo": 0.2, "hi": 1.0},
+        {"code": "UKR", "label": "Ukraine", "prev": 5.0, "lo": 2.7, "hi": 8.0},
+        {"code": "ARE", "label": "United Arab Emirates", "prev": 2.1, "lo": 1.2, "hi": 3.0, "modelled": true},
+        {"code": "GBR", "label": "United Kingdom", "prev": 23.3, "lo": 19.6, "hi": 27.3},
+        {"code": "USA", "label": "United States", "prev": 17.4, "lo": 16.0, "hi": 18.8},
+        {"code": "URY", "label": "Uruguay", "prev": 29.7, "lo": 16.6, "hi": 44.8},
+        {"code": "UZB", "label": "Uzbekistan", "prev": 0.7, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "VUT", "label": "Vanuatu", "prev": 0.6, "lo": 0.1, "hi": 1.0, "modelled": true},
+        {"code": "VNM", "label": "Viet Nam", "prev": 0.6, "lo": 0.1, "hi": 1.1, "modelled": true},
+        {"code": "YEM", "label": "Yemen", "prev": 0.9, "lo": 0.3, "hi": 1.5, "modelled": true},
+        {"code": "ZMB", "label": "Zambia", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true},
+        {"code": "ZWE", "label": "Zimbabwe", "prev": 0.8, "lo": 0.2, "hi": 1.3, "modelled": true}
       ]
     }
   },
@@ -3129,15 +3323,14 @@ const infoBtn = (label, text) => text ? `<button type="button" class="info" aria
 const presetVals = o => ({prev:o.prev, prevLo:o.lo>0?o.lo:null, prevHi:o.lo>0?o.hi:null});
 // published regional or country estimates, offered where updates.json lists them; choosing one fills the prevalence and its range
 const optCode = o => o.code||o.label;
-// which published estimate matches the current values: the one chosen, then the country in step 1 (a few countries share identical values), then the first
-function presetIndex(id){ const st=S.rf[id], m=[]; PRESETS[id].options.forEach((o,i)=>{ const v=presetVals(o); if(v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi) m.push(i); });
-  for (const c of [S.pick[id], S.country]){ const k=m.find(i=>optCode(PRESETS[id].options[i])===c); if(c && k!=null) return k; }
-  return m.length ? m[0] : -1; }
-// the published estimate in use, only when it was chosen from the menu
-function presetUsed(id){ if(!PRESETS[id]) return null; const o=PRESETS[id].options[presetIndex(id)]; return o && optCode(o)===S.pick[id] ? o : null; }
-const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})</option>`,
-  own=S.country ? P.options.findIndex(o=>o.code===S.country) : -1, all=P.options.map(opt).join("");
-  return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own<0 ? all : `<optgroup label="Your country">${opt(P.options[own],own)}</optgroup><optgroup label="All countries">${P.options.map((o,i)=>i===own?"":opt(o,i)).join("")}</optgroup>`); };
+// the published estimate chosen from the menu, as long as the values still match it; many countries share the same values, so a match alone is not enough
+const presetIndex = id => { const st=S.rf[id], i=PRESETS[id].options.findIndex(o=>optCode(o)===S.pick[id]); if(i<0) return -1; const v=presetVals(PRESETS[id].options[i]);
+  return v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi ? i : -1; };
+const presetUsed = id => PRESETS[id] ? PRESETS[id].options[presetIndex(id)]||null : null;
+const presetSource = (id,o) => `${PRESETS[id].source}: ${o.label}${o.modelled?" (modelled)":""}`;
+const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}</option>`,
+  own=S.country ? P.options.findIndex(o=>o.code===S.country) : -1, grp=(label,test)=>{ const h=P.options.map((o,i)=>i!==own && test(o)?opt(o,i):"").join(""); return h && `<optgroup label="${label}">${h}</optgroup>`; };
+  return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own<0?"":`<optgroup label="Your country">${opt(P.options[own],own)}</optgroup>`)+grp("Regions",o=>!o.code)+grp("Countries",o=>o.code); };
 const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan="4" style="text-align:left"><div style="contain:inline-size"><label for="preset-${r.id}">No local figure?</label>
      <select id="preset-${r.id}" data-preset="${r.id}" style="max-width:100%">${presetOptions(r.id)}</select>
      ${infoBtn(PRESETS[r.id].about||`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}<div class="help" id="preset-note-${r.id}" aria-live="polite"></div></div></td></tr>`;
@@ -3184,8 +3377,12 @@ function syncInputs(){
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
   $$("#rf-inputs select").forEach(s=>{ const id=s.dataset.preset, P=PRESETS[id], k=presetIndex(id);
      s.value = k<0 ? "" : String(k);
-     const o=P.options[k], other=o&&o.code&&S.country&&o.code!==S.country;
-     $("#preset-note-"+id).textContent = !o ? (P.options[0].code && S.country && !P.options.some(x=>x.code===S.country) ? `WHO has no estimate for ${COUNTRY[S.country].name}.` : "") : P.caution ? (other ? `This estimate is for ${o.label}, not ${COUNTRY[S.country].name}. ` : "")+P.caution : !(o.lo>0) ? `The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.` : ""; });
+     const o=P.options[k], c=COUNTRY[S.country], parts=[];
+     if (!o){ if (c && P.options.some(x=>x.code) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
+     else { if (o.code && c && o.code!==S.country) parts.push(`This estimate is for ${o.label}, not ${c.name}.`);
+       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.detail) parts.push(o.detail); if (P.caution) parts.push(P.caution);
+       if (!(o.lo>0)) parts.push(`The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.`); }
+     $("#preset-note-"+id).textContent = parts.join(" "); });
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
@@ -3604,7 +3801,7 @@ function buildReport(){
    <div class="rp-in">
      <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div>${usesUN()?`<div class="ci">live births, ${esc(COUNTRY[S.country].name)}, ${BIRTHS.year}: ${esc(BIRTHS.short)}</div>`:""}</div>
      <div><div class="k">${esc(rfn)} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%${useR?` <span class="ci">(95% range ${Math.min(100,st.prevLo*st.bias).toFixed(1)}–${Math.min(100,st.prevHi*st.bias).toFixed(1)}%)</span>`:""}</div>
-       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(PRESETS[R.id].source)}: ${esc(o.label)}${R.id==="obesity"?"; may overstate obesity before pregnancy":""}</div>`:"")(presetUsed(R.id))}</div>
+       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(presetSource(R.id,o))}${PRESETS[R.id].flag?"; "+esc(PRESETS[R.id].flag):""}</div>`:"")(presetUsed(R.id))}</div>
      <div><div class="k">Prevention scenario</div><div class="v">${red?`${red}% reduction in exposure`:"None"}</div>${red?`<div class="ci">prevalence ${(C.p*100).toFixed(1)}% → ${(C.p2*100).toFixed(1)}%</div>`:""}</div>
      <div><div class="k">Changed from PEACE defaults</div><div class="v">${edits.length?`${edits.length} value${edits.length===1?"":"s"}`:"None"}</div>${edits.length?`<div class="ci">${[S.births!==DEF.births?"births":"", nEditOut?`${nEditOut} outcome prevalence${nEditOut===1?"":"s"}`:"", orEdited.size?`${orEdited.size} odds ratio${orEdited.size===1?"":"s"} (flag f)`:"", edits.some(e=>e.id.startsWith("rf-"))?"exposure inputs":""].filter(Boolean).join(", ")}</div>`:""}</div>
    </div>
@@ -3910,7 +4107,7 @@ $("#btn-csv").onclick=()=>{
     "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source"];
   const lines=[head.join(",")], bsrc = usesUN() ? `${BIRTHS.short}, ${COUNTRY[S.country].name} ${BIRTHS.year}` : S.births===DEF.births ? "PEACE illustrative default" : "entered by user";
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id), st=S.rf[R.id], useR=prevRangeStatus(st).use, pu=presetUsed(R.id);
-    const esrc = pu ? `${PRESETS[R.id].source}: ${pu.label}` : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
+    const esrc = pu ? presetSource(R.id,pu) : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
     const pLo = useR ? Math.min(100,st.prevLo*st.bias).toFixed(4) : "", pHi = useR ? Math.min(100,st.prevHi*st.bias).toFixed(4) : "";
     const meth = `Monte Carlo, ${MC_N} draws, seed ${MC_SEED}; ` + (useR ? "odds ratio and exposure prevalence" : "odds ratio only");
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
