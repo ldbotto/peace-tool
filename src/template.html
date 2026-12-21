@@ -389,7 +389,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name and projected births below; both can be changed. It does not change the risk factor or outcome values, so enter local figures for those too (WHO obesity estimates are offered in step 4). For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name and projected births below; both can be changed. It does not change the risk factor or outcome values, so enter local figures for those too (published estimates for risk factors are offered in step 4). For a state, province, city or other area, skip this and enter your own.</span>
         </label>
         <label class="field">1. Name of your country or area
           <input type="text" id="in-region" placeholder="e.g. a country, province or city">
@@ -1086,15 +1086,14 @@ const infoBtn = (label, text) => text ? `<button type="button" class="info" aria
 const presetVals = o => ({prev:o.prev, prevLo:o.lo>0?o.lo:null, prevHi:o.lo>0?o.hi:null});
 // published regional or country estimates, offered where updates.json lists them; choosing one fills the prevalence and its range
 const optCode = o => o.code||o.label;
-// which published estimate matches the current values: the one chosen, then the country in step 1 (a few countries share identical values), then the first
-function presetIndex(id){ const st=S.rf[id], m=[]; PRESETS[id].options.forEach((o,i)=>{ const v=presetVals(o); if(v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi) m.push(i); });
-  for (const c of [S.pick[id], S.country]){ const k=m.find(i=>optCode(PRESETS[id].options[i])===c); if(c && k!=null) return k; }
-  return m.length ? m[0] : -1; }
-// the published estimate in use, only when it was chosen from the menu
-function presetUsed(id){ if(!PRESETS[id]) return null; const o=PRESETS[id].options[presetIndex(id)]; return o && optCode(o)===S.pick[id] ? o : null; }
-const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})</option>`,
-  own=S.country ? P.options.findIndex(o=>o.code===S.country) : -1, all=P.options.map(opt).join("");
-  return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own<0 ? all : `<optgroup label="Your country">${opt(P.options[own],own)}</optgroup><optgroup label="All countries">${P.options.map((o,i)=>i===own?"":opt(o,i)).join("")}</optgroup>`); };
+// the published estimate chosen from the menu, as long as the values still match it; many countries share the same values, so a match alone is not enough
+const presetIndex = id => { const st=S.rf[id], i=PRESETS[id].options.findIndex(o=>optCode(o)===S.pick[id]); if(i<0) return -1; const v=presetVals(PRESETS[id].options[i]);
+  return v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi ? i : -1; };
+const presetUsed = id => PRESETS[id] ? PRESETS[id].options[presetIndex(id)]||null : null;
+const presetSource = (id,o) => `${PRESETS[id].source}: ${o.label}${o.modelled?" (modelled)":""}`;
+const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}</option>`,
+  own=S.country ? P.options.findIndex(o=>o.code===S.country) : -1, grp=(label,test)=>{ const h=P.options.map((o,i)=>i!==own && test(o)?opt(o,i):"").join(""); return h && `<optgroup label="${label}">${h}</optgroup>`; };
+  return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own<0?"":`<optgroup label="Your country">${opt(P.options[own],own)}</optgroup>`)+grp("Regions",o=>!o.code)+grp("Countries",o=>o.code); };
 const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan="4" style="text-align:left"><div style="contain:inline-size"><label for="preset-${r.id}">No local figure?</label>
      <select id="preset-${r.id}" data-preset="${r.id}" style="max-width:100%">${presetOptions(r.id)}</select>
      ${infoBtn(PRESETS[r.id].about||`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}<div class="help" id="preset-note-${r.id}" aria-live="polite"></div></div></td></tr>`;
@@ -1141,8 +1140,12 @@ function syncInputs(){
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
   $$("#rf-inputs select").forEach(s=>{ const id=s.dataset.preset, P=PRESETS[id], k=presetIndex(id);
      s.value = k<0 ? "" : String(k);
-     const o=P.options[k], other=o&&o.code&&S.country&&o.code!==S.country;
-     $("#preset-note-"+id).textContent = !o ? (P.options[0].code && S.country && !P.options.some(x=>x.code===S.country) ? `WHO has no estimate for ${COUNTRY[S.country].name}.` : "") : P.caution ? (other ? `This estimate is for ${o.label}, not ${COUNTRY[S.country].name}. ` : "")+P.caution : !(o.lo>0) ? `The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.` : ""; });
+     const o=P.options[k], c=COUNTRY[S.country], parts=[];
+     if (!o){ if (c && P.options.some(x=>x.code) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
+     else { if (o.code && c && o.code!==S.country) parts.push(`This estimate is for ${o.label}, not ${c.name}.`);
+       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.detail) parts.push(o.detail); if (P.caution) parts.push(P.caution);
+       if (!(o.lo>0)) parts.push(`The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.`); }
+     $("#preset-note-"+id).textContent = parts.join(" "); });
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
@@ -1561,7 +1564,7 @@ function buildReport(){
    <div class="rp-in">
      <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div>${usesUN()?`<div class="ci">live births, ${esc(COUNTRY[S.country].name)}, ${BIRTHS.year}: ${esc(BIRTHS.short)}</div>`:""}</div>
      <div><div class="k">${esc(rfn)} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%${useR?` <span class="ci">(95% range ${Math.min(100,st.prevLo*st.bias).toFixed(1)}–${Math.min(100,st.prevHi*st.bias).toFixed(1)}%)</span>`:""}</div>
-       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(PRESETS[R.id].source)}: ${esc(o.label)}${R.id==="obesity"?"; may overstate obesity before pregnancy":""}</div>`:"")(presetUsed(R.id))}</div>
+       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(presetSource(R.id,o))}${PRESETS[R.id].flag?"; "+esc(PRESETS[R.id].flag):""}</div>`:"")(presetUsed(R.id))}</div>
      <div><div class="k">Prevention scenario</div><div class="v">${red?`${red}% reduction in exposure`:"None"}</div>${red?`<div class="ci">prevalence ${(C.p*100).toFixed(1)}% → ${(C.p2*100).toFixed(1)}%</div>`:""}</div>
      <div><div class="k">Changed from PEACE defaults</div><div class="v">${edits.length?`${edits.length} value${edits.length===1?"":"s"}`:"None"}</div>${edits.length?`<div class="ci">${[S.births!==DEF.births?"births":"", nEditOut?`${nEditOut} outcome prevalence${nEditOut===1?"":"s"}`:"", orEdited.size?`${orEdited.size} odds ratio${orEdited.size===1?"":"s"} (flag f)`:"", edits.some(e=>e.id.startsWith("rf-"))?"exposure inputs":""].filter(Boolean).join(", ")}</div>`:""}</div>
    </div>
@@ -1867,7 +1870,7 @@ $("#btn-csv").onclick=()=>{
     "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source"];
   const lines=[head.join(",")], bsrc = usesUN() ? `${BIRTHS.short}, ${COUNTRY[S.country].name} ${BIRTHS.year}` : S.births===DEF.births ? "PEACE illustrative default" : "entered by user";
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id), st=S.rf[R.id], useR=prevRangeStatus(st).use, pu=presetUsed(R.id);
-    const esrc = pu ? `${PRESETS[R.id].source}: ${pu.label}` : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
+    const esrc = pu ? presetSource(R.id,pu) : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
     const pLo = useR ? Math.min(100,st.prevLo*st.bias).toFixed(4) : "", pHi = useR ? Math.min(100,st.prevHi*st.bias).toFixed(4) : "";
     const meth = `Monte Carlo, ${MC_N} draws, seed ${MC_SEED}; ` + (useR ? "odds ratio and exposure prevalence" : "odds ratio only");
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
