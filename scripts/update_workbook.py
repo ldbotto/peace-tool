@@ -8,6 +8,7 @@ a "Corrections 2026" sheet listing each changed cell. Needs Python 3 with lxml.
 """
 import sys, os, re, json, shutil, subprocess, tempfile, zipfile
 from lxml import etree
+from copy import deepcopy
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 xlsx_in, out = sys.argv[1], sys.argv[2]
 upd_path = os.path.join(ROOT, 'data', 'updates.json')
@@ -58,13 +59,28 @@ OR = {(o['riskFactor'], o['outcome']): o for o in U['orUpdates']}
 OR_CELLS = [('smoking', 29, 'Sudden infant death', 'A50'),
             ('diabetes', 13, 'All major congenital anomalies', 'A25'),
             ('diabetes', 12, 'Preterm birth', 'A24'),
-            ('diabetes', 11, 'Perinatal death', 'A23')]
+            ('diabetes', 11, 'Perinatal death', 'A23'),
+            ('diabetes', 10, 'Stillbirth', None)]
+def append_ref(sh, text):
+    # a new reference row after the last reference on the sheet (same layout and merge as that row)
+    root = trees[sh].getroot(); data = root.find('d:sheetData', N)
+    last = max((rw for rw in data.findall(q('row')) if (lambda c: c is not None and cur(c))(rw.find('d:c[@r="A%s"]' % rw.get('r'), N))), key=lambda rw: int(rw.get('r')))
+    lr = int(last.get('r')); nr = deepcopy(last); nr.set('r', str(lr + 1))
+    for c in nr.findall(q('c')): c.set('r', re.sub(r'\d+$', str(lr + 1), c.get('r')))
+    last.addnext(nr)
+    mc = root.find('d:mergeCells', N); m0 = [x for x in mc if re.match(r'A%d:' % lr, x.get('ref'))]
+    if m0:
+        e = deepcopy(m0[0]); e.set('ref', re.sub(r'\d+', str(lr + 1), e.get('ref'))); mc.append(e); mc.set('count', str(len(mc)))
+    set_text(sh, 'A%d' % (lr + 1), text)
+    dim = root.find('d:dimension', N); dim.set('ref', re.sub(r'\d+$', str(lr + 1), dim.get('ref')))
+
 for sh, row, outcome, refcell in OR_CELLS:
     lab = cur(cell(sh, 'A%d' % row)).strip()
     assert lab == outcome, (sh, row, lab)
     o = OR[(sh, outcome)]
     set_num(sh, 'D%d' % row, o['or']); set_num(sh, 'F%d' % row, o['lo']); set_num(sh, 'H%d' % row, o['hi'])
-    set_text(sh, refcell, o['ref'] + ' ' + o['note'])
+    if refcell: set_text(sh, refcell, o['ref'] + ' ' + o['note'])
+    else: append_ref(sh, o['ref'] + ' ' + o['note'])   # the workbook gave no reference for this outcome
 
 # 2. Exposure prevalence defaults (stored as proportions) and their references
 for i, d in enumerate(U['rfDefaults']):
@@ -158,7 +174,6 @@ get_cell('us', 'B1'); set_text('us', 'B1', 'Illustrative only (2026): attributab
 # 6c. Added odds ratios: new outcome rows on a risk-factor sheet (data/updates.json "orAdditions"), inserted after
 #     row afterRow so outcomes stay in data-entry order. Rows below shift down, with every reference to them
 #     (formulas on the sheet and on the results dashboard, merged cells, conditional formats, pictures).
-from copy import deepcopy
 REF_RE = re.compile(r"(?:('(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(])")
 def shift_refs(ftext, at, n, on_sheet, sheet_name):
     """Shift row numbers >= at by n in references that point to sheet_name (unqualified refs count when on_sheet)."""
@@ -232,16 +247,7 @@ if A:
             c = cell('res', '%s%d' % (col, a['deRow'])); assert c.find(q('f')) is None
             etree.SubElement(c, q('f')).text = "'%s'!%s%d" % (NAMES[sh], src_col, r); etree.SubElement(c, q('v')).text = '0'
             LOG.append((NAMES['res'], '%s%d' % (col, a['deRow']), None, "='%s'!%s%d" % (NAMES[sh], src_col, r)))
-    # the reference, in a new row after the last reference on the sheet (same layout as that row)
-    last = max((rw for rw in data.findall(q('row')) if (lambda c: c is not None and cur(c))(rw.find('d:c[@r="A%s"]' % rw.get('r'), N))), key=lambda rw: int(rw.get('r')))
-    lr = int(last.get('r')); nr = deepcopy(last); nr.set('r', str(lr + 1))
-    for c in nr.findall(q('c')): c.set('r', re.sub(r'\d+$', str(lr + 1), c.get('r')))
-    last.addnext(nr)
-    mc = root.find('d:mergeCells', N); m0 = [x for x in mc if re.match(r'A%d:' % lr, x.get('ref'))]
-    if m0:
-        e = deepcopy(m0[0]); e.set('ref', re.sub(r'\d+', str(lr + 1), e.get('ref'))); mc.append(e); mc.set('count', str(len(mc)))
-    set_text(sh, 'A%d' % (lr + 1), A['ref'] + ' ' + A['note'])
-    dim = root.find('d:dimension', N); dim.set('ref', re.sub(r'\d+$', str(lr + 1), dim.get('ref')))
+    append_ref(sh, A['ref'] + ' ' + A['note'])   # the reference, after the last one on the sheet
 
 # 7. Text corrections in all shared strings (FAQ, labels, references)
 fixes = [(r['find'], r['replace']) for r in U['replaceText']]
