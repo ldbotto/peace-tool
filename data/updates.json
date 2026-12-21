@@ -391,5 +391,27 @@
         40
       ]
     ]
+  },
+  "rrSources": {
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (congenital anomalies). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "smoking": [
+      31,
+      34,
+      35,
+      39,
+      43,
+      44
+    ],
+    "diabetes": [
+      13,
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "obesity": [
+      13
+    ]
   }
 }

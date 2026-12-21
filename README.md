@@ -22,12 +22,14 @@ The Start tab has a 2 min 49 s introduction video, captioned and without sound, 
 
 ## Method
 
-Levin's formula, using population exposure prevalence *p* and the odds ratio as an approximation of relative risk:
+Levin's formula, using population exposure prevalence *p* and the relative risk RR:
 
     PAF = p(RR − 1) / [1 + p(RR − 1)]
     attributable cases = PAF × prevalence × births / 10,000
     PIF                = (p − p′)(RR − 1) / [1 + p(RR − 1)],  p′ = p × (1 − reduction)
     cases prevented    = PIF × expected cases
+
+**Odds ratios converted to relative risks.** Most sources report odds ratios, which overstate the relative risk when the outcome is common. By default each odds ratio is converted with the Zhang–Yu method, RR = OR / (1 − P₀ + P₀·OR). The risk among the unexposed, P₀, is solved exactly from the inputs: (1 − p)·P₀ + p·P₁ = P, with P₁ = OR·P₀ / (1 + (OR − 1)·P₀) and P the outcome prevalence. This is a quadratic in P₀, solved in closed form. The conversion is applied to the odds ratio, its CI limits and each Monte Carlo draw, and is used for the PAF and the PIF. It changes common outcomes (for example obesity → child overweight or obesity, PAF 37.4% → 28.5% at the defaults) and leaves rare outcomes practically unchanged (under 2% relative change below 1% prevalence). Estimates whose sources report relative risks are not converted: smoking → heart defects (Lee 2013) and clefts (Little 2004), diabetes → pre-eclampsia (Duckitt 2005) and congenital anomalies (Zhang TN 2022), obesity → pre-eclampsia (Wang 2013) (`rrSources` in `data/updates.json`). The conversion is exact for unadjusted odds ratios and approximate for adjusted ones, and can give intervals that are too narrow (McNutt et al. 2003). It can be switched off on the results tab, which reproduces the workbook; the setting is saved, carried in share links, and recorded in the report and the CSV (`effect_measure_reported`, `or_to_rr_conversion`, `rr_used`, `rr_used_lo`, `rr_used_hi`).
 
 **Uncertainty intervals.** The 95% uncertainty intervals come from a Monte Carlo simulation with 10,000 draws and a fixed seed, so the same inputs always give the same interval. In each draw:
 
@@ -36,7 +38,7 @@ Levin's formula, using population exposure prevalence *p* and the odds ratio as 
 
 The interval is the 2.5th to 97.5th percentile of the PAF draws. Attributable cases (PAF × expected cases) and the potential impact fraction (reduction × PAF, for a proportional cut in exposure) use the same percentiles. Without a prevalence range, the interval reflects the odds ratio only and is close to the earlier method of putting the odds-ratio limits into the formula. Uncertainty in outcome prevalence and births, bias in the odds ratios and doubts about causality are not included. The CSV records the prevalence range used and the interval method for each row.
 
-Attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
+With the conversion switched off, attributable fractions and attributable cases match the workbook's formulas exactly for all 64 risk factor × outcome pairs (checked before the corrections below). Cases prevented do not: see the corrections.
 
 ## Accessibility
 
