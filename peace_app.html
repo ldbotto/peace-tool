@@ -33,6 +33,8 @@ header{background:var(--panel);border-bottom:1px solid var(--line);padding:14px 
 nav{display:flex;gap:2px;margin-top:12px;flex-wrap:wrap}
 nav button{border:0;background:none;padding:10px 14px;font:inherit;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent}
 nav button:hover{color:var(--ink)}
+.sm{display:none} #nav-more{display:none}
+#cmp-table td{position:relative}
 nav button[aria-selected="true"]{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
 main{max-width:1280px;margin:0 auto;padding:20px 24px 60px}
 section.tab{display:none} section.tab.active{display:block}
@@ -129,6 +131,13 @@ td .help{margin:2px 0 0}
 td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
+/* phone menu: four main pages, the rest behind "More" */
+@media (max-width:600px){
+  .lg{display:none} .sm{display:inline}
+  .nav-wrap{position:relative} nav#tabs{gap:0;margin-top:6px;padding-right:62px} nav#tabs button{padding:8px 7px;font-size:13px}
+  nav#tabs .extra{display:none} nav#tabs.open .extra,nav#tabs .extra[aria-selected="true"]{display:block}
+  #nav-more{display:block;position:absolute;right:0;top:0;min-height:40px;padding:8px 4px;border:0;background:none;color:var(--accent);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+}
 /* inputs: validation, edit counter, outcome tools, source tips, paste dialog */
 input.invalid,input.invalid:focus{border-color:#c0392b;outline:2px solid #c0392b;outline-offset:-1px;background:var(--panel)}
 .err{font-size:11.5px;color:#c0392b;font-weight:600;text-align:left;white-space:normal;margin-top:2px;line-height:1.3}
@@ -293,16 +302,16 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="sub">Population Estimates of Attributable Fraction for Congenital Conditions Everywhere</div>
   </div>
   <div class="byline">Lorenzo Botto, MD and Pierpaolo Mastroiacovo, MD – International Center on Birth Defects, ICBDSR, 2027</div>
-  <nav role="tablist" id="tabs">
-    <button role="tab" data-tab="welcome" id="tabbtn-welcome" aria-controls="tab-welcome" aria-selected="true" tabindex="0">Start here</button>
-    <button role="tab" data-tab="inputs" id="tabbtn-inputs" aria-controls="tab-inputs" aria-selected="false" tabindex="-1">1 · Population inputs</button>
-    <button role="tab" data-tab="results" id="tabbtn-results" aria-controls="tab-results" aria-selected="false" tabindex="-1">2 · Results by risk factor</button>
-    <button role="tab" data-tab="compare" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1">Compare risk factors</button>
-    <button role="tab" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1">Explore the formulas</button>
-    <button role="tab" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1">Odds ratios &amp; sources</button>
-    <button role="tab" data-tab="limits" id="tabbtn-limits" aria-controls="tab-limits" aria-selected="false" tabindex="-1">Interpreting the estimates</button>
-    <button role="tab" data-tab="about" id="tabbtn-about" aria-controls="tab-about" aria-selected="false" tabindex="-1">About &amp; FAQ</button>
-  </nav>
+  <div class="nav-wrap"><nav role="tablist" id="tabs">
+    <button role="tab" data-tab="welcome" id="tabbtn-welcome" aria-controls="tab-welcome" aria-selected="true" tabindex="0"><span class="lg">Start here</span><span class="sm">Start</span></button>
+    <button role="tab" data-tab="inputs" id="tabbtn-inputs" aria-controls="tab-inputs" aria-selected="false" tabindex="-1"><span class="lg">1 · Population inputs</span><span class="sm">1 · Inputs</span></button>
+    <button role="tab" data-tab="results" id="tabbtn-results" aria-controls="tab-results" aria-selected="false" tabindex="-1"><span class="lg">2 · Results by risk factor</span><span class="sm">2 · Results</span></button>
+    <button role="tab" data-tab="compare" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1"><span class="lg">Compare risk factors</span><span class="sm">Compare</span></button>
+    <button role="tab" class="extra" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1"><span class="lg">Explore the formulas</span><span class="sm">Formulas</span></button>
+    <button role="tab" class="extra" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1"><span class="lg">Odds ratios &amp; sources</span><span class="sm">Odds ratios</span></button>
+    <button role="tab" class="extra" data-tab="limits" id="tabbtn-limits" aria-controls="tab-limits" aria-selected="false" tabindex="-1"><span class="lg">Interpreting the estimates</span><span class="sm">Interpreting</span></button>
+    <button role="tab" class="extra" data-tab="about" id="tabbtn-about" aria-controls="tab-about" aria-selected="false" tabindex="-1"><span class="lg">About &amp; FAQ</span><span class="sm">About</span></button>
+  </nav><button type="button" id="nav-more" aria-expanded="false" aria-controls="tabs">More ▾</button></div>
 </header>
 <div class="invalid-bar" id="invalid-bar" role="status" aria-live="polite"></div>
 <div class="share-bar" id="share-bar" role="status" aria-live="polite"></div>
@@ -528,6 +537,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel">
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add estimates across risk factors: they overlap, because many women have more than one exposure.</p>
+    <p class="muted small">A dot (·) means PEACE has no odds ratio for that risk factor and outcome, so nothing was estimated. It does not mean there is no association. A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</p>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
   </div>
 </section>
@@ -3230,10 +3240,12 @@ function warnBadge(r){ return r.bad ? ` <span class="warn" title="The point esti
 $$("#tabs button").forEach(b=>b.onclick=()=>{
   $$("#tabs button").forEach(x=>{ x.setAttribute("aria-selected", x===b); x.tabIndex = x===b?0:-1; });
   $$("section.tab").forEach(s=>s.classList.toggle("active", s.id==="tab-"+b.dataset.tab));
-  renderAll();
+  navOpen(false); renderAll();
 });
+function navOpen(on){ $("#tabs").classList.toggle("open",on); const m=$("#nav-more"); m.setAttribute("aria-expanded",on); m.textContent=on?"Less ▴":"More ▾"; }
+$("#nav-more").onclick=()=>navOpen(!$("#tabs").classList.contains("open"));
 $("#tabs").addEventListener("keydown",e=>{
-  const bs=$$("#tabs button"), i=bs.indexOf(document.activeElement); if (i<0) return;
+  const bs=$$("#tabs button").filter(b=>b.offsetParent), i=bs.indexOf(document.activeElement); if (i<0) return;
   const j={ArrowRight:(i+1)%bs.length,ArrowLeft:(i-1+bs.length)%bs.length,Home:0,End:bs.length-1}[e.key];
   if (j===undefined) return; e.preventDefault(); bs[j].focus(); bs[j].click();
 });
@@ -3894,7 +3906,7 @@ function renderCompare(){
     <tr>${Cs.map(()=>`<th>No. attributable</th><th>% of all cases</th>`).join("")}</tr></thead>
     <tbody>${GROUPS.map(g=>{ const ds=order.filter(g.has); if(!ds.length) return "";
       return `<tr class="grp"><td colspan="${1+2*Cs.length}">${esc(g.label)}</td></tr>`+ds.map(d=>{ const o=rowsByDe[d]; return `<tr><td>${esc(o.name)}</td>${Cs.map((C,k)=>{ const r=o.v[k];
-       return r ? `<td>${r.pafOnly?'<span class="muted">—</span>':fC(r.att)}</td><td class="bar-cell"><div class="bar" style="width:${(r.paf/maxP*100).toFixed(1)}%"></div><span>${fP(r.paf)}</span></td>` : `<td class="muted">·</td><td class="muted">·</td>`; }).join("")}</tr>`; }).join(""); }).join("")}</tbody>`;
+       return r ? `<td>${r.pafOnly?'<span class="muted">—</span>':fC(r.att)}</td><td class="bar-cell"><div class="bar" style="width:${(r.paf/maxP*100).toFixed(1)}%"></div><span>${fP(r.paf)}</span></td>` : `<td class="muted" title="No odds ratio in PEACE"><span aria-hidden="true">·</span><span class="sr">not estimated</span></td>`.repeat(2); }).join("")}</tr>`; }).join(""); }).join("")}</tbody>`;
 }
 
 // ---------- explorer (sandbox: never touches S) ----------
