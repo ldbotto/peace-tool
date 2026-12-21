@@ -405,13 +405,14 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <thead><tr><th>4. Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values above 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
         </table>
+        <div id="rf-presets"></div>
         <p class="small muted" style="margin:8px 0 0"><b>Bias factor</b>: true ÷ reported prevalence; leave at 1 if unsure. <b>95% range</b>: optional; adds uncertainty in prevalence to the intervals.</p>
         <details class="small"><summary>More about the bias factor and range</summary>
           <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. Results use the adjusted prevalence.</p>
           <p class="help"><b>95% range</b> = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals include uncertainty in exposure prevalence as well as in the odds ratio. The bias factor is applied to the range too. Leave both boxes empty to treat the prevalence as known.</p>
           <p class="help">Good sources of exposure prevalence are national pregnancy or health surveys, birth-certificate data, or published studies from your country.</p>
         </details>
-        <details class="small"><summary>Sources for default exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
+        <details class="small"><summary>Sources for exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
       </div>
       <div class="panel">
         <h2>6. Notes</h2>
@@ -2038,6 +2039,29 @@ const UPDATES = {
     "56": "Child overweight",
     "57": "Child obesity"
   },
+  "outcomeDefaults": [
+    {
+      "row": 55,
+      "prev": 3180,
+      "from": 1959,
+      "refStartsWith": "Overweight / obesity:",
+      "ref": "Overweight / obesity: same measure and source as child overweight, which includes obesity (31.8% of children and adolescents aged 2-19 years, United States, 2011-2012). Ogden CL, Carroll MD, Kit BK, Flegal KM. Prevalence of childhood and adult obesity in the United States, 2011-2012. JAMA. 2014;311(8):806-814. doi:10.1001/jama.2014.732. PubMed PMID: 24570244. Replaces the workbook default (1,959), which came from controls in the Yu 2013 meta-analysis."
+    }
+  ],
+  "exposurePresets": {
+    "smoking": {
+      "note": "Smoking during pregnancy by WHO region, with 95% confidence intervals. Studies published 1985–2016; estimates for many countries are modelled, and prevalence varies widely within regions. National data are preferable. Source: Lange S, Probst C, Rehm J, Popova S. Lancet Glob Health. 2018;6(7):e769-e776. https://doi.org/10.1016/S2214-109X(18)30223-7",
+      "options": [
+        {"label": "African Region", "prev": 0.8, "lo": 0, "hi": 2.2},
+        {"label": "Region of the Americas", "prev": 5.9, "lo": 3.2, "hi": 8.6},
+        {"label": "Eastern Mediterranean Region", "prev": 0.9, "lo": 0, "hi": 1.9},
+        {"label": "European Region", "prev": 8.1, "lo": 4.0, "hi": 12.2},
+        {"label": "South-East Asia Region", "prev": 1.2, "lo": 0.7, "hi": 1.7},
+        {"label": "Western Pacific Region", "prev": 1.2, "lo": 0, "hi": 3.7},
+        {"label": "World", "prev": 1.7, "lo": 0, "hi": 4.5}
+      ]
+    }
+  },
   "rfDefaults": [
     {
       "riskFactor": "smoking",
@@ -2329,6 +2353,10 @@ const CONTACT = UPDATES.contact || "";
   // corrected default exposure prevalence
   (UPDATES.rfDefaults||[]).forEach(u=>{ const R=DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
     R.prevFrom=u.from; R.prev=u.prev/100; if(u.help) R.help=u.help; if(u.exposureRef) R.exposureRef=u.exposureRef; });
+  // corrected default outcome prevalence (by data-entry row)
+  (UPDATES.outcomeDefaults||[]).forEach(u=>{ const o=DATA.outcomes.find(o=>o.row===u.row); if(!o) return;
+    o.prevFrom=u.from; o.prev=u.prev;
+    const k=DATA.outcomeRefs.findIndex(x=>x.trim().startsWith(u.refStartsWith)); if(k>=0) DATA.outcomeRefs[k]=u.ref; });
   const D = UPDATES.defaults||{};
   if ("region" in D) DATA.region = D.region;
   if ("reduction" in D) DATA.riskFactors.forEach(r=>r.reduction = D.reduction);
@@ -2382,7 +2410,9 @@ function merge(j){ // tolerate old / partial files
   if (typeof j.region==="string") d.region=j.region;
   if (isFinite(j.births)) d.births=+j.births;
   if (typeof j.notes==="string") d.notes=j.notes;
-  for (const k in (j.outcomes||{})) if (k in d.outcomes && isFinite(j.outcomes[k])) d.outcomes[k]=+j.outcomes[k];
+  for (const k in (j.outcomes||{})) if (k in d.outcomes && isFinite(j.outcomes[k])) {
+    const o=DATA.outcomes.find(o=>String(o.row)===k);   // a superseded default means "default", as for exposure below
+    if (o.prevFrom===undefined || Math.abs(j.outcomes[k]-o.prevFrom)>1e-9) d.outcomes[k]=+j.outcomes[k]; }
   for (const k in (j.rf||{})) if (d.rf[k]) { const v=pickNum(j.rf[k],["prev","prevLo","prevHi","bias","reduction"]), R=DATA.riskFactors.find(r=>r.id===k);
     // a saved prevalence equal to a superseded default means "default", so take the corrected default
     if (R.prevFrom!==undefined && v.prev!==undefined && Math.abs(v.prev-R.prevFrom)<1e-9) delete v.prev;
@@ -2629,6 +2659,9 @@ const infoBtn = (label, text) => text ? `<button type="button" class="info" aria
   addEventListener("scroll",()=>{ if(tip.classList.contains("wide")){ pinned=null; hide(); } }, {passive:true});
 })();
 
+const PRESETS = UPDATES.exposurePresets||{};
+// a published range whose lower limit is 0 cannot be used for the intervals (log-odds scale), so only the prevalence is filled in
+const presetVals = o => ({prev:o.prev, prevLo:o.lo>0?o.lo:null, prevHi:o.lo>0?o.hi:null});
 function buildInputs(){
   INVALID.clear();
   $("#in-region").value=S.region; $("#in-notes").value=S.notes;
@@ -2641,6 +2674,10 @@ function buildInputs(){
      <td class="num-in">${f("bias","0.05",'min="0"',"bias factor")}</td>
      <td id="adj-${r.id}"></td></tr>
      <tr class="err-row"><td colspan="4" style="padding:0 8px;border:0"><div class="err" id="err-${r.id}"></div><div class="err" id="rng-${r.id}"></div></td></tr>`; }).join("");
+  // published regional estimates, offered where updates.json lists them; choosing one fills the prevalence and its range
+  $("#rf-presets").innerHTML = DATA.riskFactors.filter(r=>PRESETS[r.id]).map(r=>`<p style="margin:10px 0 0"><label for="preset-${r.id}"><b>No local figure for ${esc(rfShort(r).toLowerCase())}?</b></label>
+     <select id="preset-${r.id}" data-preset="${r.id}" style="max-width:100%"><option value="">Use a regional estimate…</option>${PRESETS[r.id].options.map((o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})</option>`).join("")}</select>
+     ${infoBtn(`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}</p><p class="help" id="preset-note-${r.id}" aria-live="polite"></p>`).join("");
   // exposure source tips next to each risk factor name
   DATA.riskFactors.forEach(r=>{ const td=$(`#rf-${r.id}-prev`).closest("tr").previousElementSibling.querySelector(".rf-name"); td.insertAdjacentHTML("afterend", infoBtn(`default ${rfShort(r)} prevalence`, r.exposureRef)); });
   const sel=$("#out-show"); sel.innerHTML = `<option value="all">All outcomes</option><option value="used">Used by any risk factor</option>` +
@@ -2653,7 +2690,7 @@ function buildInputs(){
      <td class="num-in"><input type="number" step="any" min="0" id="out-${o.row}" data-out="${o.row}" aria-label="${nm}: prevalence per 10,000 births" aria-describedby="err-out-${o.row}"></td>
      <td class="muted def">${fDef(o.prev)}${infoBtn(`default prevalence of ${o.name}`, OUT_SRC[o.row])}</td>
      <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default" aria-label="Reset ${nm} to default">↺</button></td></tr>`; }).join("")).join("");
-  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>`).join("");
+  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`:""}`).join("");
   $("#out-refs").innerHTML = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>`<li>${linkify(x)}</li>`).join("");
   $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births"));
   syncInputs(); applyOutFilter();
@@ -2668,6 +2705,9 @@ function syncInputs(){
      const rk=["prevLo","prevHi"].map(k=>INVALID.get(`rf-${r.id}-${k}`)).filter(Boolean)[0];
      $("#rng-"+r.id).textContent = rk ? "95% range: "+rk : prevRangeStatus(st).msg ? "95% range: "+prevRangeStatus(st).msg+" It is not used until fixed." : "";
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
+  $$("#rf-presets select").forEach(s=>{ const st=S.rf[s.dataset.preset], k=PRESETS[s.dataset.preset].options.map(presetVals).findIndex(v=>v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi);
+     s.value = k<0 ? "" : String(k);
+     const o=PRESETS[s.dataset.preset].options[k]; $("#preset-note-"+s.dataset.preset).textContent = o && !(o.lo>0) ? `The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.` : ""; });
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
@@ -2728,6 +2768,10 @@ $("#rf-inputs").addEventListener("input",e=>{ const i=e.target, k=i.dataset.k; i
   setInvalid(i, msg, null);
   if(!msg){ S.rf[i.dataset.rf][k] = (k==="prevLo"||k==="prevHi") && raw==="" ? null : v; save(); }
   syncInputs(); });
+$("#rf-presets").addEventListener("change",e=>{ const id=e.target.dataset.preset; if(!id) return;
+  const d=DEF.rf[id], o=PRESETS[id].options[e.target.value], v=o ? presetVals(o) : d;   // blank option: back to the default
+  ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); });
+  save(); syncInputs(); });
 $("#out-inputs").addEventListener("input",e=>{ const i=e.target; if(!i.dataset.out) return;
   const v=numIn(i), msg=checkOut(v); setInvalid(i, msg, $("#err-out-"+i.dataset.out));
   if(!msg){ S.outcomes[i.dataset.out]=v; save(); i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); renderEdits(); }});

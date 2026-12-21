@@ -254,6 +254,29 @@
     "56": "Child overweight",
     "57": "Child obesity"
   },
+  "outcomeDefaults": [
+    {
+      "row": 55,
+      "prev": 3180,
+      "from": 1959,
+      "refStartsWith": "Overweight / obesity:",
+      "ref": "Overweight / obesity: same measure and source as child overweight, which includes obesity (31.8% of children and adolescents aged 2-19 years, United States, 2011-2012). Ogden CL, Carroll MD, Kit BK, Flegal KM. Prevalence of childhood and adult obesity in the United States, 2011-2012. JAMA. 2014;311(8):806-814. doi:10.1001/jama.2014.732. PubMed PMID: 24570244. Replaces the workbook default (1,959), which came from controls in the Yu 2013 meta-analysis."
+    }
+  ],
+  "exposurePresets": {
+    "smoking": {
+      "note": "Smoking during pregnancy by WHO region, with 95% confidence intervals. Studies published 1985–2016; estimates for many countries are modelled, and prevalence varies widely within regions. National data are preferable. Source: Lange S, Probst C, Rehm J, Popova S. Lancet Glob Health. 2018;6(7):e769-e776. https://doi.org/10.1016/S2214-109X(18)30223-7",
+      "options": [
+        {"label": "African Region", "prev": 0.8, "lo": 0, "hi": 2.2},
+        {"label": "Region of the Americas", "prev": 5.9, "lo": 3.2, "hi": 8.6},
+        {"label": "Eastern Mediterranean Region", "prev": 0.9, "lo": 0, "hi": 1.9},
+        {"label": "European Region", "prev": 8.1, "lo": 4.0, "hi": 12.2},
+        {"label": "South-East Asia Region", "prev": 1.2, "lo": 0.7, "hi": 1.7},
+        {"label": "Western Pacific Region", "prev": 1.2, "lo": 0, "hi": 3.7},
+        {"label": "World", "prev": 1.7, "lo": 0, "hi": 4.5}
+      ]
+    }
+  },
   "rfDefaults": [
     {
       "riskFactor": "smoking",
