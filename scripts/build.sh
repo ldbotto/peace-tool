@@ -22,11 +22,13 @@ if [ $# -ge 1 ]; then
 fi
 
 # Inject the workbook data and the post-workbook corrections (data/updates.json, never overwritten
-# by extraction) into the template. index.html is the copy served by GitHub Pages.
+# by extraction) and the births by country (data/births.json) into the template. index.html is the copy served by GitHub Pages.
 awk 'FILENAME==ARGV[1]{d=d $0 "\n"; next}
      FILENAME==ARGV[2]{u=u $0 "\n"; next}
+     FILENAME==ARGV[3]{b=b $0 "\n"; next}
+     /\/\*__BIRTHS__\*\//{printf "const BIRTHS = %s;\n", b; next}
      /\/\*__DATA__\*\//{printf "const DATA = %s;\n", d; next}
      /\/\*__UPDATES__\*\//{printf "const UPDATES = %s;\n", u; next} 1' \
-  "$ROOT/data/peace_data.json" "$ROOT/data/updates.json" "$ROOT/src/template.html" > "$ROOT/peace_app.html"
+  "$ROOT/data/peace_data.json" "$ROOT/data/updates.json" "$ROOT/data/births.json" "$ROOT/src/template.html" > "$ROOT/peace_app.html"
 cp "$ROOT/peace_app.html" "$ROOT/index.html"
 echo "Built $ROOT/peace_app.html and index.html"
