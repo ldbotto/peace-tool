@@ -104,6 +104,8 @@ td .help{margin:2px 0 0}
 .readme b{color:var(--ink)}
 .caution{display:inline-block;margin-top:4px;color:var(--ink);font-weight:600;font-size:12.5px}
 .warn-ic{color:var(--warn)}
+.convert-row{margin:4px 0 10px}.convert-row label{font-weight:600;display:inline-flex;gap:6px;align-items:center;min-height:24px}.convert-row input{width:20px;height:20px;margin:2px}.convert-row .small{margin:2px 0 0 30px;max-width:70em}
+.rr-used{font-size:12px;color:var(--muted)}
 .badge-common{display:inline-block;background:var(--warn-bg);color:var(--warn);border-radius:4px;padding:0 5px;font-size:11px;font-weight:600;cursor:help}
 .limits{max-width:960px} .limits p,.limits li{line-height:1.6} .limits h3{font-size:15px;margin:22px 0 6px;color:var(--accent)}
 .limits ul{padding-left:20px} .limits li{margin:4px 0}
@@ -487,8 +489,10 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="panel">
     <h2>Detailed results</h2>
+    <div class="convert-row"><label><input type="checkbox" id="convert-or" aria-describedby="convert-help"> Convert odds ratios to relative risks for this population <span class="muted">(recommended)</span></label>
+      <div class="small muted" id="convert-help">Odds ratios overstate the relative risk when an outcome is common. When this is on, each odds ratio is converted with the Zhang–Yu method, using your outcome and exposure prevalence; the change is negligible for rare outcomes such as congenital anomalies. Estimates that sources report as relative risks are used as they are. <a href="#lim-or" data-lim="lim-or">More</a></div></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Results table"><table id="res-table"></table></div>
-    <p class="small muted"><span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Subtotals (e.g. cardiovascular defects) include other rows. Ectopic pregnancy is measured per pregnancy, not per birth, so only its attributable fraction is shown. Case counts are rounded to 2 significant figures; the CSV download has full precision. Method: Levin’s formula with odds ratios as relative risks; cases prevented use the potential impact fraction (see About &amp; FAQ). UI = 95% uncertainty interval, from 10,000 Monte Carlo draws (fixed seed). <span id="ui-note"></span></p>
+    <p class="small muted"><span id="common-note"></span> Subtotals (e.g. cardiovascular defects) include other rows. Ectopic pregnancy is measured per pregnancy, not per birth, so only its attributable fraction is shown. Case counts are rounded to 2 significant figures; the CSV download has full precision. Method: Levin’s formula <span id="method-or"></span>; cases prevented use the potential impact fraction (see About &amp; FAQ). UI = 95% uncertainty interval, from 10,000 Monte Carlo draws (fixed seed). <span id="ui-note"></span></p>
   </div>
 </section>
 
@@ -595,6 +599,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <li>Miettinen OS. Proportion of disease caused or prevented by a given exposure, trait or intervention. Am J Epidemiol. 1974;99(5):325–332. doi:10.1093/oxfordjournals.aje.a121617.</li>
       <li>Rockhill B, Newman B, Weinberg C. Use and misuse of population attributable fractions. Am J Public Health. 1998;88(1):15–19. doi:10.2105/ajph.88.1.15.</li>
       <li>Zhang J, Yu KF. What’s the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. JAMA. 1998;280(19):1690–1691. doi:10.1001/jama.280.19.1690.</li>
+      <li>McNutt LA, Wu C, Xue X, Hafner JP. Estimating the relative risk in cohort studies and clinical trials of common outcomes. Am J Epidemiol. 2003;157(10):940–943. doi:10.1093/aje/kwg074.</li>
       <li>Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062.</li>
     </ol>
   </div>
@@ -631,8 +636,10 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in most meta-analyses, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardisation is better still when individual-level data are available.</p>
 
-    <h3 id="lim-or">3. Odds ratios used as relative risks</h3>
-    <p>The odds ratio approximates the relative risk only when the outcome is rare, below about 10%. For common outcomes the odds ratio lies further from 1 than the relative risk, so the attributable fraction is overestimated. The table below shows this for the outcomes in PEACE that affect 10% or more, with your current inputs. The relative risk is approximated with the Zhang–Yu correction, RR ≈ OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR), where P<sub>0</sub> is the risk among the unexposed, estimated from the outcome prevalence. This correction is itself approximate, and less reliable with adjusted odds ratios, so treat it as an indication of the size of the bias. Congenital anomalies are rare, so their estimates are not affected.</p>
+    <h3 id="lim-or">3. Odds ratios and relative risks</h3>
+    <p>Levin’s formula needs a relative risk, but most of the published estimates in PEACE are odds ratios. The odds ratio approximates the relative risk only when the outcome is rare, below about 10%. For common outcomes the odds ratio lies further from 1 than the relative risk, so using it directly overestimates the attributable fraction.</p>
+    <p><b>What PEACE does.</b> By default, each odds ratio is converted to a relative risk with the Zhang–Yu method, RR = OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR). The risk among the unexposed, P<sub>0</sub>, is solved exactly from your inputs, so that unexposed and exposed women together give the outcome prevalence you entered at the exposure prevalence you entered. The conversion is applied to the odds ratio, to its confidence limits and to each Monte Carlo draw, so the uncertainty interval reflects it. For rare outcomes, such as congenital anomalies, the change is negligible. Estimates that their sources report as relative risks (marked RR) are used as they are. The conversion can be switched off on the Results tab, which reproduces the original workbook.</p>
+    <p><b>Caveats.</b> The conversion is exact for an unadjusted odds ratio. Most published odds ratios are adjusted for confounders, and for these it is only approximate. It may also give intervals that are too narrow (McNutt et al., 2003). A published relative risk for the same comparison, where one exists, is preferable. The table below shows the effect of the conversion for the outcomes that affect 10% or more, with your current inputs.</p>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Odds ratio versus relative risk table"><table id="or-rr-table"></table></div>
 
     <h3 id="lim-exp">4. Exposure prevalence</h3>
@@ -675,13 +682,14 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h3 id="lim-report">Reporting PEACE results</h3>
     <p>State the assumptions with the numbers, for example:</p>
     <p class="quote">“Assuming a causal effect and using published odds ratios, an estimated <i>N</i> cases of <i>outcome</i> each year in <i>population</i> (95% uncertainty interval <i>L</i>–<i>U</i>, reflecting uncertainty in the odds ratio [and exposure prevalence] only) may be attributable to <i>exposure</i>.”</p>
-    <p>Report the exposure definition, the data sources and the year. Say whether the outcome is common enough for the odds ratio to overstate the risk.</p>
+    <p>Report the exposure definition, the data sources and the year. For common outcomes, say that the odds ratios were converted to relative risks (Zhang–Yu) for the population.</p>
 
     <h3>References</h3>
     <ol class="refs">
       <li>Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062.</li>
       <li>Ferguson J, O’Connell M. Estimating and displaying population attributable fractions using the R package graphPAF. Eur J Epidemiol. 2024;39(7):715–742. doi:10.1007/s10654-024-01129-1.</li>
       <li>Zhang J, Yu KF. What’s the relative risk? A method of correcting the odds ratio in cohort studies of common outcomes. JAMA. 1998;280(19):1690–1691. doi:10.1001/jama.280.19.1690.</li>
+      <li>McNutt LA, Wu C, Xue X, Hafner JP. Estimating the relative risk in cohort studies and clinical trials of common outcomes. Am J Epidemiol. 2003;157(10):940–943. doi:10.1093/aje/kwg074.</li>
     </ol>
   </div>
 </section>
@@ -695,7 +703,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="panel">
     <h2>Method</h2>
-    <p>For each outcome, PEACE computes the population attributable fraction (PAF) with Levin’s formula, using the exposure prevalence <i>p</i> in the population and the relative risk (approximated by the odds ratio):</p>
+    <p>For each outcome, PEACE computes the population attributable fraction (PAF) with Levin’s formula, using the exposure prevalence <i>p</i> in the population and the relative risk. Published odds ratios are converted to relative risks for your outcome and exposure prevalence (Zhang–Yu; see Limitations, section 3), which matters only for common outcomes:</p>
     <p class="formula">PAF = p (RR − 1) / [1 + p (RR − 1)]</p>
     <p>Expected cases = outcome prevalence × births ÷ 10,000. Attributable cases = PAF × expected cases. In the prevention scenario, exposure falls to <i>p′ = p × (1 − reduction)</i>, and the share of current cases avoided is the potential impact fraction:</p>
     <p class="formula">PIF = (p − p′)(RR − 1) / [1 + p (RR − 1)]</p>
@@ -749,6 +757,8 @@ const CONTACT = UPDATES.contact || "";
   DATA.outcomes.forEach(o=>{ if (noCount.includes(low(o.name))) o.pafOnly=true; });
   // source (first author, year) of each odds ratio
   DATA.riskFactors.forEach(r=>r.rows.forEach(x=>x.source=((UPDATES.orSources||{})[r.id]||{})[x.deRow]||""));
+  // effect measure reported by the source: relative risk for the rows listed in updates.json "rrSources", else odds ratio
+  DATA.riskFactors.forEach(r=>r.rows.forEach(x=>x.measure=(((UPDATES.rrSources||{})[r.id])||[]).includes(x.deRow)?"RR":"OR"));
   // corrected default exposure prevalence
   (UPDATES.rfDefaults||[]).forEach(u=>{ const R=DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
     R.prevFrom=u.from; R.prev=u.prev/100; if(u.help) R.help=u.help; if(u.exposureRef) R.exposureRef=u.exposureRef; });
@@ -786,7 +796,7 @@ const GROUPS = [
 const groupOf = d => GROUPS.find(g=>g.has(d));
 const byGroup = rows => GROUPS.map(g=>({g, rows:rows.filter(r=>g.has(r.deRow ?? r.row))})).filter(x=>x.rows.length);
 function defaults(){
-  const s = {region:DATA.region, births:DATA.births, notes:"", outcomes:{}, rf:{}, ors:{}, active:DATA.riskFactors[0].id, metric:"paf"};
+  const s = {region:DATA.region, births:DATA.births, notes:"", outcomes:{}, rf:{}, ors:{}, active:DATA.riskFactors[0].id, metric:"paf", convert:true};
   DATA.outcomes.forEach(o=>s.outcomes[o.row]=o.prev);
   DATA.riskFactors.forEach(r=>{
     s.rf[r.id]={prev:r.prev*100, prevLo:null, prevHi:null, bias:r.bias, reduction:Math.round(r.reduction*100)};
@@ -823,6 +833,7 @@ function merge(j){ // tolerate old / partial files
       return Object.assign(x,v); }); }
   if (d.rf[j.active]) d.active=j.active;
   if (j.metric==="att"||j.metric==="paf") d.metric=j.metric;
+  if (j.convert===false) d.convert=false;   // files saved before the conversion existed have no key: conversion on
   return d;
 }
 function pickNum(o,keys){ const r={}; keys.forEach(k=>{ if(o && isFinite(o[k]) && o[k]!==null && o[k]!=="") r[k]=+o[k]; }); return r; }
@@ -830,6 +841,18 @@ let saveT; function save(){ clearTimeout(saveT); saveT=setTimeout(()=>{ try{loca
 
 // ---------- math ----------
 const COMMON10K = 1000; // outcomes affecting 10% or more: odds ratio no longer approximates relative risk
+// Odds ratio → relative risk (Zhang & Yu 1998), RR = OR / (1 − P0 + P0·OR), with the risk among the unexposed, P0,
+// solved exactly from the population inputs: (1 − p)·P0 + p·P1 = P, where P1 = OR·P0 / (1 + (OR − 1)·P0) is the risk
+// among the exposed, P the outcome frequency and p the exposure prevalence. This is a quadratic in P0,
+// A·P0² + B·P0 − P = 0, with A = (1 − p)(OR − 1) and B = (1 − p) + p·OR − P(OR − 1); the root is written in the form
+// 2P / (B + √(B² + 4AP)), which is stable for any sign of A, including A = 0 (OR = 1).
+function orToRR(or, P, p){
+  if (!(or>0) || !(P>0)) return or;
+  if (P>=1) return 1;
+  const a=or-1, A=(1-p)*a, B=(1-p)+p*or-P*a, D=B*B+4*A*P;
+  const P0 = D>=0 && B+Math.sqrt(D)>0 ? 2*P/(B+Math.sqrt(D)) : NaN;
+  return P0>0 && P0<=1 ? or/(1-P0+P0*or) : or;
+}
 const paf = (p,rr)=> { const a=p*(rr-1); return a/(1+a); };
 // Potential impact fraction: share of current cases avoided when exposure falls from p to p2
 // (cases are proportional to 1 + p(RR − 1), so the drop is (p − p2)(RR − 1) / [1 + p(RR − 1)])
@@ -870,12 +893,15 @@ function quantile(v,q){ const h=(v.length-1)*q, i=Math.floor(h), j=Math.min(i+1,
 // 95% uncertainty interval of the PAF. The other intervals scale with it: attributable cases = PAF × expected
 // cases, and for a proportional cut in exposure PIF = reduction × PAF.
 const pafUICache = new Map();
-function pafUI(p, pd, o){
+// P: outcome frequency for the odds-ratio conversion, or null when the odds ratio is used as it is. Each draw converts
+// its own odds ratio at its own exposure prevalence.
+function pafUI(p, pd, o, P){
   const se = (o.lo>0 && o.hi>0 && o.hi>o.lo) ? (Math.log(o.hi)-Math.log(o.lo))/(2*Z975) : 0;
-  if(!pd && se===0){ const f=paf(p,o.or); return [f,f]; }
-  const key=[p,o.or,se,pd?pd[0]+"/"+pd[1]:"-"].join("|"); if(pafUICache.has(key)) return pafUICache.get(key);
+  const eff = (or,pp)=> P==null ? or : orToRR(or,P,pp);
+  if(!pd && se===0){ const f=paf(p,eff(o.or,p)); return [f,f]; }
+  const key=[p,o.or,se,pd?pd[0]+"/"+pd[1]:"-",P==null?"-":P].join("|"); if(pafUICache.has(key)) return pafUICache.get(key);
   const lo=Math.log(o.or), v=new Float64Array(MC_N);
-  for(let i=0;i<MC_N;i++) v[i]=paf(pd?pd[i]:p, Math.exp(lo+se*MCZ.zo[i]));
+  for(let i=0;i<MC_N;i++){ const pp=pd?pd[i]:p; v[i]=paf(pp, eff(Math.exp(lo+se*MCZ.zo[i]),pp)); }
   v.sort(); const r=[quantile(v,0.025), quantile(v,0.975)];
   if(pafUICache.size>2000) pafUICache.clear(); pafUICache.set(key,r); return r;
 }
@@ -887,13 +913,17 @@ function compute(rfId){
   const rows = R.rows.map((row,i)=>{
     const o = S.ors[rfId][i], prev10k = S.outcomes[row.deRow];
     const K = prev10k*S.births/10000;
-    const f = paf(p,o.or), [fl,fh] = pafUI(p,pd,o);
-    const q = pif(p,p2,o.or), ql = red*fl, qh = red*fh;
+    // converted: an odds ratio turned into the relative risk for this population (row.measure "OR", conversion on)
+    const converted = S.convert!==false && row.measure==="OR", P = prev10k/10000;
+    const rr = converted ? orToRR(o.or,P,p) : o.or, rrLo = converted ? orToRR(o.lo,P,p) : o.lo, rrHi = converted ? orToRR(o.hi,P,p) : o.hi;
+    const f = paf(p,rr), [fl,fh] = pafUI(p,pd,o,converted?P:null);
+    const q = pif(p,p2,rr), ql = red*fl, qh = red*fh;
     const bad = !(o.lo<=o.or && o.or<=o.hi);
     return {name:outName[row.deRow], deRow:row.deRow, source:row.source, pafOnly:pafOnly.has(row.deRow), prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
+      measure:row.measure, converted, rr, rrLo:Math.min(rrLo,rrHi), rrHi:Math.max(rrLo,rrHi), shown: converted && fOR(rr)!==fOR(o.or),
       paf:f, pafLo:Math.min(fl,fh), pafHi:Math.max(fl,fh), att:f*K, attLo:Math.min(fl,fh)*K, attHi:Math.max(fl,fh)*K,
       pif:q, pifLo:Math.min(ql,qh), pifHi:Math.max(ql,qh),
-      paf2:f-q, remaining:(f-q)*K, prevented:q*K, prevLo:Math.min(ql,qh)*K, prevHi:Math.max(ql,qh)*K, bad, common: prev10k>=COMMON10K};
+      paf2:f-q, remaining:(f-q)*K, prevented:q*K, prevLo:Math.min(ql,qh)*K, prevHi:Math.max(ql,qh)*K, bad, common: prev10k>=COMMON10K && row.measure==="OR"};
   });
   return {R, p, p2, red, rows};
 }
@@ -907,6 +937,13 @@ const nf2 = new Intl.NumberFormat(undefined,{maximumSignificantDigits:2});
 const fC = x => !isFinite(x) ? "–" : x===0 ? "0" : nf2.format(x);
 const fP = (x,d=1)=> isFinite(x) ? (x*100).toFixed(d)+"%" : "–";
 const fOR = x => isFinite(x) ? (+x).toFixed(2) : "–";
+// effect estimate as entered, and the relative risk actually used when the conversion changes it
+function effCell(r){ return `${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span>${r.measure==="RR"?` <span class="ci" title="The source reports a relative risk, so it is used as it is.">RR as reported</span>`:""}`+
+  (r.shown?`<div class="rr-used">RR ${fOR(r.rr)} <span class="ci">(${fOR(r.rrLo)}–${fOR(r.rrHi)})</span></div>`:""); }
+function commonBadge(r){ if(!r.common) return "";
+  return r.converted
+    ? ` <span class="badge-common" title="Common outcome (10% or more): the odds ratio (${fOR(r.or)}) was converted to a relative risk (${fOR(r.rr)}) for this population.">converted</span>`
+    : ` <span class="badge-common" title="Common outcome (10% or more): the odds ratio overstates the risk, so this estimate is likely too high.">common</span>`; }
 function warnBadge(r){ return r.bad ? ` <span class="warn" title="The point estimate (${fOR(r.or)}) is outside its own 95% CI (${fOR(r.lo)}–${fOR(r.hi)}). Check the source; the CI shown here may be wrong.">check OR</span>` : ""; }
 
 // ---------- tabs ----------
@@ -929,10 +966,10 @@ function renderLimits(){
   const rows=[];
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id);
     C.rows.filter(r=>r.common).forEach(r=>{
-      // Zhang–Yu: RR ≈ OR/(1−P0+P0·OR); P0 (risk in unexposed) backed out from overall prevalence
-      const P=r.prev10k/10000, P0=P/(1+C.p*(r.or-1)), rr=r.or/(1-P0+P0*r.or);
-      rows.push(`<tr><td>${esc(R.name.trim())}</td><td>${esc(r.name)}</td><td>${(P*100).toFixed(0)}%</td><td>${fOR(r.or)}</td><td>${fOR(rr)}</td><td>${fP(r.paf)}</td><td>${fP(paf(C.p,rr))}</td></tr>`); }); });
-  $("#or-rr-table").innerHTML = `<thead><tr><th>Risk factor</th><th>Outcome</th><th>Outcome prevalence</th><th>Odds ratio</th><th>Approx. relative risk</th><th>Attributable fraction (odds ratio)</th><th>Attributable fraction (relative risk)</th></tr></thead>
+      // the same conversion as the results (orToRR), shown whether or not it is switched on
+      const P=r.prev10k/10000, rr=orToRR(r.or,P,C.p);
+      rows.push(`<tr><td>${esc(R.name.trim())}</td><td>${esc(r.name)}</td><td>${(P*100).toFixed(0)}%</td><td>${fOR(r.or)}</td><td>${fOR(rr)}</td><td>${fP(paf(C.p,r.or))}</td><td>${fP(paf(C.p,rr))}</td></tr>`); }); });
+  $("#or-rr-table").innerHTML = `<thead><tr><th>Risk factor</th><th>Outcome</th><th>Outcome prevalence</th><th>Odds ratio</th><th>Relative risk (converted)</th><th>Attributable fraction, odds ratio as it is</th><th>Attributable fraction, converted (used when the conversion is on)</th></tr></thead>
     <tbody>${rows.join("") || `<tr><td colspan="7">No outcome currently affects 10% or more.</td></tr>`}</tbody>`;
 }
 
@@ -1091,6 +1128,7 @@ function editList(){
   DATA.riskFactors.forEach(R=>S.ors[R.id].forEach((o,i)=>{ const d=DEF.ors[R.id][i];
     if (["or","lo","hi"].some(k=>Math.abs(o[k]-d[k])>1e-9))
       L.push({label:`Odds ratio, ${rfShort(R).toLowerCase()} → ${outName[R.rows[i].deRow]}: ${fOR(d.or)} (${fOR(d.lo)}–${fOR(d.hi)}) → ${fOR(o.or)} (${fOR(o.lo)}–${fOR(o.hi)})`, tab:"ors", rf:R.id, id:`or-${i}-or`}); }));
+  if (S.convert===false) L.push({label:"Odds ratios used directly as relative risks (conversion turned off)", tab:"results", id:"convert-or"});
   return L;
 }
 let EDITS=[];
@@ -1237,17 +1275,22 @@ function renderResults(){
   $("#chart-title").textContent = S.metric==="paf" ? `Share of cases attributable to ${rfn} (attributable fraction)` : `Number of cases attributable to ${rfn} (attributable cases)`;
   $("#chart-legend").innerHTML = `<span><i style="width:10px;height:10px;border-radius:50%;background:var(--accent)"></i>Current exposure (with 95% uncertainty interval)</span>
      <span><i style="width:10px;height:10px;border-radius:50%;border:2px solid var(--accent2)"></i>After ${st.reduction}% reduction in exposure (orange segment = prevented)</span>
-     <span>Each group has its own scale.</span>${C.rows.some(r=>r.common)?"<span>* Common outcome (10% or more): estimate likely too high.</span>":""}`;
+     <span>Each group has its own scale.</span>${C.rows.some(r=>r.common)?`<span>* Common outcome (10% or more): ${S.convert!==false?"odds ratio converted to a relative risk.":"odds ratio used as it is, so the estimate is likely too high."}</span>`:""}`;
+  $("#convert-or").checked = S.convert!==false;
+  $("#common-note").innerHTML = S.convert!==false
+    ? `<span class="badge-common">converted</span> Common outcome (10% or more): the odds ratio was converted to a relative risk for this population (shown as “RR”); without the conversion the estimate would be too high.`
+    : `<span class="badge-common">common</span> Outcome affects 10% or more: the odds ratio overstates risk, so the estimate is likely too high. Turn on the conversion above to correct it.`;
+  $("#method-or").textContent = S.convert!==false ? "with odds ratios converted to relative risks (Zhang–Yu, solved for your outcome and exposure prevalence)" : "with odds ratios used directly as relative risks";
   drawChart(C);
   $("#ui-note").textContent = prevRangeStatus(st).use
     ? `Intervals include uncertainty in ${C.R.name.trim().toLowerCase()} prevalence (95% range ${Math.min(100,st.prevLo*st.bias).toFixed(1)}–${Math.min(100,st.prevHi*st.bias).toFixed(1)}% after the bias factor) and in the odds ratios.`
     : `Intervals reflect the odds ratios only; enter a 95% range for ${C.R.name.trim().toLowerCase()} prevalence on the Population inputs tab to include exposure uncertainty.`;
   const T = $("#res-table");
-  T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)</th><th>Source</th><th>Expected cases</th>
+  T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)${C.rows.some(r=>r.shown)?`<br><span class="ci">RR: relative risk used</span>`:""}</th><th>Source</th><th>Expected cases</th>
       <th>PAF (95% UI)</th><th>Attributable cases (95% UI)</th><th style="color:var(--accent2-text)">Cases prevented (95% UI)</th><th>Remaining attributable</th></tr></thead>
     <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="9">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
-      <td>${esc(r.name)}${warnBadge(r)}${r.common?` <span class="badge-common" title="Common outcome (10% or more): the odds ratio overstates the risk, so this estimate is likely too high.">common</span>`:""}</td><td>${fN(r.prev10k)}</td>
-      <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
+      <td>${esc(r.name)}${warnBadge(r)}${commonBadge(r)}</td><td>${fN(r.prev10k)}</td>
+      <td>${effCell(r)}</td>
       <td class="src">${srcCell(r.source)}</td>
       ${r.pafOnly ? `<td class="muted" title="${esc(NOCOUNT)}">—</td>` : `<td>${fN(r.K)}</td>`}
       <td><b>${fP(r.paf)}</b> <span class="ci">(${fP(r.pafLo)}–${fP(r.pafHi)})</span></td>
@@ -1258,6 +1301,11 @@ function renderResults(){
 }
 
 const NOCOUNT = (UPDATES.countsNotShown||{}).note || "Attributable fraction only.";
+$("#convert-or").addEventListener("change",e=>{ S.convert=e.target.checked; save(); renderAll(); renderEdits(); });
+// links to a section of the Limitations tab
+document.addEventListener("click",e=>{ const a=e.target.closest("[data-lim]"); if(!a) return; e.preventDefault();
+  $(`#tabs button[data-tab="limits"]`).click(); const h=document.getElementById(a.dataset.lim);
+  if(h){ h.scrollIntoView({block:"start"}); h.setAttribute("tabindex","-1"); h.focus({preventScroll:true}); } });
 const srcCell = s => !s ? "" : /not specified/i.test(s) ? `<span class="muted">${esc(s)}</span>` : esc(s);
 function drawChart(C){
   const el=$("#chart"), m=S.metric;
@@ -1344,6 +1392,7 @@ function shareDiff(st){
   if (Object.keys(ors).length) D.x=ors;
   if (st.active!==DATA.riskFactors[0].id) D.a=st.active;
   if (st.metric!=="paf") D.m=st.metric;
+  if (st.convert===false) D.c=0;
   return D;
 }
 function shareURL(st){ const base = /^https?:$/.test(location.protocol) ? location.origin+location.pathname : SHARE_BASE;
@@ -1364,6 +1413,7 @@ function stateFromLink(code){
       if (ok(1, i>=0 && Array.isArray(v) && v.length===3 && v.every(n=>isFinite(n)&&n>0))) j.ors[id][i]={or:+v[0],lo:+v[1],hi:+v[2]}; } }
   if (j.rf[D.a]) j.active=D.a;
   if (D.m==="att"||D.m==="paf") j.metric=D.m;
+  if (D.c===0) j.convert=false;
   j.notes=S.notes; // notes are not shared; keep this browser's
   return {st:j, skipped};
 }
@@ -1404,7 +1454,8 @@ function buildReport(){
   // flags, keyed by letter; only those that occur are explained
   const FL={a:"95% CI of the odds ratio includes 1: the data are compatible with no excess cases.",
     b:"Wide interval: the upper limit is more than three times the lower limit.",
-    c:"Common outcome (10% or more): the odds ratio overstates the relative risk, so the estimate is likely too high.",
+    c: S.convert!==false ? "Common outcome (10% or more): odds ratio converted to a relative risk for this population (RR, shown below the odds ratio)."
+      : "Common outcome (10% or more): the odds ratio overstates the relative risk, so the estimate is likely too high.",
     d:"Measured per pregnancy, not per birth: attributable fraction only.",
     e:"Odds ratio outside its own 95% CI: check the source.",
     f:"Odds ratio edited by the user (PEACE default not used).",
@@ -1430,7 +1481,7 @@ function buildReport(){
     return `<tr class="g"><td colspan="${showPrev?7:6}">${esc(g.label)} (${rows.length})</td></tr>`+
       `<tr class="ax"><td></td><td></td><td></td><td></td><td></td><td class="bar">${axis}</td>${showPrev?"<td></td>":""}</tr>`+
       rows.map(r=>{ const i=idx.get(r); return `<tr><td title="${esc(r.name)}">${esc(r.name)}${flags(r,i)}</td>
-        <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span></td>
+        <td>${fOR(r.or)} <span class="ci">(${fOR(r.lo)}–${fOR(r.hi)})</span>${r.measure==="RR"?` <span class="ci">RR as reported</span>`:""}${r.shown?`<div class="ci">RR ${fOR(r.rr)} (${fOR(r.rrLo)}–${fOR(r.rrHi)})</div>`:""}</td>
         <td>${fN(r.prev10k)}</td>
         <td><b>${fP(r.paf)}</b> <span class="ci">(${(r.pafLo*100).toFixed(1)}–${(r.pafHi*100).toFixed(1)})</span></td>
         <td>${r.pafOnly?`<span class="ci">—</span>`:`<b>${fC(r.att)}</b> <span class="ci">(${fC(r.attLo)}–${fC(r.attHi)})</span>`}</td>
@@ -1451,11 +1502,13 @@ function buildReport(){
      <div><div class="k">Changed from PEACE defaults</div><div class="v">${edits.length?`${edits.length} value${edits.length===1?"":"s"}`:"None"}</div>${edits.length?`<div class="ci">${[S.births!==DEF.births?"births":"", nEditOut?`${nEditOut} outcome prevalence${nEditOut===1?"":"s"}`:"", orEdited.size?`${orEdited.size} odds ratio${orEdited.size===1?"":"s"} (flag f)`:"", edits.some(e=>e.id.startsWith("rf-"))?"exposure inputs":""].filter(Boolean).join(", ")}</div>`:""}</div>
    </div>
    ${nInvalid?`<div class="rp-warn">⚠ ${nInvalid} input ${nInvalid===1?"entry is":"entries are"} not valid; these results use the last valid values.</div>`:""}
-   <table><thead><tr><th>Outcome</th><th>Odds ratio (95% CI)</th><th>Prevalence /10,000</th><th>Attributable fraction (95% UI)</th><th>Attributable cases (95% UI)</th><th style="text-align:left">Attributable cases and 95% UI${showPrev?`; <span style="color:#a8561d">orange = prevented</span>`:""}</th>${showPrev?`<th class="prev">Prevented at ${red}% reduction (95% UI)</th>`:""}</tr></thead>
+   <table><thead><tr><th>Outcome</th><th>Odds ratio (95% CI)${C.rows.some(r=>r.shown)?"; RR used":""}</th><th>Prevalence /10,000</th><th>Attributable fraction (95% UI)</th><th>Attributable cases (95% UI)</th><th style="text-align:left">Attributable cases and 95% UI${showPrev?`; <span style="color:#a8561d">orange = prevented</span>`:""}</th>${showPrev?`<th class="prev">Prevented at ${red}% reduction (95% UI)</th>`:""}</tr></thead>
    <tbody>${body}</tbody></table>
    <div class="rp-notes">
      ${[...used].sort().map(k=>`<p><span class="fl">${k}</span> ${esc(FL[k])}</p>`).join("")}
-     <p><b>Method.</b> Attributable fraction by Levin’s formula, PAF = p(OR − 1) / [1 + p(OR − 1)], with p the adjusted exposure prevalence and the odds ratio from published meta-analyses approximating the relative risk. Attributable cases = PAF × prevalence × births / 10,000.${showPrev?` Cases prevented use the potential impact fraction for a ${red}% proportional reduction in exposure.`:""} 95% uncertainty intervals: Monte Carlo, ${nf0.format(MC_N)} draws (fixed seed), from the odds-ratio CI${useR?` and the exposure-prevalence range`:` only; no range was entered for exposure prevalence`}. Uncertainty in outcome prevalence and births is not included.</p>
+     <p><b>Method.</b> Attributable fraction by Levin’s formula, PAF = p(RR − 1) / [1 + p(RR − 1)], with p the adjusted exposure prevalence and RR from published meta-analyses. ${S.convert!==false
+  ? "Odds ratios were converted to relative risks with the Zhang–Yu method, RR = OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR), with the risk among the unexposed P<sub>0</sub> solved from the outcome and exposure prevalence; estimates reported as relative risks (marked RR) were used as they are."
+  : "Odds ratios were used directly as relative risks (conversion turned off), which overstates the attributable fraction for common outcomes."} Attributable cases = PAF × prevalence × births / 10,000.${showPrev?` Cases prevented use the potential impact fraction for a ${red}% proportional reduction in exposure.`:""} 95% uncertainty intervals: Monte Carlo, ${nf0.format(MC_N)} draws (fixed seed), from the odds-ratio CI${useR?` and the exposure-prevalence range`:` only; no range was entered for exposure prevalence`}. Uncertainty in outcome prevalence and births is not included.</p>
      <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; most odds ratios are not adjusted for confounding. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
    </div>
    ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
@@ -1506,7 +1559,7 @@ const XP_SCEN = [
   {id:"all", label:"Everyone exposed", set:{p:1,r:2,meas:"rr",P:100,pcMode:"auto",red:0,work:"levin"},
    text:"When everyone is exposed, Levin’s formula reduces to (RR − 1)/RR, the attributable fraction among the exposed. With RR = 2, half of all cases are attributable."},
   {id:"orcommon", label:"Common outcome, odds ratio", set:{p:.30,r:2,meas:"or",P:2000,pcMode:"auto",red:0,work:"or"},
-   text:"The outcome affects 20% of births. An odds ratio of 2 corresponds to a relative risk of only about 1.7, so using the odds ratio in Levin’s formula, as PEACE does, overstates the attributable fraction. Lower the outcome frequency and watch the gap close: for rare outcomes such as most congenital anomalies, it disappears."},
+   text:"The outcome affects 20% of births. An odds ratio of 2 corresponds to a relative risk of only about 1.7, so using the odds ratio in Levin’s formula overstates the attributable fraction; this is why PEACE converts odds ratios to relative risks. Lower the outcome frequency and watch the gap close: for rare outcomes such as most congenital anomalies, it disappears."},
   {id:"conf", label:"Adjusted relative risk", set:{p:.30,r:1.5,meas:"rr",P:100,pcMode:"set",pc:.48,red:0,work:"miett"},
    text:"Here the relative risk (1.5) is adjusted for confounders, but exposure is more common among cases (48%) than that relative risk alone implies (39%), because exposed women also carry other risks. Levin’s formula with the adjusted relative risk gives one answer; Miettinen’s case-based formula, which remains valid with adjusted estimates, gives another."},
   {id:"halve", label:"Halve the exposure", set:{p:.20,r:2,meas:"rr",P:100,pcMode:"auto",red:50,work:"pif"},
@@ -1692,7 +1745,8 @@ function renderJoint(){
 function renderORs(){
   const act=document.activeElement && document.activeElement.id;
   const R = DATA.riskFactors.find(r=>r.id===S.active), ors=S.ors[S.active], d=DEF.ors[S.active];
-  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th>Source</th><th><span class="sr">Reset</span></th></tr></thead>
+  const CR = compute(S.active).rows;
+  $("#or-table").innerHTML = `<thead><tr><th>Outcome</th><th>Odds ratio</th><th>95% CI lower</th><th>95% CI upper</th><th>PEACE default</th><th>Used in results <span class="ci" title="Relative risk after conversion, for your outcome and exposure prevalence">(RR)</span></th><th>Source</th><th><span class="sr">Reset</span></th></tr></thead>
    <tbody>${R.rows.map((row,i)=>{ const o=ors[i], nm=esc(outName[row.deRow]);
      const inv=["or","lo","hi"].map(k=>ORINV.get(`${S.active}|${i}|${k}`)).filter(Boolean);
      const msgs = inv.map(x=>x.msg+" Results use the last valid value.");
@@ -1703,6 +1757,7 @@ function renderORs(){
        const flag = x || (k!=="or" && o.lo>o.hi) || (k==="or" && !(o.lo<=o.or&&o.or<=o.hi) && !(o.lo>o.hi));
        return `<td class="num-in"><input type="number" step="0.01" min="0" id="or-${i}-${k}" data-i="${i}" data-k="${k}" value="${x?esc(x.raw):+o[k].toFixed(4)}" aria-label="${nm}: ${lab}" aria-describedby="err-or-${i}" aria-invalid="${!!flag}" class="${[Math.abs(o[k]-d[i][k])>1e-9?"changed":"", flag?"invalid":""].join(" ")}"></td>`; }).join("")}
      <td class="muted">${fOR(d[i].or)} (${fOR(d[i].lo)}–${fOR(d[i].hi)})</td>
+     <td id="or-used-${i}">${usedCell(CR[i])}</td>
      <td class="src">${srcCell(row.source)}</td>
      <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default" aria-label="Reset ${nm} odds ratio to default">↺</button></td></tr>`; }).join("")}</tbody>`;
   $("#or-refs").innerHTML = R.refs.map(x=>`<li>${linkify(x)}</li>`).join("");
@@ -1730,8 +1785,12 @@ function refreshORs(){
     const badge=e.parentElement.querySelector(".warn"); if (!(o.lo<=o.or&&o.or<=o.hi)) { if(!badge) e.insertAdjacentHTML("beforebegin",' <span class="warn" title="Point estimate outside its 95% CI">check OR</span>'); } else if (badge) badge.remove();
     ["or","lo","hi"].forEach(k=>{ const el=$(`#or-${i}-${k}`), x=ORINV.get(`${S.active}|${i}|${k}`), flag=!!x || (k!=="or" && swapped) || (k==="or" && outside);
       el.classList.toggle("invalid", flag); el.setAttribute("aria-invalid", flag); el.classList.toggle("changed", !x && Math.abs(o[k]-d[i][k])>1e-9); }); });
+  const CR=compute(S.active).rows; ors.forEach((o,i)=>{ const u=$("#or-used-"+i); if(u) u.innerHTML=usedCell(CR[i]); });
   orSummary(); updateInvalidBar(); renderEdits();
 }
+// what the results use: the converted relative risk, or the estimate as entered
+function usedCell(r){ return r.measure==="RR" ? `<span class="muted" title="The source reports a relative risk, so it is used as it is.">as entered (RR)</span>`
+  : r.converted ? `${fOR(r.rr)} <span class="ci">(${fOR(r.rrLo)}–${fOR(r.rrHi)})</span>` : `<span class="muted">as entered (OR)</span>`; }
 function orSummary(){
   const P=orProblems(), here=P.filter(x=>x.rf===S.active), other=P.length-here.length, nInv=[...ORINV.keys()].filter(k=>k.startsWith(S.active+"|")).length, n=here.length+nInv;
   const note=$("#or-check"); note.hidden = !n && !other;
@@ -1740,13 +1799,14 @@ function orSummary(){
 }
 // ---------- CSV ----------
 $("#btn-csv").onclick=()=>{
-  const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_prevalence_lo_pct","exposure_prevalence_hi_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source",
+  const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_prevalence_lo_pct","exposure_prevalence_hi_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source","effect_measure_reported","or_to_rr_conversion","rr_used","rr_used_lo","rr_used_hi",
     "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method"];
   const lines=[head.join(",")];
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id), st=S.rf[R.id], useR=prevRangeStatus(st).use;
     const pLo = useR ? Math.min(100,st.prevLo*st.bias).toFixed(4) : "", pHi = useR ? Math.min(100,st.prevHi*st.bias).toFixed(4) : "";
     const meth = `Monte Carlo, ${MC_N} draws, seed ${MC_SEED}; ` + (useR ? "odds ratio and exposure prevalence" : "odds ratio only");
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
+      r.measure, S.convert!==false?"on":"off", r.rr, r.rrLo, r.rrHi,
       ...(r.pafOnly ? ["",r.paf,r.pafLo,r.pafHi,"","","",r.pif,r.pifLo,r.pifHi,"","","",""]
         : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth].map(csvCell).join(","))); });
   download(`peace_results_${slug(S.region)}.csv`, "﻿"+lines.join("\r\n"), "text/csv");
@@ -1780,7 +1840,7 @@ buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); renderAll();
 openFromHash();
 // test hook
-window.PEACE = {compute, get state(){return S;}, DATA, buildReport, shareURL:()=>shareURL(S)};
+window.PEACE = {compute, get state(){return S;}, DATA, buildReport, shareURL:()=>shareURL(S), orToRR};
 })();
 </script>
 </body>
