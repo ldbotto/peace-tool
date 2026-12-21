@@ -67,6 +67,14 @@
     {
       "find": "Overweight / obesity: Yu Z",
       "replace": "Child overweight or obesity: Yu Z"
+    },
+    {
+      "find": "Cardiovascular defect, all: Cai GJ",
+      "replace": "Heart defects, all and by type (atrial septal defect, tetralogy of Fallot, hypoplastic left heart, coarctation of the aorta, outflow tract and conotruncal defects): Cai GJ"
+    },
+    {
+      "find": "Epub 2014 Mar 14. Review. PubMed PMID: 24631708.",
+      "replace": "Review. PubMed PMID: 24631708. By type: Table 3, 'Obese' (BMI ≥ 30) vs normal weight (BMI 18.5–24.9), fixed-effect pooled odds ratios. The workbook did not name the source of the by-type odds ratios; confirmed against Table 3 in 2026. Tetralogy of Fallot is the least robust: the excess rests on severe obesity (Cai: moderate obesity 1.14, 0.93–1.39), and a Swedish cohort with measured BMI found none for obesity class I (Persson M, Razaz N, Edstedt Bonamy AK, Villamor E, Cnattingius S. Maternal overweight and obesity and risk of congenital heart defects. J Am Coll Cardiol. 2019;73(1):44-53. doi:10.1016/j.jacc.2018.10.050. PubMed PMID: 30621950)."
     }
   ],
   "orUpdates": [
@@ -125,6 +133,20 @@
       },
       "ref": "Perinatal death: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178.",
       "note": "Updated 2026: replaces 2.94 (1.33–6.67). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Stillbirth",
+      "or": 2.87,
+      "lo": 2.27,
+      "hi": 3.63,
+      "from": {
+        "or": 2.9,
+        "lo": 2.05,
+        "hi": 4.09
+      },
+      "ref": "Stillbirth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Table 1: 17 studies, 207,142 pregnancies with pre-gestational diabetes and 22,776,747 without; I² 90%; stillbirth from 20 weeks.",
+      "note": "Updated 2026: replaces 2.90 (2.05–4.09), for which the workbook gave no source."
     }
   ],
   "excludeOutcomes": [
@@ -195,7 +217,7 @@
     },
     "diabetes": {
       "13": "Duckitt 2005",
-      "17": "not specified in workbook",
+      "17": "Gazis 2025",
       "18": "Gazis 2025",
       "20": "Gazis 2025",
       "25": "Zhang TN 2022",
@@ -225,12 +247,12 @@
       "28": "Stothard 2009",
       "29": "Stothard 2009",
       "31": "Cai 2014",
-      "34": "not specified in workbook",
-      "36": "not specified in workbook",
-      "38": "not specified in workbook",
-      "40": "not specified in workbook",
-      "41": "not specified in workbook",
-      "42": "not specified in workbook",
+      "34": "Cai 2014",
+      "36": "Cai 2014",
+      "38": "Cai 2014",
+      "40": "Cai 2014",
+      "41": "Cai 2014",
+      "42": "Cai 2014",
       "43": "Blanco 2015",
       "44": "Blanco 2015",
       "45": "Zwink 2011",
