@@ -147,6 +147,34 @@
       },
       "ref": "Stillbirth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Table 1: 17 studies, 207,142 pregnancies with pre-gestational diabetes and 22,776,747 without; I² 90%; stillbirth from 20 weeks.",
       "note": "Updated 2026: replaces 2.90 (2.05–4.09), for which the workbook gave no source."
+    },
+    {
+      "riskFactor": "obesity",
+      "outcome": "Large for gestational age",
+      "or": 2.08,
+      "lo": 1.95,
+      "hi": 2.23,
+      "from": {
+        "or": 2.11,
+        "lo": 1.97,
+        "hi": 2.27
+      },
+      "ref": "Large for gestational age: Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013;8(4):e61627. doi:10.1371/journal.pone.0061627. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788. Obese vs normal weight, random effects, 21 studies: OR 2.08 (1.95–2.23) (abstract, Results, Figure 4).",
+      "note": "Updated 2026: replaces 2.11 (1.97–2.27), the random-effects estimate in Yu's Table 1 (sensitivity analyses). The paper's main pooled estimate for the same comparison is 2.08 (1.95–2.23)."
+    },
+    {
+      "riskFactor": "obesity",
+      "outcome": "Macrosomia > 4,000 g",
+      "or": 2.0,
+      "lo": 1.84,
+      "hi": 2.18,
+      "from": {
+        "or": 2.08,
+        "lo": 1.95,
+        "hi": 2.23
+      },
+      "ref": "Macrosomia > 4,000 g and > 4,500 g: Yu Z, Han S, Zhu J, Sun X, Ji C, Guo X. Pre-pregnancy body mass index in relation to infant birth weight and offspring overweight/obesity: a systematic review and meta-analysis. PLoS One. 2013;8(4):e61627. doi:10.1371/journal.pone.0061627. PubMed PMID: 23613888; PubMed Central PMCID: PMC3628788. Obese vs normal weight: birth weight > 4,000 g (high birth weight, 12 studies) OR 2.00 (1.84–2.18) (Figure S2); ≥ 4,500 g (macrosomia, 10 studies) OR 3.23 (2.39–4.37) (Figure S3).",
+      "note": "Updated 2026: replaces 2.08 (1.95–2.23), which was Yu's estimate for large for gestational age entered in error. Yu's estimate for birth weight > 4,000 g is 2.00 (1.84–2.18)."
     }
   ],
   "excludeOutcomes": [

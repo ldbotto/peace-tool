@@ -60,7 +60,9 @@ OR_CELLS = [('smoking', 29, 'Sudden infant death', 'A50'),
             ('diabetes', 13, 'All major congenital anomalies', 'A25'),
             ('diabetes', 12, 'Preterm birth', 'A24'),
             ('diabetes', 11, 'Perinatal death', 'A23'),
-            ('diabetes', 10, 'Stillbirth', None)]
+            ('diabetes', 10, 'Stillbirth', None),
+            ('obesity', 16, 'Large for gestational age', 'A43'),
+            ('obesity', 17, 'Macrosomia > 4,000 g', 'A44')]
 def append_ref(sh, text):
     # a new reference row after the last reference on the sheet (same layout and merge as that row)
     root = trees[sh].getroot(); data = root.find('d:sheetData', N)
