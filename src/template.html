@@ -405,7 +405,6 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <thead><tr><th>4. Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values above 1 if exposure is under-reported in surveys.">5. Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
         </table>
-        <div id="rf-presets"></div>
         <p class="small muted" style="margin:8px 0 0"><b>Bias factor</b>: true ÷ reported prevalence; leave at 1 if unsure. <b>95% range</b>: optional; adds uncertainty in prevalence to the intervals.</p>
         <details class="small"><summary>More about the bias factor and range</summary>
           <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. Results use the adjusted prevalence.</p>
@@ -1072,6 +1071,10 @@ const infoBtn = (label, text) => text ? `<button type="button" class="info" aria
 const PRESETS = UPDATES.exposurePresets||{};
 // a published range whose lower limit is 0 cannot be used for the intervals (log-odds scale), so only the prevalence is filled in
 const presetVals = o => ({prev:o.prev, prevLo:o.lo>0?o.lo:null, prevHi:o.lo>0?o.hi:null});
+// published regional estimates, offered where updates.json lists them; choosing one fills the prevalence and its range
+const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan="4" style="text-align:left"><label for="preset-${r.id}">No local figure?</label>
+     <select id="preset-${r.id}" data-preset="${r.id}" style="max-width:100%"><option value="">Use a regional estimate…</option>${PRESETS[r.id].options.map((o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})</option>`).join("")}</select>
+     ${infoBtn(`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}<div class="help" id="preset-note-${r.id}" aria-live="polite"></div></td></tr>`;
 function buildInputs(){
   INVALID.clear();
   $("#in-region").value=S.region; $("#in-notes").value=S.notes;
@@ -1083,11 +1086,7 @@ function buildInputs(){
      <td class="num-in range-in">${f("prevLo","0.1",'min="0" max="100" placeholder="low"',"prevalence, lower limit of 95% range")} – ${f("prevHi","0.1",'min="0" max="100" placeholder="high"',"prevalence, upper limit of 95% range")}</td>
      <td class="num-in">${f("bias","0.05",'min="0"',"bias factor")}</td>
      <td id="adj-${r.id}"></td></tr>
-     <tr class="err-row"><td colspan="4" style="padding:0 8px;border:0"><div class="err" id="err-${r.id}"></div><div class="err" id="rng-${r.id}"></div></td></tr>`; }).join("");
-  // published regional estimates, offered where updates.json lists them; choosing one fills the prevalence and its range
-  $("#rf-presets").innerHTML = DATA.riskFactors.filter(r=>PRESETS[r.id]).map(r=>`<p style="margin:10px 0 0"><label for="preset-${r.id}"><b>No local figure for ${esc(rfShort(r).toLowerCase())}?</b></label>
-     <select id="preset-${r.id}" data-preset="${r.id}" style="max-width:100%"><option value="">Use a regional estimate…</option>${PRESETS[r.id].options.map((o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}% (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})</option>`).join("")}</select>
-     ${infoBtn(`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}</p><p class="help" id="preset-note-${r.id}" aria-live="polite"></p>`).join("");
+     <tr class="err-row"><td colspan="4" style="padding:0 8px;border:0"><div class="err" id="err-${r.id}"></div><div class="err" id="rng-${r.id}"></div></td></tr>${presetRow(r)}`; }).join("");
   // exposure source tips next to each risk factor name
   DATA.riskFactors.forEach(r=>{ const td=$(`#rf-${r.id}-prev`).closest("tr").previousElementSibling.querySelector(".rf-name"); td.insertAdjacentHTML("afterend", infoBtn(`default ${rfShort(r)} prevalence`, r.exposureRef)); });
   const sel=$("#out-show"); sel.innerHTML = `<option value="all">All outcomes</option><option value="used">Used by any risk factor</option>` +
@@ -1115,7 +1114,7 @@ function syncInputs(){
      const rk=["prevLo","prevHi"].map(k=>INVALID.get(`rf-${r.id}-${k}`)).filter(Boolean)[0];
      $("#rng-"+r.id).textContent = rk ? "95% range: "+rk : prevRangeStatus(st).msg ? "95% range: "+prevRangeStatus(st).msg+" It is not used until fixed." : "";
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
-  $$("#rf-presets select").forEach(s=>{ const st=S.rf[s.dataset.preset], k=PRESETS[s.dataset.preset].options.map(presetVals).findIndex(v=>v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi);
+  $$("#rf-inputs select").forEach(s=>{ const st=S.rf[s.dataset.preset], k=PRESETS[s.dataset.preset].options.map(presetVals).findIndex(v=>v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi);
      s.value = k<0 ? "" : String(k);
      const o=PRESETS[s.dataset.preset].options[k]; $("#preset-note-"+s.dataset.preset).textContent = o && !(o.lo>0) ? `The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0 and cannot be used, so the intervals reflect uncertainty in the odds ratio only.` : ""; });
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
@@ -1178,7 +1177,7 @@ $("#rf-inputs").addEventListener("input",e=>{ const i=e.target, k=i.dataset.k; i
   setInvalid(i, msg, null);
   if(!msg){ S.rf[i.dataset.rf][k] = (k==="prevLo"||k==="prevHi") && raw==="" ? null : v; save(); }
   syncInputs(); });
-$("#rf-presets").addEventListener("change",e=>{ const id=e.target.dataset.preset; if(!id) return;
+$("#rf-inputs").addEventListener("change",e=>{ const id=e.target.dataset.preset; if(!id) return;
   const d=DEF.rf[id], o=PRESETS[id].options[e.target.value], v=o ? presetVals(o) : d;   // blank option: back to the default
   ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); });
   save(); syncInputs(); });
