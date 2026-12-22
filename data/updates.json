@@ -776,10 +776,17 @@
       "55": "Yu 2013"
     }
   },
+  "faqAdditions": [
+    {
+      "after": "What does the prevention scenario show?",
+      "q": "How does PEACE estimate the effect of folic acid?",
+      "a": "The Folic acid & NTDs tab uses a threshold model rather than an odds ratio, because the effect of folic acid depends on the baseline prevalence of neural tube defects. Cases above a lowest achievable level are counted as preventable. The method is adapted from Kancherla and colleagues, who use a level of 5 per 10,000 births; PEACE also offers 6 and 8, because this level is uncertain. | Do not add these cases to those attributable to obesity or diabetes: the same case can be counted in more than one estimate."
+    }
+  ],
   "faqRewrite": {
     "What is PEACE?": {
       "q": "What is PEACE?",
-      "a": "PEACE estimates the population attributable fraction (PAF) of selected adverse pregnancy, perinatal, child and congenital-anomaly outcomes for three maternal risk factors: smoking during pregnancy, pre-gestational diabetes and obesity before pregnancy. It also estimates the number of cases that might be avoided if exposure were reduced."
+      "a": "PEACE estimates the population attributable fraction (PAF) of selected adverse pregnancy, perinatal, child and congenital-anomaly outcomes for three maternal risk factors: smoking during pregnancy, pre-gestational diabetes and obesity before pregnancy. It also estimates the number of cases that might be avoided if exposure were reduced. A separate tab estimates the neural tube defects preventable with folic acid."
     },
     "What is the population attributable fraction?": {
       "q": "What is the population attributable fraction?",
@@ -791,19 +798,19 @@
     },
     "Why should I care?": {
       "q": "Why estimate attributable cases?",
-      "a": "Attributable fractions and attributable cases describe the share of the disease burden associated with an exposure in a specific population. They can inform the planning and evaluation of prevention programmes and the communication of risk to policy makers, clinicians and the public. They are one input among several: decisions also depend on the feasibility, cost and effectiveness of interventions."
+      "a": "They describe the burden of disease attributable to an exposure in a specific population. They can inform the planning and evaluation of prevention programmes and the communication of risk. Decisions also depend on the feasibility, cost and effectiveness of interventions."
     },
     "Fine, but I don't deal with birth defects: what is there in for me?": {
       "q": "Is PEACE relevant beyond birth defects?",
-      "a": "Yes. The risk factors in PEACE are associated with outcomes in women (for example pre-eclampsia and gestational diabetes), in pregnancy (stillbirth, preterm birth) and in children (infant death, asthma, overweight). PEACE may therefore be useful for work on maternal, perinatal and child health more generally."
+      "a": "Yes. The risk factors in PEACE are associated with outcomes in women (for example pre-eclampsia and gestational diabetes), in pregnancy (stillbirth, preterm birth) and in children (infant death, asthma, overweight)."
     },
     "Ok, so how do I start?": {
       "q": "How do I start?",
-      "a": "Start with the Population inputs tab. It needs the number of births, the prevalence of each outcome and the prevalence of each exposure among pregnant women in the population. Where local data are not available, the defaults can be kept; their sources are listed on the tab. The defaults are illustrative and may not reflect a particular population."
+      "a": "Start with the Population inputs tab. It needs the number of births and the prevalence of each outcome and exposure. Where local data are not available, the defaults can be kept; they are illustrative, and their sources are listed on the tab."
     },
     "After inputting the population data, what next?": {
       "q": "What do I do after entering the population data?",
-      "a": "Open Results by risk factor and select smoking, diabetes or obesity to see, in a table and a chart, the attributable fraction and number of attributable cases for each outcome. Compare risk factors shows all three side by side."
+      "a": "Open Results by risk factor and select smoking, diabetes or obesity to see the attributable fraction and attributable cases for each outcome. Compare risk factors shows all three side by side."
     },
     "What is the modeling scenario section?": {
       "q": "What does the prevention scenario show?",
@@ -811,7 +818,7 @@
     },
     "How did you get at the relative risk estimates?": {
       "q": "How were the relative risk estimates selected?",
-      "a": "We reviewed the literature and, where available, used estimates from recent, high-quality systematic reviews and meta-analyses, giving quality precedence over recency. The source of each estimate is shown on the Odds ratios & sources tab. Most are odds ratios, used as approximations of relative risks. Using them assumes that the published associations apply to the population studied, which may not hold. Any estimate can be replaced with a more appropriate one."
+      "a": "We reviewed the literature and, where available, used estimates from recent, high-quality systematic reviews and meta-analyses, giving quality precedence over recency. The source of each estimate is shown on the Odds ratios & sources tab. Most are odds ratios, converted by default to relative risks. Using them assumes that the published associations apply to the population studied. Any estimate can be replaced with a more appropriate one."
     },
     "How did you compute the attributable fraction, and how accurate are the results?": {
       "q": "How is the attributable fraction calculated, and how accurate are the results?",
@@ -823,7 +830,7 @@
     },
     "How do I actually use this tool?": {
       "q": "How is the tool organised?",
-      "a": "The tabs run from left to right: Start here introduces the concepts, Population inputs takes the population data, and Results by risk factor presents the estimates. Explore the formulas shows how the attributable fraction responds to its inputs under different formulas. Each input has a short explanation. Results can be downloaded as a spreadsheet (CSV) or printed, and inputs can be saved to a file and loaded again."
+      "a": "Start here introduces the concepts, Population inputs takes the data, and Results by risk factor presents the estimates. Folic acid & NTDs covers neural tube defects preventable with folic acid. Explore the formulas shows how the attributable fraction responds to its inputs. Results can be downloaded (CSV) or printed, and inputs can be saved to a file and reloaded."
     },
     "What if I have questions?": {
       "q": "Whom can I contact with questions?",
@@ -843,7 +850,7 @@
     },
     "How can I support this effort?": {
       "q": "How can I contribute?",
-      "a": "Feedback on how PEACE performed in a particular setting, suggestions for improvement, and new studies or data sources are welcome. They will be reviewed for future versions. Contact centre@icbdsr.org."
+      "a": "Feedback on how PEACE performed in a particular setting, suggestions for improvement, and new studies or data sources are welcome. Contact centre@icbdsr.org."
     },
     "References cited": {
       "q": "References",

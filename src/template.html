@@ -324,6 +324,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel hero">
     <h2>How many cases of birth defects and other adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes or obesity, and how many might be avoided if exposure fell?</h2>
     <p>PEACE estimates this for a country or region by combining published relative risks for each risk factor with local data on births, outcomes and exposures. The estimates assume that the associations are causal and carry the limitations described under <a href="#" data-goto="limits">Interpreting the estimates</a>. PEACE is free, runs in the browser and needs no statistical software.</p>
+    <p>A separate page, <a href="#" data-goto="folate">Folic acid &amp; NTDs</a>, estimates the neural tube defects preventable with folic acid.</p>
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
       <button class="btn" data-goto="results">See the example results</button>
@@ -371,9 +372,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="grid2">
     <div class="panel">
       <h2>What drives the numbers</h2>
-      <p>Two quantities: <b>how common the exposure is</b> and <b>how strongly it is associated with the outcome</b>. A modest relative risk in a large share of women can account for more cases than a large relative risk in a small share. Common exposures such as smoking and obesity can therefore account for a substantial share of cases even when their relative risks are modest. <a href="#" data-goto="explore">Explore the formulas</a> shows this interactively.</p>
+      <p>Two quantities: <b>how common the exposure is</b> and <b>how strongly it is associated with the outcome</b>. A common exposure with a modest relative risk, such as smoking or obesity, can account for more cases than a rare exposure with a large one. <a href="#" data-goto="explore">Explore the formulas</a> shows this interactively.</p>
       <h2 style="margin-top:14px">Intended users</h2>
-      <p>Public health planners, birth defects registries, clinicians and researchers. PEACE is also relevant beyond birth defects, because these risk factors are associated with outcomes in mothers, pregnancies and children.</p>
+      <p>Public health planners, birth defects registries, clinicians and researchers. The outcomes covered also include maternal, pregnancy and child health.</p>
     </div>
     <div class="panel">
       <h2>How it works</h2>
@@ -392,7 +393,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <section class="tab" id="tab-inputs" role="tabpanel" aria-labelledby="tabbtn-inputs" tabindex="-1" data-print="no">
   <div class="panel">
     <div class="toolbar">
-      <div class="muted">Enter data for your population, or keep the defaults from the literature. Changes are saved in this browser automatically; edited values are highlighted.</div>
+      <div class="muted">Enter data for your population, or keep the published defaults. Changes are saved in this browser; edited values are highlighted.</div>
       <span class="spacer"></span>
       <button class="btn" data-share>Copy link to these inputs</button>
       <button class="btn" id="btn-save">Save inputs to file</button>
@@ -406,9 +407,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <ol>
         <li>Describe your population (steps 1–2): choose a country, or enter your own area name and number of births.</li>
         <li>Enter how common each risk factor is among pregnant women (steps 3–4) and how common each outcome is in your population (step 5). Leave any value you don’t have at its default.</li>
-        <li>Open <b>Results by risk factor</b> to see how many cases each risk factor accounts for, and how many could be prevented if exposure fell.</li>
+        <li>Open <b>Results by risk factor</b> for the attributable cases and those preventable if exposure fell.</li>
       </ol>
-      <span class="muted">The defaults are an illustrative example (1,000,000 births and published prevalence figures). Replace them with local data wherever you can.</span>
+      <span class="muted">The defaults are an illustrative example (1,000,000 births and published prevalence figures). Replace them with local data where possible.</span>
     </div>
   </div>
   <div class="grid2">
@@ -441,8 +442,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         </table>
         <p class="small muted" style="margin:8px 0 0"><b>Bias factor</b>: true ÷ reported prevalence; leave at 1 if unsure. <b>95% range</b>: optional; adds uncertainty in prevalence to the intervals.</p>
         <details class="small"><summary>More about the bias factor and range</summary>
-          <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when you think a survey under- or over-reports an exposure. For example, if women report smoking less often than they actually do, a value of 1.2 raises 20% reported to 24% adjusted. Results use the adjusted prevalence.</p>
-          <p class="help"><b>95% range</b> = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals include uncertainty in exposure prevalence as well as in the odds ratio. The bias factor is applied to the range too. Leave both boxes empty to treat the prevalence as known.</p>
+          <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when a survey is thought to under- or over-report an exposure. For example, a value of 1.2 raises a reported 20% to an adjusted 24%. Results use the adjusted prevalence.</p>
+          <p class="help"><b>95% range</b> = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals also include uncertainty in exposure prevalence. The bias factor also applies to the range. Leave both boxes empty to treat the prevalence as known.</p>
           <p class="help">Good sources of exposure prevalence are national pregnancy or health surveys, birth-certificate data, or published studies from your country.</p>
         </details>
         <details class="small"><summary>Sources for exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
@@ -470,7 +471,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="panel">
     <h2>6. Notes</h2>
-    <p class="help">Record where your numbers came from and how reliable you think they are. Notes are saved with your inputs.</p>
+    <p class="help">Record the sources and reliability of your data. Notes are saved with your inputs.</p>
     <textarea id="in-notes" rows="5" aria-label="Notes" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
   </div>
   <dialog id="paste-dlg" aria-labelledby="paste-title">
@@ -499,11 +500,11 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="popline" id="popline"></div>
   <div class="headline" id="headline"></div>
-  <div class="readme"><details><summary>How to read these results</summary><p>The <b>attributable fraction</b> is the proportion of all cases of an outcome attributable to the risk factor. The <b>attributable cases</b> are the same proportion expressed as a number of cases in the population. <b>Cases prevented</b> (orange) shows how many of those would be avoided at the reduction you choose below. The ranges in brackets are 95% uncertainty intervals from 10,000 Monte Carlo draws. They include the odds ratio’s confidence interval and, if a 95% range is entered on the inputs tab, uncertainty in exposure prevalence.</p></details><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Don’t add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
+  <div class="readme"><details><summary>How to read these results</summary><p>The <b>attributable fraction</b> is the proportion of all cases of an outcome attributable to the risk factor. <b>Attributable cases</b> are that proportion expressed as a number of cases. <b>Cases prevented</b> (orange) are those avoided at the reduction chosen below. Ranges in brackets are 95% uncertainty intervals from 10,000 Monte Carlo draws. They include the odds ratio’s confidence interval and, if a 95% range is entered on the inputs tab, uncertainty in exposure prevalence.</p></details><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Do not add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
   <div class="kpis" id="kpis"></div>
   <div class="panel">
     <h2>Prevention scenario</h2>
-    <p class="help">Choose how much an intervention (for example, a smoking cessation programme) would lower the share of exposed pregnant women. Orange figures then show how many cases would be avoided.<br><span class="caution"><span class="warn-ic">⚠</span> Best case: assumes women who stop being exposed have the risk of women never exposed.</span></p>
+    <p class="help">Choose how much an intervention, such as a smoking cessation programme, would reduce exposure among pregnant women. Cases avoided are shown in orange.<br><span class="caution"><span class="warn-ic">⚠</span> Upper limit: assumes that women no longer exposed have the risk of women never exposed.</span></p>
     <div class="red-btns" id="red-btns" role="group" aria-label="Reduction in exposure"><button type="button" class="btn" data-red="0">None</button><button type="button" class="btn" data-red="10">10%</button><button type="button" class="btn" data-red="25">25%</button><button type="button" class="btn" data-red="50">50%</button></div>
     <div class="slider-row">
       <span id="red-lab">If an intervention reduces exposure by</span>
@@ -538,8 +539,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="popline" id="popline2"></div>
   <div class="panel">
     <h2>Selected results across risk factors</h2>
-    <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add estimates across risk factors: they overlap, because many women have more than one exposure.</p>
-    <p class="muted small">A dot (·) means PEACE has no odds ratio for that risk factor and outcome, so nothing was estimated. It does not mean there is no association. A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</p>
+    <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add them: they overlap, because some women have more than one exposure.</p>
+    <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association. A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</p>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
   </div>
 </section>
@@ -548,9 +549,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <section class="tab" id="tab-folate" role="tabpanel" aria-labelledby="tabbtn-folate" tabindex="-1" data-print="no">
   <div class="panel" style="border-left:4px solid var(--accent2)">
     <h2 style="margin-bottom:4px">Folic acid and neural tube defects</h2>
-    <p class="help" style="margin-top:0">This page uses a different method from the rest of PEACE. It does not use an odds ratio or Levin&rsquo;s formula. Instead it adapts the <b>folic acid-preventable spina bifida and anencephaly</b> model (Kancherla and colleagues): above a threshold of folic acid intake, prevalence falls towards a lowest achievable level, and the cases above that level are the preventable ones.</p>
-    <p class="help">The published model uses a single lowest achievable level of 5 per 10,000. Offering a choice of three, in step 2 below, is PEACE&rsquo;s own extension and not the authors&rsquo;. It is here because prevalence can stay above 5 after fortification, as in Chile, so a single value would understate how uncertain the estimate is.</p>
-    <p class="help">It covers <b>neural tube defects only</b>. Trials found no clear effect of folic acid on other birth defects.</p>
+    <p class="help" style="margin-top:0">This page estimates the neural tube defects preventable with folic acid. It uses no odds ratio or Levin&rsquo;s formula. It adapts the model of <b>folic acid-preventable spina bifida and anencephaly</b> (Kancherla and colleagues): with adequate folic acid intake, prevalence falls to a lowest achievable level, and cases above that level are preventable.</p>
+    <p class="help">The published model sets this level at 5 per 10,000 births. PEACE adds the options of 6 and 8, because prevalence can remain above 5 after fortification.</p>
+    <p class="help">The page covers <b>neural tube defects only</b>; trials found no clear effect of folic acid on other birth defects.</p>
   </div>
 
   <div class="grid2">
@@ -559,19 +560,19 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>1. Your population</h2>
         <label class="field">Total neural tube defects per 10,000 births
           <input type="text" inputmode="decimal" id="fa-prev" autocomplete="off" aria-describedby="fa-prev-hint">
-          <span class="hint" id="fa-prev-hint">Anencephaly, spina bifida and encephalocele together. Taken from step 5 on the inputs tab unless you change it here.</span>
+          <span class="hint" id="fa-prev-hint">Anencephaly, spina bifida and encephalocele. Taken from step 5 of the inputs tab unless changed here.</span>
         </label>
-        <div class="caution" style="display:block;margin:0 0 10px"><span class="warn-ic">&#9888;</span> <b>This must be the total prevalence</b>, including stillbirths and terminations for fetal anomaly. About half of all cases worldwide end that way. A live-birth-only figure will make the preventable number far too small.</div>
+        <div class="caution" style="display:block;margin:0 0 10px"><span class="warn-ic">&#9888;</span> <b>Enter total prevalence</b>, including stillbirths and terminations for fetal anomaly, which account for about half of cases worldwide. Live-birth prevalence alone underestimates the preventable cases.</div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:10px">
           <input type="checkbox" id="fa-total" style="margin-top:3px">
-          <span>My figure includes stillbirths and terminations, or they are rare in my population.</span>
+          <span>This figure includes stillbirths and terminations, or they are rare in this population.</span>
         </label>
         <p class="small muted" style="margin:0">Births: <b id="fa-births"></b> &middot; <a href="#" data-goto="inputs">change on the inputs tab</a></p>
       </div>
 
       <div class="panel">
         <h2>2. Lowest achievable level</h2>
-        <p class="help">The prevalence that remains when folate status is optimal. Cases above it are counted as preventable; cases below it are not.</p>
+        <p class="help">The prevalence expected when folate status is optimal. Cases above this level are counted as preventable.</p>
         <div class="red-btns" id="fa-floor-btns" role="group" aria-label="Lowest achievable level">
           <button type="button" class="btn" data-floor="5">5 per 10,000</button>
           <button type="button" class="btn" data-floor="6">6 per 10,000</button>
@@ -581,50 +582,47 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <input type="text" inputmode="decimal" id="fa-floor" autocomplete="off" style="max-width:140px">
         </label>
         <details class="small"><summary>Which value should I use?</summary>
-          <p class="help"><b>5 per 10,000</b> is the published model&rsquo;s assumption and the best case. <b>6 per 10,000</b> comes from the red cell folate model, where risk levels off at about 1,000&ndash;1,300 nmol/L. <b>8 per 10,000</b> is a cautious value chosen by PEACE, closer to what has been seen in practice: Santiago, Chile, reported 8.9 per 10,000 births (live births and stillbirths) in 2001&ndash;2015, after mandatory fortification.</p>
-          <p class="help">For comparison, total prevalence in Europe, which has no mandatory fortification, was 9.1 per 10,000 in 1991&ndash;2011, with no clear downward trend.</p>
-          <p class="help">A higher value is the cautious choice. Try all three and report the range.</p>
+          <p class="help"><b>5 per 10,000</b>: the published model; the most favourable case.<br><b>6 per 10,000</b>: the red cell folate model, in which risk levels off at about 1,000&ndash;1,300 nmol/L.<br><b>8 per 10,000</b>: a cautious value chosen by PEACE. Santiago, Chile, reported 8.9 per 10,000 births (live births and stillbirths) in 2001&ndash;2015, after mandatory fortification.</p>
+          <p class="help">For comparison, total prevalence in Europe, without mandatory fortification, was 9.1 per 10,000 in 1991&ndash;2011. Reporting the range across the three values is recommended.</p>
         </details>
       </div>
 
       <div class="panel">
         <h2>3. Prevention scenario</h2>
-        <p class="help">The share of women reaching a protective folic acid intake, through fortified staples or supplements taken before conception.</p>
-        <label class="field">Reaching it now (%)
+        <p class="help">The percentage of women with a protective folic acid intake before conception, from fortified staples or supplements.</p>
+        <label class="field">Current coverage (%)
           <input type="text" inputmode="decimal" id="fa-cov0" autocomplete="off" style="max-width:140px" aria-describedby="fa-cov0-hint">
-          <span class="hint" id="fa-cov0-hint">Leave at 0 if there is no fortification programme. Your prevalence figure already reflects whatever is in place now.</span>
+          <span class="hint" id="fa-cov0-hint">Enter 0 if there is no programme. The prevalence entered above already reflects current coverage.</span>
         </label>
-        <label class="field">Reaching it after the programme (%)
+        <label class="field">Coverage after the programme (%)
           <input type="text" inputmode="decimal" id="fa-cov1" autocomplete="off" style="max-width:140px" aria-describedby="fa-cov1-hint">
-          <span class="hint" id="fa-cov1-hint">Mandatory fortification of a widely eaten staple usually reaches most of the population. Supplements alone reach far fewer, because they must be taken before pregnancy is known.</span>
+          <span class="hint" id="fa-cov1-hint">Mandatory fortification of a widely eaten staple can reach most women. Supplements usually reach fewer, because they must be started before conception.</span>
         </label>
-        <div class="caution" style="display:block;margin:0"><span class="warn-ic">&#9888;</span> Do not use antenatal iron and folic acid coverage from household surveys. Those tablets are taken after the neural tube has closed.</div>
+        <div class="caution" style="display:block;margin:0"><span class="warn-ic">&#9888;</span> Do not use antenatal iron and folic acid coverage from household surveys: these tablets are usually started after the neural tube has closed.</div>
       </div>
     </div>
 
     <div>
       <div class="kpis" id="fa-kpis" style="margin-bottom:16px"></div>
       <div class="panel">
-        <h2>How the estimate changes with the lowest achievable level</h2>
-        <p class="help">The same inputs, with each of the three values. This is the main uncertainty in the method.</p>
+        <h2>Estimates by lowest achievable level</h2>
+        <p class="help">The choice of this level is a major source of uncertainty.</p>
         <div class="scroll" style="max-height:none"><table id="fa-sens"></table></div>
       </div>
       <div class="panel" id="fa-overlap-panel">
         <h2>Overlap with obesity and diabetes</h2>
-        <p class="help">PEACE already estimates neural tube defects attributable to obesity and diabetes before pregnancy. Those cases are <b>not separate</b> from the folate-preventable ones: the same case can be counted in both.</p>
+        <p class="help">PEACE also estimates the neural tube defects attributable to obesity and to diabetes before pregnancy. These cases overlap with those preventable with folic acid.</p>
         <div id="fa-overlap"></div>
       </div>
       <div class="panel">
         <h2>Method and limits</h2>
         <ul class="small" style="margin:0;padding-left:18px;line-height:1.6">
-          <li>The method is adapted from the published model, which uses one lowest achievable level; the choice of three is PEACE&rsquo;s. Cite the sources below for the model, not for that choice.</li>
-          <li><b>Preventable cases</b> = (your prevalence &minus; lowest achievable level) &times; births &divide; 10,000.</li>
-          <li><b>Cases prevented</b> = preventable cases &times; the share of the remaining gap your scenario closes, that is (after &minus; now) &divide; (100 &minus; now).</li>
-          <li>The published model covers spina bifida and anencephaly. This page applies the same level to all neural tube defects, including encephalocele, so the two are not exactly alike.</li>
-          <li>Full protection is assumed above about 150&ndash;200 &micro;g of folic acid a day. The model has no dose&ndash;response below that.</li>
-          <li>It assumes the only reason prevalence sits above the floor is folate status. Where anticonvulsants, consanguinity, obesity or diabetes are common, that will be too generous.</li>
-          <li>The genetic contribution to neural tube defects is put at 60&ndash;70%, but folate can still prevent cases in genetically susceptible pregnancies.</li>
-          <li>No uncertainty interval is shown. The spread across the three levels above is a more honest picture of how uncertain this is.</li>
+          <li><b>Preventable cases</b> = (prevalence &minus; lowest achievable level) &times; births &divide; 10,000.</li>
+          <li><b>Cases prevented</b> = preventable cases &times; (coverage after &minus; current coverage) &divide; (100 &minus; current coverage).</li>
+          <li>The published model covers spina bifida and anencephaly; this page also includes encephalocele.</li>
+          <li>Protection is assumed to be complete above about 150&ndash;200 &micro;g of folic acid a day, with no dose&ndash;response below that intake.</li>
+          <li>All cases above the lowest achievable level are attributed to folate status. This overestimates the preventable cases where other causes, such as anticonvulsants, obesity or diabetes, are common.</li>
+          <li>No uncertainty interval is calculated. The range across the three levels conveys part of the uncertainty.</li>
         </ul>
       </div>
       <div class="panel">
@@ -639,7 +637,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <section class="tab" id="tab-explore" role="tabpanel" aria-labelledby="tabbtn-explore" tabindex="-1" data-print="no">
   <div class="panel">
     <h2>Explore how the attributable fraction behaves</h2>
-    <p class="xp-lead">Move the sliders and watch how the attributable fraction responds to how common the exposure is and how strongly it is associated with the outcome. Compare four standard formulas side by side. This page is a sandbox: nothing here changes your population inputs or results.</p>
+    <p class="xp-lead">Move the sliders to see how the attributable fraction depends on exposure prevalence and strength of association, under four standard formulas. Nothing on this page changes your inputs or results.</p>
     <div class="chips" id="xp-scen" aria-label="Example scenarios"></div>
     <div class="explain" id="xp-explain" aria-live="polite"></div>
   </div>
@@ -676,7 +674,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <span class="seg seg-sm" id="xp-pcm"><button data-v="auto">Derived</button><button data-v="set">Set</button></span></div>
         <div class="xp-lab"><span class="small muted" id="xp-pc-note"></span><span><input type="number" id="xp-pc-n" aria-labelledby="xp-pc-lab" min="0" max="100" step="0.1"> %</span></div>
         <input type="range" id="xp-pc" aria-labelledby="xp-pc-lab" min="0" max="100" step="0.1">
-        <div class="help">Used by Miettinen’s formula. “Derived” computes it from <i>p</i> and <i>RR</i>, which holds when there is no confounding. Set it yourself to see what happens when the relative risk has been adjusted for confounders.</div>
+        <div class="help">Used by Miettinen’s formula. “Derived” computes it from <i>p</i> and <i>RR</i>, which holds when there is no confounding. Set it manually to explore the effect of a relative risk adjusted for confounders.</div>
       </div>
       <div class="xp-row">
         <div class="xp-lab"><span id="xp-red-lab">Reduction in exposure</span><span><input type="number" id="xp-red-n" aria-labelledby="xp-red-lab" min="0" max="100" step="1"> %</span></div>
@@ -743,7 +741,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <span class="spacer"></span>
       <button class="btn" id="btn-reset-or">Reset odds ratios for this risk factor</button>
     </div>
-    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. You can edit them, for example to apply a newer meta-analysis. Edited values are highlighted and saved with your inputs.<br><span class="caution"><span class="warn-ic">⚠</span> They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</span></p>
+    <p class="small muted">Odds ratios and 95% confidence intervals from the published meta-analyses used in the PEACE workbook. They can be edited, for example to apply a newer meta-analysis; edited values are highlighted and saved with your inputs.<br><span class="caution"><span class="warn-ic">⚠</span> They may not apply exactly to your population, and most come from studies of exposure <i>during</i> pregnancy.</span></p>
     <div class="note" id="or-check" hidden></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Odds ratios table"><table id="or-table"></table></div>
   </div>
@@ -761,7 +759,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <nav class="toc" id="limits-toc"></nav>
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
-    <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by factors that travel with the exposure, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
+    <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in most meta-analyses, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardisation is better still when individual-level data are available.</p>
@@ -790,7 +788,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-ci">7. Uncertainty ranges</h3>
     <p>The 95% uncertainty intervals come from a Monte Carlo simulation with 10,000 draws. In each draw the log odds ratio is sampled from a normal distribution whose standard error is derived from the published 95% confidence interval. If you enter a 95% range for exposure prevalence, the logit of the adjusted prevalence is sampled in the same way, and the same prevalence draws are used for every outcome. The interval is the 2.5th to 97.5th percentile of the resulting attributable fractions. Attributable and prevented cases use the same percentiles, because they are the attributable fraction multiplied by fixed numbers. The draws use a fixed random seed, so the same inputs always give the same interval.</p>
-    <p>Without a prevalence range, the interval reflects the odds ratio only and is close to putting the odds ratio’s confidence limits into the formula. The intervals still leave out uncertainty in outcome prevalence and the number of births, bias in the odds ratios (confounding, misclassification, publication bias) and doubts about whether the effect is causal or applies to your population. They are therefore narrower than the true uncertainty. A 95% range wider than the survey’s confidence interval can be used to express doubts about the exposure data.</p>
+    <p>Without a prevalence range, the interval reflects the odds ratio only and is close to putting the odds ratio’s confidence limits into the formula. The intervals exclude uncertainty in outcome prevalence and births, bias in the odds ratios (confounding, misclassification, publication bias), and uncertainty about causality and applicability. They therefore understate the true uncertainty. A 95% range wider than the survey’s confidence interval can be entered when the exposure data are less certain.</p>
 
     <h3 id="lim-add">8. Overlap: results cannot be added</h3>
     <ul>
@@ -802,12 +800,12 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <ul>
       <li><b>Reversibility.</b> The scenario assumes that women who stop being exposed immediately take on the risk of women never exposed. This is an upper limit.</li>
       <li><b>Timing.</b> Most congenital anomalies arise in the first weeks of pregnancy, often before pregnancy is recognised. Change must happen before conception to affect them.</li>
-      <li><b>Diabetes.</b> Few women can stop having pre-gestational diabetes. The realistic intervention is good blood-sugar control before and during early pregnancy, which lowers but does not remove the excess risk. Read the diabetes scenario as the maximum gain, not as an expected effect.</li>
+      <li><b>Diabetes.</b> Few women can stop having pre-gestational diabetes. The realistic intervention is good glycaemic control before and during early pregnancy, which lowers but does not remove the excess risk. The diabetes scenario is therefore a maximum, not an expected effect.</li>
       <li><b>Uniform reduction.</b> The reduction is applied evenly. Real programmes may reach lighter or heavier exposure first.</li>
     </ul>
 
     <h3 id="lim-small">10. Small numbers</h3>
-    <p>Attributable and prevented cases are expected values, so they may include fractions of a case. For rare conditions in small populations, the number seen in a given year varies widely by chance. For example, when 3 cases are expected, anywhere from 0 to about 7 may occur.</p>
+    <p>Attributable and prevented cases are expected values and may include fractions of a case. For rare conditions in small populations, the number observed in a year varies widely by chance: when 3 cases are expected, 0 to about 7 may occur.</p>
 
     <h3 id="lim-report">Reporting PEACE results</h3>
     <p>State the assumptions with the numbers, for example:</p>
@@ -867,6 +865,8 @@ const CONTACT = UPDATES.contact || "";
   DATA.faq.forEach(f=>{ f.q=fix(f.q); f.a=fix(f.a);
     const k=Object.keys(UPDATES.faqAnswers||{}).find(q=>q.trim()===f.q.trim()); if (k) f.a=UPDATES.faqAnswers[k];
     const w=Object.keys(UPDATES.faqRewrite||{}).find(q=>q.trim()===f.q.trim()); if (w) Object.assign(f, UPDATES.faqRewrite[w]); });
+  // entries added after the workbook: placed after the question named in "after" (as rewritten)
+  (UPDATES.faqAdditions||[]).forEach(n=>{ const i=DATA.faq.findIndex(f=>f.q.trim()===n.after); DATA.faq.splice(i<0?DATA.faq.length:i+1, 0, {q:n.q, a:n.a}); });
   DATA.riskFactors.forEach(r=>{ r.exposureRef=fix(r.exposureRef); r.refs=r.refs.map(fix); r.rows.forEach(x=>x.label=fix(x.label)); });
   DATA.outcomes.forEach(o=>o.name=fix(o.name));
   // renamed outcomes (by data-entry row)
@@ -1137,13 +1137,13 @@ function renderFolate(){
   $("#fa-kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${fC(C.cases)} <small>cases, ${faN(C.prev)} per 10,000</small></div></div>
     <div class="kpi"><div class="k">Folate-preventable</div><div class="v">${fP(C.frac)} <small>${fC(C.preventable)} cases</small></div></div>
-    <div class="kpi"><div class="k">Prevented by your scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases a year</small></div></div>
+    <div class="kpi"><div class="k">Prevented in this scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases a year</small></div></div>
     <div class="kpi"><div class="k">Prevalence after</div><div class="v">${faN(C.newPrev,1)} <small>per 10,000</small></div></div>
-    ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm above that your prevalence includes stillbirths and terminations. If it does not, every figure here is too low.</span></div>`:""}
-    ${C.gap===0?`<div class="kpi-foot small muted">Nothing is prevented because your scenario does not raise coverage. Set a higher figure in step 3.</div>`:""}`;
+    ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm in step 1 that the prevalence includes stillbirths and terminations. If not, these estimates are too low.</span></div>`:""}
+    ${C.gap===0?`<div class="kpi-foot small muted">No cases are prevented, because the scenario does not increase coverage (step 3).</div>`:""}`;
 
   const floors = FA_FLOORS.concat(FA_FLOORS.includes(S.fa.floor)?[]:[S.fa.floor]).sort((a,b)=>a-b);
-  $("#fa-sens").innerHTML = `<thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented by your scenario</th></tr></thead><tbody>${
+  $("#fa-sens").innerHTML = `<thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented in this scenario</th></tr></thead><tbody>${
     floors.map(f=>{ const c=faCompute(f);
       return `<tr${f===S.fa.floor?' style="font-weight:600;background:var(--accent-soft)"':""}><td>${faN(f)} per 10,000${f===S.fa.floor?' <span class="muted" style="font-weight:400">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td>${fC(c.prevented)}</td></tr>`;
     }).join("")}</tbody>`;
@@ -1155,12 +1155,11 @@ function renderFolate(){
       ${ov.map(x=>`<tr><td>${esc(x.name)} <span class="muted">(results tab)</span></td><td>${fP(x.paf)}</td><td>${fC(x.att)}</td></tr>`).join("")}
       <tr style="border-top:2px solid var(--line)"><td><b>Added together</b></td><td><b style="${tot>1?"color:var(--accent2)":""}">${fP(tot)}</b></td><td class="muted">&mdash;</td></tr>
     </tbody></table></div>
-    <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Do not add these together.</b> A neural tube defect can have more than one contributing cause, and each row is estimated on its own, from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows, so adding them would count it twice.${tot>1?` Here the rows add up to ${fP(tot)}, more than all the cases there are.`:``}</span></p>
+    <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Do not add these together.</b> A case can have more than one contributing cause, and each row is estimated separately from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows.${tot>1?` Here the sum is ${fP(tot)}, which exceeds the total number of cases.`:``}</span></p>
     <ul class="small muted" style="margin:10px 0 0;padding-left:18px;line-height:1.6">
-      <li>Women with obesity or diabetes before pregnancy may also have lower folate status, which makes this double counting more likely.</li>
-      <li>Neural tube defects linked to obesity may respond less well to the usual dose of folic acid. If so, part of what this page treats as an unavoidable floor may itself be attributable to obesity and diabetes.</li>
-      <li>The two methods are not comparable. The rows from the results tab use an odds ratio and Levin&rsquo;s formula; this page uses a threshold model with no odds ratio. Set side by side they look alike, but they answer different questions and carry different uncertainty.</li>
-      <li>A single figure for how much of the overlap is shared cannot be worked out from these inputs. It would need data on folate status within each exposure group, which PEACE does not hold.</li>
+      <li>Folate status may be lower in women with obesity or diabetes, which increases the overlap. Its size cannot be estimated from these inputs.</li>
+      <li>Neural tube defects associated with obesity may respond less to folic acid; some cases counted as unavoidable may therefore be attributable to obesity.</li>
+      <li>The methods differ (a threshold model here, odds ratios on the results tab), so the figures are not directly comparable.</li>
     </ul>`
     : `<p class="small muted">No odds ratio for neural tube defects is loaded for the current risk factors.</p>`;
 
