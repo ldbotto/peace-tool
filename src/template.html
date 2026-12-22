@@ -416,7 +416,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name and projected births below; both can be changed. It does not change the risk factor or outcome values, so enter local figures for those too (published estimates for risk factors are offered in step 3). For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking and obesity. All can be changed, and figures you typed yourself are kept. For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-done" aria-live="polite" style="color:var(--ink)"></span>
         </label>
         <label class="field">1. Name of your country or area
           <input type="text" id="in-region" placeholder="e.g. a country, province or city">
@@ -1163,6 +1164,7 @@ function buildInputs(){
   syncInputs(); applyOutFilter();
 }
 function syncInputs(){
+  countryStatus();
   $$("#rf-inputs input").forEach(i=>{ const v=S.rf[i.dataset.rf][i.dataset.k], d=DEF.rf[i.dataset.rf][i.dataset.k];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value = v==null ? "" : +v.toFixed(6);
      i.classList.toggle("changed", v==null||d==null ? v!==d : Math.abs(v-d)>1e-9); });
@@ -1234,7 +1236,23 @@ function jumpTo(t){
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
 
-// country picker: fills the name and births, which stay editable; "other area" clears only what the picker had filled in
+// country picker: fills the name, births and any country estimate of a risk factor; all stay editable. Figures typed by the user are kept.
+// The United States keeps the PEACE defaults: they are US birth-certificate figures for pregnant women, more recent than the international estimates.
+const isDefaultPrev = id => ["prev","prevLo","prevHi"].every(k=>same(S.rf[id][k],DEF.rf[id][k]));
+const isUSData = id => S.country==="USA" && isDefaultPrev(id);
+function fillPrevalence(code){
+  DATA.riskFactors.forEach(({id})=>{ const P=PRESETS[id]; if(!P || !P.options.some(o=>o.code)) return;   // diabetes has regional estimates only
+    if (!presetUsed(id) && !isDefaultPrev(id)) return;
+    const o = code && code!=="USA" ? P.options.find(o=>o.code===code) : null, v = o ? presetVals(o) : DEF.rf[id];
+    if (!code && !(presetUsed(id)||{}).code) return;   // "other area": a regional estimate stays
+    if (o) S.pick[id]=optCode(o); else delete S.pick[id];
+    ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); }); }); }
+function countryStatus(){
+  const c=COUNTRY[S.country], el=$("#country-done"); if(!c){ el.textContent=""; return; }
+  const nm=id=>rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase(), val=id=>`${nm(id)} ${fDef(S.rf[id].prev)}%`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
+  const ids=DATA.riskFactors.map(r=>r.id), hit=ids.filter(id=>(presetUsed(id)||{}).code===c.code), us=ids.filter(isUSData), dflt=ids.filter(id=>isDefaultPrev(id)&&!us.includes(id)&&!hit.includes(id)), own=ids.filter(id=>!presetUsed(id)&&!isDefaultPrev(id));
+  el.textContent = [hit.length?`Published estimates used for ${c.name}: ${list(hit.map(id=>val(id)+(id==="obesity"?" (WHO, all women 18+)":"")))}.`:"", us.length?`US birth-certificate figures used: ${list(us.map(val))}.`:"",
+    own.length?`Your own figure kept: ${list(own.map(val))}.`:"", dflt.length?`Still at the US default: ${list(dflt.map(val))}.`:"", "Please check these in step 3, and enter outcome prevalence in step 5 if you have local data."].filter(Boolean).join(" "); }
 const usesUN = () => hasCountry(S.country) && S.births===COUNTRY[S.country].births;
 function birthsSrc(){
   const c=COUNTRY[S.country], el=$("#births-src"), own=S.region.trim();
@@ -1244,7 +1262,7 @@ function birthsSrc(){
 $("#in-country").onchange=e=>{ const old=COUNTRY[S.country], c=COUNTRY[e.target.value];
   if (c){ S.region=c.name; S.births=c.births; }
   else if (old){ if (S.region===old.name) S.region=""; if (S.births===old.births) S.births=DEF.births; }
-  S.country = c ? c.code : ""; save();
+  fillPrevalence(c ? c.code : ""); S.country = c ? c.code : ""; save();
   $("#in-region").value=S.region; $("#in-births").value=nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births"));
   birthsSrc(); $$("#rf-inputs select").forEach(s=>s.innerHTML=presetOptions(s.dataset.preset)); syncInputs(); updateFoot(); if(!c) $("#in-region").focus(); };
 $("#in-region").oninput=e=>{S.region=e.target.value; save(); birthsSrc(); updateFoot();};
@@ -1255,6 +1273,7 @@ $("#in-notes").oninput=e=>{S.notes=e.target.value; save();};
 $("#rf-inputs").addEventListener("input",e=>{ const i=e.target, k=i.dataset.k; if(!i.dataset.rf) return;
   const raw=i.value.trim(), v=numIn(i), msg=checkRf(k, v, (i.validity&&i.validity.badInput)?"x":raw);
   setInvalid(i, msg, null);
+  if(!msg && k==="prev" && presetUsed(i.dataset.rf) && v!==S.rf[i.dataset.rf].prev) ["prevLo","prevHi"].forEach(x=>{ S.rf[i.dataset.rf][x]=null; setInvalid($(`#rf-${i.dataset.rf}-${x}`), "", null); }); // the range belonged to the published estimate
   if(!msg){ S.rf[i.dataset.rf][k] = (k==="prevLo"||k==="prevHi") && raw==="" ? null : v; save(); }
   syncInputs(); });
 $("#rf-inputs").addEventListener("change",e=>{ const id=e.target.dataset.preset; if(!id) return;
@@ -1355,7 +1374,7 @@ function popLine(el, ids){
   const place=S.region.trim(), items=[], bDef=S.births===DEF.births;
   items.push({t:`Births ${nfInt.format(S.births)}: ${usesUN()?`UN projection, ${COUNTRY[S.country].name} ${BIRTHS.year}`:bDef?"example value":"your figure"}`, d:bDef, id:"in-births"});
   ids.forEach(id=>{ const st=S.rf[id], pu=presetUsed(id), R=DATA.riskFactors.find(r=>r.id===id);
-    items.push({t:`${rfShort(R)} ${fDef(st.prev)}%: ${sameAsDefault(id)?"US default":pu?`${PRESETS[id].source.split(",")[0]}, ${pu.label}`:"your figure"}${same(st.bias,1)?"":`, bias factor ${fDef(st.bias)}`}`, d:sameAsDefault(id), id:`rf-${id}-prev`}); });
+    items.push({t:`${rfShort(R)} ${fDef(st.prev)}%: ${isUSData(id)?"US birth certificates":sameAsDefault(id)?"US default":pu?`${PRESETS[id].source.split(",")[0]}, ${pu.label}`:"your figure"}${same(st.bias,1)?"":`, bias factor ${fDef(st.bias)}`}`, d:sameAsDefault(id)&&!isUSData(id), id:`rf-${id}-prev`}); });
   const used=DATA.outcomes.filter(o=>(USES[o.row]||[]).some(u=>ids.includes(u))), ch=used.filter(o=>!same(S.outcomes[o.row],DEF.outcomes[o.row])).length;
   items.push({t:`Outcome prevalence: ${ch===0?"all defaults":ch===used.length?"your figures":`${ch} of ${used.length} are your figures, the rest defaults`}`, d:ch<used.length, id:"out-filter"});
   const anyDef=items.some(i=>i.d), all=items.every(i=>i.d);
@@ -1630,7 +1649,7 @@ function buildReport(){
    <div class="rp-in">
      <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div>${usesUN()?`<div class="ci">live births, ${esc(COUNTRY[S.country].name)}, ${BIRTHS.year}: ${esc(BIRTHS.short)}</div>`:""}</div>
      <div><div class="k">${esc(rfn)} prevalence (adjusted)</div><div class="v">${(C.p*100).toFixed(1)}%${useR?` <span class="ci">(95% range ${Math.min(100,st.prevLo*st.bias).toFixed(1)}–${Math.min(100,st.prevHi*st.bias).toFixed(1)}%)</span>`:""}</div>
-       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(presetSource(R.id,o))}${PRESETS[R.id].flag?"; "+esc(PRESETS[R.id].flag):""}</div>`:sameAsDefault(R.id)?`<div class="ci">PEACE default (United States), not a local figure</div>`:"")(presetUsed(R.id))}</div>
+       <div class="ci">reported ${fDef(st.prev)}% × bias factor ${fDef(st.bias)}</div>${(o=>o?`<div class="ci">${esc(presetSource(R.id,o))}${PRESETS[R.id].flag?"; "+esc(PRESETS[R.id].flag):""}</div>`:sameAsDefault(R.id)?`<div class="ci">${isUSData(R.id)?"US birth certificates (PEACE default)":"PEACE default (United States), not a local figure"}</div>`:"")(presetUsed(R.id))}</div>
      <div><div class="k">Prevention scenario</div><div class="v">${red?`${red}% reduction in exposure`:"None"}</div>${red?`<div class="ci">prevalence ${(C.p*100).toFixed(1)}% → ${(C.p2*100).toFixed(1)}%</div>`:""}</div>
      <div><div class="k">Changed from PEACE defaults</div><div class="v">${edits.length?`${edits.length} value${edits.length===1?"":"s"}`:"None"}</div>${edits.length?`<div class="ci">${[S.births!==DEF.births?"births":"", nEditOut?`${nEditOut} outcome prevalence${nEditOut===1?"":"s"}`:"", orEdited.size?`${orEdited.size} odds ratio${orEdited.size===1?"":"s"} (flag f)`:"", edits.some(e=>e.id.startsWith("rf-"))?"exposure inputs":""].filter(Boolean).join(", ")}</div>`:""}</div>
    </div>
