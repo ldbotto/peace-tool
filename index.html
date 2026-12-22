@@ -223,6 +223,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 .xp-load{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
 .xp-load select{font:inherit;font-size:13px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:150px}
 select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)}
+.seg-link small{color:var(--muted);font-size:11px}
 .seg-sm button{padding:3px 10px;font-size:12.5px}
 .xp-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin-bottom:16px}
 .xp-card{font:inherit;text-align:left;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:10px 14px;cursor:pointer;box-shadow:var(--shadow)}
@@ -275,6 +276,12 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 .rp td.bar svg{display:block}
 .rp tr.ax td{border:0;padding:0 4px}
 .rp .prev{color:#a8561d}
+.rp-fa h2{font-size:10.5pt;color:#1f6f8b;margin:9px 0 3px}
+.rp-fa p{margin:4px 0} .rp-fa td{padding:3px 4px} .rp-fa td:first-child{max-width:none}
+.rp-fa tr.on td{background:#e3f0f4;font-weight:650} .rp-fa td.fbar{width:200px} .rp-fa td.fbar svg{display:block}
+.rp-main{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:8px 0} .rp-main div{border-left:3px solid #1f6f8b;padding-left:7px;color:#5d6670;font-size:8.4pt}
+.rp-main b{display:block;font-size:15pt;line-height:1.15;color:#1f6f8b} .rp-main b.prev{color:#a8561d}
+.rp-refs{margin-top:6px;font-size:7.4pt;color:#2c333a} .rp-refs ol{margin:2px 0 0;padding-left:16px;columns:2;column-gap:20px} .rp-refs li{break-inside:avoid;margin-bottom:1px}
 .rp-notes{margin-top:5px;font-size:7.9pt;color:#2c333a;columns:2;column-gap:16px}
 .rp-notes p{margin:0 0 3px;break-inside:avoid}
 .rp-notes b{color:#1d2329}
@@ -491,11 +498,12 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel no-print">
     <div class="toolbar">
       <span class="seg" id="rf-seg"></span>
+      <button class="btn seg-link" data-goto="folate" title="Opens the folic acid page, which uses a different method">Folic acid <small>preventive</small> &rarr;</button>
       <span class="spacer"></span>
       <button class="btn" data-share>Copy link</button>
       <button class="btn" id="btn-csv">Download results (CSV)</button>
       <button class="btn primary" id="btn-report" title="A one-page summary of the selected risk factor: inputs, results with uncertainty, flags, methods and citation">One-page report (print / PDF)</button>
-      <button class="btn" onclick="window.print()">Print all results</button>
+      <button class="btn" onclick="window.print()">Print all risk factor results</button>
     </div>
   </div>
   <div class="popline" id="popline"></div>
@@ -548,7 +556,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <!-- ============ FOLIC ACID ============ -->
 <section class="tab" id="tab-folate" role="tabpanel" aria-labelledby="tabbtn-folate" tabindex="-1" data-print="no">
   <div class="panel" style="border-left:4px solid var(--accent2)">
-    <h2 style="margin-bottom:4px">Folic acid and neural tube defects</h2>
+    <div class="toolbar" style="margin-bottom:4px"><h2 style="margin:0">Folic acid and neural tube defects</h2><span class="spacer"></span>
+      <button class="btn primary" id="btn-fa-report" title="A one-page summary: inputs, results, overlap with obesity and diabetes, methods, limits and sources">One-page report (print / PDF)</button></div>
     <p class="help" style="margin-top:0">This page estimates the neural tube defects preventable with folic acid. It uses no odds ratio or Levin&rsquo;s formula. It adapts the model of <b>folic acid-preventable spina bifida and anencephaly</b> (Kancherla and colleagues): with adequate folic acid intake, prevalence falls to a lowest achievable level, and cases above that level are preventable.</p>
     <p class="help">The published model sets this level at 5 per 10,000 births. PEACE adds the options of 6 and 8, because prevalence can remain above 5 after fortification.</p>
     <p class="help">The page covers <b>neural tube defects only</b>; trials found no clear effect of folic acid on other birth defects.</p>
@@ -3381,7 +3390,7 @@ function renderFolate(){
   $("#fa-kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${fC(C.cases)} <small>cases, ${faN(C.prev)} per 10,000</small></div></div>
     <div class="kpi"><div class="k">Folate-preventable</div><div class="v">${fP(C.frac)} <small>${fC(C.preventable)} cases</small></div></div>
-    <div class="kpi"><div class="k">Prevented in this scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases a year</small></div></div>
+    <div class="kpi"><div class="k">Prevented in this scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases</small></div></div>
     <div class="kpi"><div class="k">Prevalence after</div><div class="v">${faN(C.newPrev,1)} <small>per 10,000</small></div></div>
     ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm in step 1 that the prevalence includes stillbirths and terminations. If not, these estimates are too low.</span></div>`:""}
     ${C.gap===0?`<div class="kpi-foot small muted">No cases are prevented, because the scenario does not increase coverage (step 3).</div>`:""}`;
@@ -4124,6 +4133,9 @@ function buildReport(){
    ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
    <div class="rp-cite"><b>Cite as:</b> ${esc(cite)}</div>
   </div>`;
+  fitReport();
+}
+function fitReport(){
   // fit to one page: lay the report out at the narrower printable width (A4, 12 mm margins) and shrink it if it is
   // taller than the shorter printable height (US Letter, 11 mm margins)
   const rp=$("#report"), mm=96/25.4;
@@ -4132,6 +4144,60 @@ function buildReport(){
   rp.style.cssText = z<1 ? `zoom:${z.toFixed(3)}` : "";
 }
 $("#btn-report").onclick=()=>{ buildReport(); document.body.classList.add("print-report"); window.print(); };
+
+// ---------- one-page report: folic acid ----------
+function buildFaReport(){
+  const C=faCompute(), F=S.fa, dstr=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
+  const region=S.region.trim() || "Region not specified", nInvalid=INVALID.size+ORINV.size;
+  const own=F.prev!==null && isFinite(F.prev), isDef=!own && Math.abs(S.outcomes[FA_NTD_ROW]-DEF.outcomes[FA_NTD_ROW])<1e-9;
+  const floors=FA_FLOORS.concat(FA_FLOORS.includes(F.floor)?[]:[F.floor]).sort((a,b)=>a-b);
+  const rows=floors.map(f=>faCompute(f)), W=190;
+  const bar=c=>{ const w=v=>c.cases>0 ? W*v/c.cases : 0, a=w(c.prevented), b=w(c.preventable-c.prevented);
+    return `<svg width="${W}" height="11" viewBox="0 0 ${W} 11" aria-hidden="true"><rect width="${W}" height="11" fill="#d5dadf"/><rect width="${a+b}" height="11" fill="#1f6f8b"/><rect width="${a}" height="11" fill="#c26a2b"/></svg>`; };
+  const key=(c,t)=>`<span style="white-space:nowrap"><span style="display:inline-block;width:8px;height:8px;background:${c}"></span> ${t}</span>`;
+  const ov=faOverlap(), tot=C.frac+ov.reduce((a,x)=>a+x.paf,0);
+  const expo=n=>{ const r=DATA.riskFactors.find(x=>x.name.trim()===n); return r ? ` <span class="ci">(exposure prevalence ${(compute(r.id).p*100).toFixed(1)}%${sameAsDefault(r.id)?", PEACE default":""})</span>` : ""; };
+  const cite=($("#tab-about .quote")?.textContent||"").replace(/Accessed\s*date\.?/i, `Accessed ${dstr}.`);
+  const warn=t=>`<div class="rp-warn">⚠ ${t}</div>`;
+  $("#report").innerHTML=`<div class="rp rp-fa">
+   <div class="rp-head"><div><h1>PEACE · Folic acid and neural tube defects</h1><div class="sub">Neural tube defects preventable with folic acid · ${esc(region)}</div></div>
+     <div class="meta">Generated ${esc(dstr)}<br>ldbotto.github.io/peace-tool</div></div>
+   <div class="rp-in">
+     <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div>${usesUN()?`<div class="ci">live births, ${esc(COUNTRY[S.country].name)}, ${BIRTHS.year}: ${esc(BIRTHS.short)}</div>`:""}</div>
+     <div><div class="k">Neural tube defects</div><div class="v">${faN(C.prev)} per 10,000 births</div><div class="ci">${isDef?"PEACE default, not a local figure":"entered by the user"}</div></div>
+     <div><div class="k">Lowest achievable level</div><div class="v">${faN(C.floor)} per 10,000 births</div><div class="ci">prevalence expected when folate status is optimal</div></div>
+     <div><div class="k">Prevention scenario</div><div class="v">coverage ${faN(+F.cov0,1)}% → ${faN(+F.cov1,1)}%</div><div class="ci">women with a protective intake before conception${+F.cov1===100?"; 100% is a theoretical maximum":""}</div></div>
+   </div>
+   ${nInvalid?warn(`${nInvalid} input ${nInvalid===1?"entry is":"entries are"} not valid; these results use the last valid values.`):""}
+   ${F.total?"":warn("<b>Not confirmed that the prevalence includes stillbirths and terminations for fetal anomaly.</b> If it does not, these estimates are too low.")}
+   ${C.prev<=C.floor?warn("The prevalence is at or below the lowest achievable level, so no cases are counted as preventable."):C.gap===0?warn("No cases are prevented, because the scenario does not increase coverage."):""}
+   <div class="rp-main">
+     <div><b>${fC(C.cases)}</b>neural tube defects expected</div>
+     <div><b>${fC(C.preventable)}</b>folate-preventable (${fP(C.frac)})</div>
+     <div><b class="prev">${fC(C.prevented)}</b>prevented in this scenario</div>
+     <div><b>${faN(C.newPrev,1)}</b>per 10,000 births afterwards</div>
+   </div>
+   <h2>Estimates by lowest achievable level</h2>
+   <table><thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented in this scenario</th><th style="text-align:left">${key("#c26a2b","prevented")} &nbsp;${key("#1f6f8b","preventable, remaining")} &nbsp;${key("#d5dadf","not preventable")}</th></tr></thead><tbody>${
+     rows.map(c=>`<tr${c.floor===F.floor?' class="on"':""}><td>${faN(c.floor)} per 10,000${c.floor===F.floor?' <span class="ci">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td class="prev">${fC(c.prevented)}</td><td class="fbar">${bar(c)}</td></tr>`).join("")}</tbody></table>
+   <p>5 per 10,000 is the published model; 6 is based on red cell folate concentrations; 8 is a cautious value chosen by PEACE. No uncertainty interval is calculated; the range across these levels conveys part of the uncertainty and should be reported.</p>
+   ${ov.length?`<h2>Overlap with obesity and diabetes: do not add these together</h2>
+   <table><thead><tr><th>Explanation</th><th>Share of neural tube defects</th><th>Cases</th></tr></thead><tbody>
+     <tr><td>Folate-preventable</td><td>${fP(C.frac)}</td><td>${fC(C.preventable)}</td></tr>
+     ${ov.map(x=>`<tr><td>Attributable to ${esc(x.name.toLowerCase())}${expo(x.name)}</td><td>${fP(x.paf)}</td><td>${fC(x.att)}</td></tr>`).join("")}</tbody></table>
+   <p>A case can have more than one contributing cause, and each row is estimated separately from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows.${tot>1?` Here the sum would be ${fP(tot)}, which exceeds the total number of cases.`:""} The methods also differ (a threshold model for folic acid, odds ratios for the others), so the figures are not directly comparable.</p>`:""}
+   <div class="rp-notes">
+     <p><b>Method.</b> Threshold model adapted from Kancherla and colleagues (source 1). Preventable cases = (prevalence − lowest achievable level) × births / 10,000. Cases prevented = preventable cases × (coverage after − current coverage) / (100 − current coverage). The prevalence entered already reflects current coverage.</p>
+     <p><b>Scope.</b> Neural tube defects only: anencephaly, spina bifida and encephalocele. The published model does not include encephalocele.</p>
+     <p><b>Limits.</b> All cases above the lowest achievable level are attributed to folate status, which overestimates the preventable cases where other causes, such as anticonvulsants, obesity or diabetes, are common. Protection is assumed to be complete above about 150–200 µg of folic acid a day, with no dose–response below that intake. Case counts are rounded to 2 significant figures.</p>
+   </div>
+   <div class="rp-refs"><b>Sources</b><ol>${FA_REFS.map(([t,u])=>`<li>${t} ${esc(u.replace("https://doi.org/","doi:"))}</li>`).join("")}</ol></div>
+   ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
+   <div class="rp-cite"><b>Cite as:</b> ${esc(cite)}</div>
+  </div>`;
+  fitReport();
+}
+$("#btn-fa-report").onclick=()=>{ buildFaReport(); document.body.classList.add("print-report"); window.print(); };
 window.addEventListener("afterprint",()=>document.body.classList.remove("print-report"));
 
 // ---------- compare ----------
@@ -4447,14 +4513,16 @@ function renderAll(){
   updateFoot();
 }
 window.addEventListener("resize",()=>{ if($("#tab-results").classList.contains("active")) drawChart(compute(S.active)); });
-window.addEventListener("beforeprint",()=>{ if(document.body.classList.contains("print-report")) return; printW=700; renderResults(); renderCompare(); });
+window.addEventListener("beforeprint",()=>{ if(document.body.classList.contains("print-report")) return;
+  if($("#tab-folate").classList.contains("active")){ buildFaReport(); document.body.classList.add("print-report"); return; }
+  printW=700; renderResults(); renderCompare(); });
 window.addEventListener("afterprint",()=>{ if(!printW) return; printW=0; renderResults(); });
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); faBind(); renderAll();
 resetNotice(); openFromHash();   // a shared link takes the notice’s place; the notice returns on the next visit
 // test hook
-window.PEACE = {compute, faCompute, faOverlap, get state(){return S;}, DATA, buildReport, shareURL:()=>shareURL(S), orToRR};
+window.PEACE = {compute, faCompute, faOverlap, get state(){return S;}, DATA, buildReport, buildFaReport, shareURL:()=>shareURL(S), orToRR};
 })();
 </script>
 </body>
