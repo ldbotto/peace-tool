@@ -4,4 +4,4 @@ The script is in `narration.json`, one entry per sentence, and in large type for
 
 - **PEACE** is said like the word "peace".
 - **ldbotto.github.io/peace-tool:** "L-D-Botto dot github dot I-O slash peace dash tool".
-- For a recording: a quiet room, WAV if possible, about 2 seconds of silence between sentences. The scenes adjust to the length of each sentence (see `README.md`).
+- For a recording: a quiet room, WAV if possible, about 3 seconds of silence between numbered items. The scenes adjust to the length of each sentence (see `README.md`).

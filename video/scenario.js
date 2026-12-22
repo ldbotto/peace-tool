@@ -1,9 +1,9 @@
 // Runs inside the PEACE page: overlays (captions, pointer, highlights, cards) and the walkthrough itself.
 // record.R injects it with window.__say = {id: {cap, dur}} from narration.json and the narration audio, and records the screen.
 (()=>{ if (window.__ov) return;
-  const css = document.createElement('style'); css.textContent = `*{scrollbar-width:none!important} #intro-video,#intro-link{display:none!important} .rp-in .ci{white-space:normal!important}
+  const css = document.createElement('style'); css.textContent = `*{scrollbar-width:none!important} #intro-video,#intro-link,.rp-link{display:none!important} #share-bar input{filter:blur(4px)} #rng-smoking{visibility:hidden} #ov-card .sm{display:block!important} .rp-in .ci{white-space:normal!important}
   #ov-cap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);max-width:1560px;width:max-content;background:rgba(18,28,36,.92);color:#fff;
-    font:500 31px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px 38px;border-radius:16px;z-index:2147483000;
+    font:500 31px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px 38px;border-radius:16px;z-index:2147483640;
     box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .45s;text-align:center;pointer-events:none}
   #ov-cap b{color:#9fd6ea;font-weight:700} #ov-cap.on{opacity:1}
   #ov-step{position:fixed;right:36px;top:30px;background:#1f6f8b;color:#fff;font:700 22px system-ui,sans-serif;padding:10px 22px;border-radius:30px;z-index:2147483000;opacity:0;transition:opacity .4s;pointer-events:none}
@@ -61,15 +61,23 @@
   // start page
   await say('what'); await say('how'); await quiet('Step 1 · Your population');
   // inputs
+  const type = async (s, v) => { await moveTo(s); ov.click(); const e = $(s); e.focus({ preventScroll: true }); e.value = ''; for (const c of v) { e.value += c; await wait(75); } e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); e.blur(); await wait(250); };
+  // a) your own data, with an example
   await tab('inputs'); await scrollY_('#in-country', 330);
-  await say('country', 600); await pick('#in-country', 'KEN'); await wait(900); await pick('#in-country', 'BRA'); await wait(900); await pick('#in-country', 'ITA');
+  await say('own', 1700); await type('#in-region', 'Example province'); await type('#in-births', '40,000'); await done();
+  await scrollY_('.rf-table', 190); await say('survey', 1500); ov.hl('#rf-inputs tr.rf-vals', 6); await type('#rf-smoking-prev', '12'); await type('#rf-smoking-prevLo', '10'); await type('#rf-smoking-prevHi', '14'); await done(); ov.hl('');
+  await scrollY_('.out-tools', 330); await say('registry', 300);
+  { const g = $('#out-inputs button').getBoundingClientRect(); ov.cur(g.left + 40, g.top + 14); await wait(780); ov.click(); $('#out-inputs button').click(); await wait(500); }
+  const sb = '#' + [...document.querySelectorAll('#out-inputs input')].find(e => /^Spina bifida/.test(e.getAttribute('aria-label'))).id;
+  await type(sb, '6'); ov.hl(sb, 8); await done(); ov.hl('');
+  await say('paste', 200); ov.hl('#btn-paste', 8); await moveTo('#btn-paste'); await quiet();
+  // b) no local data: start again from the country list
+  ov.card('<div class="q" style="margin:0">No local data?</div><div class="sub" style="margin-top:18px">Choose your country</div>'); await wait(900);
+  window.confirm = () => true; $('#btn-reset').click(); scrollTo(0, 0); await wait(300); scrollTo(0, rect('#in-country').top + scrollY - 330); await wait(900); ov.card(''); await wait(700);
+  await say('country', 1500); await pick('#in-country', 'KEN'); await wait(900); await pick('#in-country', 'BRA'); await wait(900); await pick('#in-country', 'ITA');
   await done(); ov.hl('#in-births', 8); await say('births'); await done(); ov.hl('');
-  await scrollY_('.rf-table', 190); ov.hl('#rf-inputs tr:nth-child(2)', 6); park(); await say('fill'); await done(); ov.hl(''); await centre('#preset-obesity'); ov.hl('#preset-obesity', 8); await say('who'); await done(); ov.hl('');
-  await say('diabetes', 900); await centre('#preset-diabetes'); await pick('#preset-diabetes', '1'); ov.hl('#preset-diabetes', 8); await done(); ov.hl('');
-  await scrollY_('#in-region', 260); ov.hl('#in-region', 8); await say('own'); await done(); ov.hl('');
-  await scrollY_('.out-tools', 330); await say('outcomes', 600);
-  { const g = $('#out-inputs button'); if (g) { ov.cur(g.getBoundingClientRect().left + 40, g.getBoundingClientRect().top + 14); await wait(780); ov.click(); g.click(); await wait(1500); } }
-  ov.hl('#btn-paste', 8); await moveTo('#btn-paste'); await quiet('Step 2 · Results');
+  await scrollY_('.rf-table', 190); ov.hl('#rf-inputs tr.rf-vals', 6); park(); await say('fill'); await done(); ov.hl(''); await centre('#preset-obesity'); ov.hl('#preset-obesity', 8); await say('who'); await done(); ov.hl('');
+  await say('diabetes', 900); await centre('#preset-diabetes'); await pick('#preset-diabetes', '1'); ov.hl('#preset-diabetes', 8); await quiet('Step 2 · Results');
   // results
   await tab('results'); await wait(300); ov.hl('#popline', 6); await say('whose'); await done(); ov.hl('#headline', 6); await say('main'); await done(); ov.hl('');
   park(); await scrollY_('#chart-title', 150); await say('chart'); await done();
@@ -91,7 +99,7 @@
   // share and report
   await tab('results'); await click('#rf-seg button[data-rf=smoking]'); await say('share', 100); await click('#tab-results [data-share]'); await wait(250); ov.hl('#share-bar', 4); await done(400); ov.hl('');
   $('#share-bar [data-close]').click(); await wait(250); await say('report', 100); await moveTo('#btn-report'); ov.click(); await wait(350); ov.step(''); ov.cur(1980, 1140);
-  PEACE.buildReport(); document.body.classList.add('print-report'); document.body.style.zoom = '1.35';
+  PEACE.buildReport(); { const w = document.createTreeWalker($('#report'), 4); while (w.nextNode()) w.currentNode.data = w.currentNode.data.replace(/ ?Available at: \S+/, '').replace(/^\s*ldbotto\.github\.io\S*\s*$/, ''); } document.body.classList.add('print-report'); document.body.style.zoom = '1.35';
   const z = +$('#report').style.zoom || 1, mm = v => (v / z).toFixed(1) + 'mm';   // buildReport shrinks long reports to one page
   const css = document.createElement('style'); css.textContent = '@media print{html,body.print-report{background:#d9dee3!important} body.print-report #report{background:#fff;width:' + mm(186) + ';box-sizing:content-box;min-height:' + mm(275) + ';margin:14px auto;padding:' + mm(11) + ' ' + mm(12) + ';box-shadow:0 6px 30px rgba(0,0,0,.25)}}'; document.head.appendChild(css);
   scrollTo(0, 0); window.__peaceRec('print'); await wait(2600); scrollTo({ top: 620, behavior: 'smooth' }); await done(1500); ov.cap(''); await wait(400);
@@ -101,9 +109,10 @@
   await wait(1300); window.__peaceRec('screen'); document.body.classList.remove('print-report'); document.body.style.zoom = '1.5'; css.remove();
   const ph = $('#ov-ph').contentWindow, pd = ph.document; pd.documentElement.style.scrollbarWidth = 'none'; await say('phone', 500);
   pd.querySelector('#tabbtn-results').click(); ph.scrollTo(0, 0); await wait(1500); ph.scrollTo({ top: pd.querySelector('#chart-title').getBoundingClientRect().top + ph.scrollY - 60, behavior: 'smooth' }); await done(1500); ov.cap('');
-  // close
-  ov.card(''); await wait(80); ov.card(`<h1>PEACE</h1><div class="sub">Free to use in any browser</div><div class="url">ldbotto.github.io/peace-tool</div>
-    <div class="sm">Botto LD, Mastroiacovo P. PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere [web application].<br>International Center on Birth Defects (ICBD), ICBDSR; 2027.</div>`);
-  await wait(300); await say('close'); ov.cap(''); await done(1800);
+  // close: no web address, because it may change
+  ov.card(''); await wait(80); ov.card(`<h1>PEACE</h1><div class="q" style="margin-top:14px">Published evidence and local data, in one free tool</div>
+    <div class="sub" style="margin-top:26px;line-height:1.6">Attributable and avoidable cases, in numbers and charts<br>What-if scenarios for prevention<br>Transparent sources, methods and uncertainty</div>
+    <div class="url">We welcome your feedback</div><div class="sm" style="margin:18px 0 90px">Contact details: About &amp; FAQ page</div>`);
+  await wait(300); await say('bring'); await say('useful'); await say('transparent'); await say('feedback'); await done(2200);
   window.__peaceRec(JSON.stringify({ end: Date.now() / 1000, log: LOG, errors: window.__errs || [] }));
 })().catch(e => window.__peaceRec(JSON.stringify({ failed: String(e && e.stack || e) })));
