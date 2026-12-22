@@ -204,9 +204,9 @@ footer{color:var(--muted);font-size:12px;text-align:center;padding:20px}
 /* explorer */
 .xp-lead{font-size:15px;line-height:1.55;max-width:900px;margin:0 0 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{font:inherit;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:5px 13px;background:var(--panel);color:var(--ink);cursor:pointer}
-.chip:hover{border-color:var(--accent);color:var(--accent)}
-.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--accent);border-radius:999px;padding:5px 13px;background:var(--accent-soft);color:var(--accent);cursor:pointer}
+.chip:hover{box-shadow:0 0 0 1px var(--accent)}
+.chip[aria-pressed="true"]{background:var(--btn-bg);border-color:var(--btn-bg);color:#fff}
 .explain{border-left:4px solid var(--accent2);background:var(--soft);padding:8px 12px;border-radius:0 6px 6px 0;margin-top:12px;line-height:1.5}
 .explain:empty{display:none}
 .xp-grid{display:grid;grid-template-columns:minmax(280px,350px) 1fr;gap:16px;align-items:start}
