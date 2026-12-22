@@ -1,0 +1,56 @@
+<!DOCTYPE html><meta charset="utf-8"><title>PEACE video encoder</title>
+<script>
+// Used by encode.R: joins the recorded frames and the narration, encodes H.264 + AAC with the browser and writes MP4 files.
+const FPS=30, SR=48000, cat=a=>{ const n=a.reduce((s,x)=>s+x.length,0), o=new Uint8Array(n); let p=0; for(const x of a){ o.set(x,p); p+=x.length; } return o; };
+const u8=(...v)=>new Uint8Array(v), u16=v=>u8(v>>8&255,v&255), u32=v=>u8(v>>>24,v>>16&255,v>>8&255,v&255), str=s=>new TextEncoder().encode(s), zero=n=>new Uint8Array(n);
+const box=(t,...a)=>{ const b=cat(a); return cat([u32(b.length+8),str(t),b]); }, full=(t,f,...a)=>box(t,u32(f),...a);
+const MATRIX=cat([0x10000,0,0,0,0x10000,0,0,0,0x40000000].map(u32)), tab=a=>{ const o=new Uint8Array(a.length*4), d=new DataView(o.buffer); a.forEach((v,i)=>d.setUint32(i*4,v)); return o; };
+function track(T,id,offs){   // T: {video,w,h,ts,delta,samples:[{size,key}],entry}
+  const n=T.samples.length, D=T.samples.map(s=>(s.n||1)*T.delta), dur=D.reduce((a,b)=>a+b,0), runs=D.reduce((a,d)=>{ const l=a[a.length-1]; if(l&&l[1]===d) l[0]++; else a.push([1,d]); return a; },[]), ms=Math.round(dur/T.ts*1000);
+  const tk=full('tkhd',3,u32(0),u32(0),u32(id),u32(0),u32(ms),zero(8),u16(0),u16(0),u16(T.video?0:0x100),u16(0),MATRIX,u32((T.w||0)*65536),u32((T.h||0)*65536));
+  const stbl=box('stbl',full('stsd',0,u32(1),T.entry),full('stts',0,u32(runs.length),tab(runs.flat())),
+    ...(T.video?[(k=>full('stss',0,u32(k.length),tab(k)))(T.samples.flatMap((s,i)=>s.key?[i+1]:[]))]:[]),
+    full('stsc',0,u32(1),u32(1),u32(1),u32(1)),full('stsz',0,u32(0),u32(n),tab(T.samples.map(s=>s.size))),full('stco',0,u32(n),tab(offs)));
+  return box('trak',tk,box('mdia',full('mdhd',0,u32(0),u32(0),u32(T.ts),u32(dur),u16(0x55c4),u16(0)),full('hdlr',0,u32(0),str(T.video?'vide':'soun'),zero(12),str('PEACE\0')),
+    box('minf',T.video?full('vmhd',1,zero(8)):full('smhd',0,zero(4)),box('dinf',full('dref',0,u32(1),full('url ',1))),stbl))); }
+function mp4(V,A,vd,ad){
+  // interleave by time; one sample per chunk
+  const order=[]; let i=0,j=0; const at=[]; let q0=0; for(const s of V.samples){ at.push(q0*V.delta/V.ts); q0+=s.n; } while(i<vd.length||j<ad.length){ if(j>=ad.length||(i<vd.length&&at[i]<=j*A.delta/A.ts)) order.push([0,i++]); else order.push([1,j++]); }
+  const ftyp=box('ftyp',str('isom'),u32(512),str('isomiso2avc1mp41')), offs=[new Array(vd.length),new Array(ad.length)];
+  const moov=()=>box('moov',full('mvhd',0,u32(0),u32(0),u32(1000),u32(Math.round(Math.max(q0*V.delta/V.ts,ad.length*A.delta/A.ts)*1000)),u32(0x10000),u16(0x100),zero(10),MATRIX,zero(24),u32(3)),track(V,1,offs[0]),track(A,2,offs[1]));
+  offs[0].fill(0); offs[1].fill(0); let p=ftyp.length+moov().length+8; const body=[];
+  for(const [t,k] of order){ const d=(t?ad:vd)[k]; offs[t][k]=p; p+=d.length; body.push(d); }
+  const b=cat(body); return new Blob([ftyp,moov(),u32(b.length+8),str('mdat'),b],{type:'video/mp4'}); }
+async function narration(T){
+  const n=Math.ceil(T.end*SR), ctx=new OfflineAudioContext(1,n,SR), used=new Set(T.audio.map(a=>a.id)), buf={};
+  for(const id of used) buf[id]=await ctx.decodeAudioData(await (await fetch('voice/'+id+'.wav')).arrayBuffer());
+  for(const a of T.audio){ const s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[a.id]; s.connect(g).connect(ctx.destination);
+    g.gain.setValueAtTime(0,a.at); g.gain.linearRampToValueAtTime(1,a.at+.02); g.gain.setValueAtTime(1,a.at+a.dur-.03); g.gain.linearRampToValueAtTime(0,a.at+a.dur); s.start(a.at,a.t0,a.dur); }
+  const x=(await ctx.startRendering()).getChannelData(0); let e=0,c=0; for(const v of x) if(Math.abs(v)>.01){ e+=v*v; c++; }
+  const g=Math.pow(10,-16/20)/Math.sqrt(e/c); let peak=0; for(let i=0;i<n;i++){ let v=x[i]*g, a=Math.abs(v); if(a>.6) v=Math.sign(v)*(.6+.24*Math.tanh((a-.6)/.24)); x[i]=v; peak=Math.max(peak,Math.abs(v)); }
+  return {x,peak,gain:g}; }
+const check=async e=>{ while(e.encodeQueueSize>8) await new Promise(r=>setTimeout(r,2)); };
+async function run(){
+  const T=await (await fetch('timeline.json')).json(), N=Math.floor(T.end*FPS), S=[[1920,1080,2.2e6,'avc1.640028'],[1280,720,1.2e6,'avc1.64001f']], err=[], info={};
+  const au=await narration(T), ad=[]; let ac; info.peak=au.peak; info.gain=au.gain;
+  const ae=new AudioEncoder({output:(c,m)=>{ const d=new Uint8Array(c.byteLength); c.copyTo(d); ad.push(d); if(m&&m.decoderConfig&&m.decoderConfig.description&&!ac){ const q=m.decoderConfig.description; ac=new Uint8Array(q.buffer||q).slice(); } },error:e=>err.push('audio '+e)});
+  ae.configure({codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:1,bitrate:96000});
+  for(let i=0;i<au.x.length;i+=4800){ const d=au.x.slice(i,i+4800), f=new AudioData({format:'f32-planar',sampleRate:SR,numberOfFrames:d.length,numberOfChannels:1,timestamp:Math.round(i/SR*1e6),data:d}); ae.encode(f); f.close(); await check(ae); }
+  await ae.flush(); if(!ac) ac=u8(0x11,0x88);
+  const V=S.map(([w,h,br,codec])=>{ const o={w,h,data:[],samples:[],last:-1}; o.enc=new VideoEncoder({output:(c,m)=>{ const d=new Uint8Array(c.byteLength); c.copyTo(d); if(c.timestamp<=o.last) err.push('order'); o.last=c.timestamp; o.data.push(d); o.samples.push({size:d.length,key:c.type==='key',f:Math.round(c.timestamp*FPS/1e6)});
+      if(m&&m.decoderConfig&&m.decoderConfig.description&&!o.avcC){ const q=m.decoderConfig.description; o.avcC=new Uint8Array(q.buffer||q).slice(); } },error:e=>err.push('video '+e)});
+    o.enc.configure({codec,width:w,height:h,bitrate:br,framerate:FPS,bitrateMode:'variable',latencyMode:'quality',avc:{format:'avc'}}); return o; });
+  let k=-1, bm=null, still=0; const bmp=async i=>createImageBitmap(await (await fetch('frames/f'+String(i).padStart(5,'0')+'.jpg')).blob());
+  const cv=S.map(([w,h])=>{ const c=new OffscreenCanvas(w,h), x=c.getContext('2d',{alpha:false}); x.imageSmoothingQuality='high'; return [c,x]; });
+  for(let n=0;n<N;n++){ const t=n/FPS; let q=Math.max(k,0); while(q+1<T.frames.length&&T.frames[q+1]<=t) q++;
+    still++; if(q!==k){ still=0; k=q; if(bm) bm.close(); bm=await bmp(k); cv.forEach(([c,x])=>x.drawImage(bm,0,0,c.width,c.height)); }
+    // a still picture is encoded a few times, so that it becomes sharp, and then simply held
+    if(still<5||n%300===0||n===N-1) for(let i=0;i<2;i++){ const f=new VideoFrame(cv[i][0],{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)}); V[i].enc.encode(f,{keyFrame:n%300===0}); f.close(); await check(V[i].enc); }
+    if(n===Math.round(3*FPS)){ const c=new OffscreenCanvas(1280,720); c.getContext('2d').drawImage(bm,0,0,1280,720); await fetch('/save/peace_intro_poster.jpg',{method:'POST',body:await c.convertToBlob({type:'image/jpeg',quality:.85})}); }
+    if(n%300===0) document.title=n+'/'+N; }
+  const esd=cat([u8(3,23+ac.length),u16(2),u8(0),u8(4,15+ac.length,0x40,0x15,0,0,0),u32(96000),u32(96000),u8(5,ac.length),ac,u8(6,1,2)]);
+  const A={ts:SR,delta:1024,samples:ad.map(d=>({size:d.length})),entry:box('mp4a',zero(6),u16(1),zero(8),u16(1),u16(16),zero(4),u32(SR*65536),full('esds',0,esd))};
+  for(const o of V){ await o.enc.flush(); o.samples.forEach((s,i)=>s.n=(i+1<o.samples.length?o.samples[i+1].f:N)-s.f); const E=box('avc1',zero(6),u16(1),zero(16),u16(o.w),u16(o.h),u32(0x480000),u32(0x480000),u32(0),u16(1),zero(32),u16(24),u16(0xffff),box('avcC',o.avcC),box('colr',str('nclx'),u16(1),u16(1),u16(1),u8(0)));
+    const f=mp4({video:true,w:o.w,h:o.h,ts:15360,delta:512,samples:o.samples,entry:E},A,o.data,ad); info[o.h]=[o.data.length,f.size]; await fetch('/save/peace_intro_'+o.h+'.mp4',{method:'POST',body:f}); }
+  return JSON.stringify({frames:N,info,err}); }
+</script>

@@ -1,92 +1,108 @@
 1
-00:00:10,807 --> 00:00:16,014
-PEACE is a free web tool for public health programmes, researchers and birth defect registries. It runs in the browser: nothing to install.
+00:00:00,848 --> 00:00:06,583
+PEACE: Population Estimates of Attributable Fraction for Congenital Conditions Everywhere.
 
 2
-00:00:16,014 --> 00:00:20,620
-It combines published relative risks with your local data on births, outcomes and exposures.
+00:00:08,301 --> 00:00:18,771
+PEACE is a free web tool. It estimates how many adverse pregnancy outcomes in a population are attributable to smoking, diabetes and obesity, and how many could be avoided.
 
 3
-00:00:22,340 --> 00:00:30,782
-Start by describing your population: a name and the number of births.
+00:00:18,881 --> 00:00:23,436
+It combines published relative risks with figures for your own country or area.
 
 4
-00:00:30,782 --> 00:00:39,533
-Enter how common each risk factor is among pregnant women. The defaults are illustrative values from the literature; ⓘ shows each source.
+00:00:26,145 --> 00:00:32,295
+Start by choosing your country. The list covers 237 countries and areas.
 
 5
-00:00:39,533 --> 00:00:45,138
-Then enter how often each outcome occurs, per 10,000 births. Values can be pasted from a spreadsheet or uploaded as a CSV file.
+00:00:32,397 --> 00:00:36,981
+PEACE fills in the births projected for 2026 by the United Nations.
 
 6
-00:00:45,138 --> 00:00:51,903
-Out-of-range values are flagged as you type. Inputs are saved in your browser, and can be saved to a file.
+00:00:37,939 --> 00:00:44,649
+Where published estimates exist, it also fills in smoking during pregnancy and obesity, each with its range.
 
 7
-00:00:54,064 --> 00:00:59,178
-Results are shown for one risk factor at a time, here smoking in pregnancy.
+00:00:45,618 --> 00:00:52,581
+The obesity figures come from the World Health Organization. They cover all adult women, not only pregnant women.
 
 8
-00:00:59,178 --> 00:01:06,107
-For each outcome: the attributable fraction, the share of cases attributable to the risk factor, with a 95% uncertainty interval.
+00:00:52,689 --> 00:00:57,974
+For diabetes before pregnancy, you can choose a regional estimate, such as Europe.
 
 9
-00:01:06,107 --> 00:01:15,193
-Switch to the number of cases attributable to the risk factor in your population.
+00:00:58,939 --> 00:01:07,045
+You can change any value, and local figures are best. For a state, province or city, enter your own name and births.
 
 10
-00:01:15,193 --> 00:01:19,334
-Choose another risk factor: pre-gestational diabetes,
+00:01:08,015 --> 00:01:16,871
+Then enter how often each outcome occurs per 10,000 births, or paste values from a spreadsheet. Otherwise, PEACE uses its defaults.
 
 11
-00:01:19,334 --> 00:01:23,253
-or obesity before pregnancy.
+00:01:19,084 --> 00:01:25,889
+The results first show the figures behind them. Values in amber are defaults, not figures for your country.
 
 12
-00:01:24,362 --> 00:01:32,405
-What if an intervention reduced exposure? Move the slider to set a reduction.
+00:01:26,000 --> 00:01:34,379
+Next comes the main result in one sentence: here, an estimated 82 heart defects attributable to smoking, with the uncertainty interval.
 
 13
-00:01:32,405 --> 00:01:38,441
-The orange figures show the cases that could be avoided if exposure fell by 30%.
+00:01:35,349 --> 00:01:41,511
+The chart shows the attributable fraction for each outcome: the share of cases attributable to the risk factor.
 
 14
-00:01:38,441 --> 00:01:43,247
-This is a best case: it assumes women who stop being exposed have the risk of women never exposed.
+00:01:41,616 --> 00:01:45,304
+Switch to the number of cases, or to another risk factor.
 
 15
-00:01:45,322 --> 00:01:50,326
-Compare smoking, diabetes and obesity side by side, outcome by outcome.
+00:01:50,669 --> 00:01:57,789
+For common outcomes, PEACE converts odds ratios to relative risks, because odds ratios would overstate the effect.
 
 16
-00:01:54,171 --> 00:02:00,360
-Explore the formulas is a sandbox: four standard formulas for the attributable fraction, side by side.
+00:02:00,300 --> 00:02:05,474
+What if fewer women smoked? Choose a reduction, here 25%.
 
 17
-00:02:00,360 --> 00:02:06,788
-Move the sliders and watch how the fraction responds to how common the exposure is and how strong the association.
+00:02:06,446 --> 00:02:09,568
+The orange figures show the cases that could be avoided.
 
 18
-00:02:06,788 --> 00:02:12,394
-Worked examples show one idea at a time, such as why an odds ratio overstates the effect when the outcome is common.
+00:02:09,670 --> 00:02:16,094
+This is a best case. It assumes that women who stop smoking have the same risk as women who never smoked.
 
 19
-00:02:14,522 --> 00:02:22,260
-Every odds ratio shows its source. You can replace any value with better local evidence.
+00:02:18,846 --> 00:02:27,279
+Compare the three risk factors side by side. A dot means that PEACE has no odds ratio for that pair, not that there is no association.
 
 20
-00:02:22,260 --> 00:02:29,088
-Values corrected or added since the original workbook are marked, with the reason.
+00:02:28,098 --> 00:02:32,905
+Do not add the columns together, because many women have more than one risk factor.
 
 21
-00:02:29,088 --> 00:02:34,493
-The estimates assume causal effects and transferable relative risks. Interpreting the estimates explains the limits.
+00:02:34,770 --> 00:02:41,672
+To see how the calculations work, use the formula page. Move the sliders, or open a worked example.
 
 22
-00:02:39,749 --> 00:02:45,571
-Share your exact inputs with a link: it opens PEACE with the same values.
+00:02:45,181 --> 00:02:52,867
+Every odds ratio shows its source. Corrected and added values are marked, and you can replace any value with better evidence.
 
 23
-00:02:45,571 --> 00:02:53,432
-Or create a one-page report with inputs, results, uncertainty, methods and citation, to print or save as PDF.
+00:02:54,731 --> 00:03:02,608
+These are estimates, not counts. They assume that the risk factor causes the outcome. This page explains the limits.
+
+24
+00:03:05,630 --> 00:03:09,599
+Share your inputs with a link that opens PEACE with the same values.
+
+25
+00:03:10,352 --> 00:03:14,818
+Or create a one-page report with the results, methods and citation.
+
+26
+00:03:18,139 --> 00:03:20,309
+PEACE also works on phones.
+
+27
+00:03:22,300 --> 00:03:29,344
+PEACE is free to use, at ldbotto.github.io/peace-tool.
 
