@@ -131,7 +131,7 @@ td .help{margin:2px 0 0}
 td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
-/* phone menu: four main pages, the rest behind "More" */
+/* phone menu: five main pages, the rest behind "More" */
 @media (max-width:600px){
   .lg{display:none} .sm{display:inline}
   .nav-wrap{position:relative} nav#tabs{gap:0;margin-top:6px;padding-right:62px} nav#tabs button{padding:8px 7px;font-size:13px}
@@ -306,8 +306,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <button role="tab" data-tab="welcome" id="tabbtn-welcome" aria-controls="tab-welcome" aria-selected="true" tabindex="0"><span class="lg">Start here</span><span class="sm">Start</span></button>
     <button role="tab" data-tab="inputs" id="tabbtn-inputs" aria-controls="tab-inputs" aria-selected="false" tabindex="-1"><span class="lg">1 · Population inputs</span><span class="sm">1 · Inputs</span></button>
     <button role="tab" data-tab="results" id="tabbtn-results" aria-controls="tab-results" aria-selected="false" tabindex="-1"><span class="lg">2 · Results by risk factor</span><span class="sm">2 · Results</span></button>
+    <button role="tab" data-tab="folate" id="tabbtn-folate" aria-controls="tab-folate" aria-selected="false" tabindex="-1"><span class="lg">Folic acid &amp; NTDs</span><span class="sm">Folic acid</span></button>
     <button role="tab" data-tab="compare" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1"><span class="lg">Compare risk factors</span><span class="sm">Compare</span></button>
-    <button role="tab" class="extra" data-tab="folate" id="tabbtn-folate" aria-controls="tab-folate" aria-selected="false" tabindex="-1"><span class="lg">Folic acid &amp; NTDs</span><span class="sm">Folic acid</span></button>
     <button role="tab" class="extra" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1"><span class="lg">Explore the formulas</span><span class="sm">Formulas</span></button>
     <button role="tab" class="extra" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1"><span class="lg">Odds ratios &amp; sources</span><span class="sm">Odds ratios</span></button>
     <button role="tab" class="extra" data-tab="limits" id="tabbtn-limits" aria-controls="tab-limits" aria-selected="false" tabindex="-1"><span class="lg">Interpreting the estimates</span><span class="sm">Interpreting</span></button>
@@ -611,7 +611,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       </div>
       <div class="panel" id="fa-overlap-panel">
         <h2>Overlap with obesity and diabetes</h2>
-        <p class="help">PEACE already estimates neural tube defects attributable to obesity and diabetes before pregnancy. Those cases are <b>not separate</b> from the folate-preventable ones: they are competing explanations for the same births.</p>
+        <p class="help">PEACE already estimates neural tube defects attributable to obesity and diabetes before pregnancy. Those cases are <b>not separate</b> from the folate-preventable ones: the same case can be counted in both.</p>
         <div id="fa-overlap"></div>
       </div>
       <div class="panel">
@@ -1155,9 +1155,9 @@ function renderFolate(){
       ${ov.map(x=>`<tr><td>${esc(x.name)} <span class="muted">(results tab)</span></td><td>${fP(x.paf)}</td><td>${fC(x.att)}</td></tr>`).join("")}
       <tr style="border-top:2px solid var(--line)"><td><b>Added together</b></td><td><b style="${tot>1?"color:var(--accent2)":""}">${fP(tot)}</b></td><td class="muted">&mdash;</td></tr>
     </tbody></table></div>
-    <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Never add these together, and never present one without the others.</b> ${tot>1?`They already come to ${fP(tot)} &mdash; more than every case there is, which shows the overlap plainly. `:``}Each row is a separate estimate of the same births, not a share of a divided whole.</span></p>
+    <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Do not add these together.</b> A neural tube defect can have more than one contributing cause, and each row is estimated on its own, from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows, so adding them would count it twice.${tot>1?` Here the rows add up to ${fP(tot)}, more than all the cases there are.`:``}</span></p>
     <ul class="small muted" style="margin:10px 0 0;padding-left:18px;line-height:1.6">
-      <li>Women with obesity or diabetes before pregnancy may also have lower folate status, so the same birth can appear in more than one row.</li>
+      <li>Women with obesity or diabetes before pregnancy may also have lower folate status, which makes this double counting more likely.</li>
       <li>Neural tube defects linked to obesity may respond less well to the usual dose of folic acid. If so, part of what this page treats as an unavoidable floor may itself be attributable to obesity and diabetes.</li>
       <li>The two methods are not comparable. The rows from the results tab use an odds ratio and Levin&rsquo;s formula; this page uses a threshold model with no odds ratio. Set side by side they look alike, but they answer different questions and carry different uncertainty.</li>
       <li>A single figure for how much of the overlap is shared cannot be worked out from these inputs. It would need data on folate status within each exposure group, which PEACE does not hold.</li>
