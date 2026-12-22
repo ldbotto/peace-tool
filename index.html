@@ -3066,6 +3066,9 @@ const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
 const esc = s => String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const STORE = "peace-app-state-v1";
+// Inputs saved in the browser before RESET_ID are set aside once, so returning users start from the current defaults and can restore them.
+// Change RESET_ID only when an update should reset everyone again.
+const RESET_ID = "2026-12-21", RESET_KEY = "peace-app-reset", OLD_STORE = "peace-app-state-previous";
 
 // ---------- defaults ----------
 const outName = {}; DATA.outcomes.forEach(o=>outName[o.row]=o.name.replace(/\s+$/,""));
@@ -3094,6 +3097,8 @@ const DEF = defaults();
 let S = load() || defaults();
 
 function load(){
+  try{ if (localStorage.getItem(RESET_KEY)!==RESET_ID){ const old=localStorage.getItem(STORE);
+    if (old){ localStorage.setItem(OLD_STORE, old); localStorage.removeItem(STORE); } localStorage.setItem(RESET_KEY, RESET_ID); } }catch(e){}
   try{ const j = JSON.parse(localStorage.getItem(STORE)); return j ? merge(j) : null; }catch(e){ return null; }
 }
 function merge(j){ // tolerate old / partial files
@@ -3831,6 +3836,17 @@ document.addEventListener("click",async e=>{ if(!e.target.closest("[data-share]"
   shareBar(`<span><b>${copied?"Link copied.":"Copy this link:"}</b> It opens PEACE with these inputs (notes are not included).</span><input type="text" readonly aria-label="Link to these inputs" value="${esc(url)}"> <button class="btn tiny" data-close>Close</button>`);
   const f=$("#share-bar input"); f.focus(); f.select(); });
 addEventListener("hashchange", openFromHash);
+// after an update that reset the inputs: say so on each visit until the user restores the earlier inputs or declines
+function resetNotice(){
+  let old=null; const drop=()=>{ try{ localStorage.removeItem(OLD_STORE); }catch(e){} };
+  try{ const j=JSON.parse(localStorage.getItem(OLD_STORE)); old=j && merge(j); }catch(e){} if(!old) return;
+  const now=S; S=old; const n=editList().length; S=now;
+  if (!n && !old.region.trim() && !old.notes.trim()){ drop(); return; }   // nothing of the user's to restore
+  shareBar(`<span><b>PEACE has been updated, and all inputs were reset to the current defaults.</b> Your earlier inputs${old.region.trim()?` (${esc(old.region.trim())})`:""} are still in this browser.</span>
+    <button class="btn tiny primary" data-restore>Restore my earlier inputs</button> <button class="btn tiny" data-fresh>Discard them</button>`);
+  $("#share-bar [data-restore]").onclick=()=>{ applyShared(old); drop(); shareBar(`<span>Your earlier inputs are restored. To use the published smoking and obesity figures for a country, choose it again in the country list.</span> <button class="btn tiny" data-close>Close</button>`); };
+  $("#share-bar [data-fresh]").onclick=()=>{ drop(); shareBar(""); };
+}
 
 // ---------- one-page report ----------
 function buildReport(){
@@ -4230,7 +4246,7 @@ window.addEventListener("afterprint",()=>{ if(!printW) return; printW=0; renderR
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); renderAll();
-openFromHash();
+resetNotice(); openFromHash();   // a shared link takes the notice’s place; the notice returns on the next visit
 // test hook
 window.PEACE = {compute, get state(){return S;}, DATA, buildReport, shareURL:()=>shareURL(S), orToRR};
 })();
