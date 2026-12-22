@@ -549,7 +549,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel" style="border-left:4px solid var(--accent2)">
     <h2 style="margin-bottom:4px">Folic acid and neural tube defects <span class="badge-common">prototype</span></h2>
     <p class="help" style="margin-top:0">This page uses a different method from the rest of PEACE. It does not use an odds ratio or Levin&rsquo;s formula. Instead it adapts the <b>folic acid-preventable spina bifida and anencephaly</b> model (Kancherla and colleagues): above a threshold of folic acid intake, prevalence falls towards a lowest achievable level, and the cases above that level are the preventable ones.</p>
-    <p class="help">The published model uses a single lowest achievable level of 5 per 10,000. Offering a choice of three, in step 2 below, is PEACE&rsquo;s own extension and not the authors&rsquo;. It is here because fortifying countries report levels above 5, so a single value would understate how uncertain the estimate is.</p>
+    <p class="help">The published model uses a single lowest achievable level of 5 per 10,000. Offering a choice of three, in step 2 below, is PEACE&rsquo;s own extension and not the authors&rsquo;. It is here because prevalence can stay above 5 after fortification, as in Chile, so a single value would understate how uncertain the estimate is.</p>
     <p class="help">It covers <b>neural tube defects only</b>. Trials found no clear effect of folic acid on other birth defects.</p>
   </div>
 
@@ -581,7 +581,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <input type="text" inputmode="decimal" id="fa-floor" autocomplete="off" style="max-width:140px">
         </label>
         <details class="small"><summary>Which value should I use?</summary>
-          <p class="help"><b>5 per 10,000</b> is the published model&rsquo;s assumption and the best case. <b>6 per 10,000</b> comes from the red cell folate model, where risk levels off at about 1,000&ndash;1,300 nmol/L. <b>8 per 10,000</b> is closer to what fortifying countries actually achieve: Chile reports 8.9 per 10,000 after fortification and Europe 9.1 per 10,000 with no downward trend over twenty years.</p>
+          <p class="help"><b>5 per 10,000</b> is the published model&rsquo;s assumption and the best case. <b>6 per 10,000</b> comes from the red cell folate model, where risk levels off at about 1,000&ndash;1,300 nmol/L. <b>8 per 10,000</b> is a cautious value chosen by PEACE, closer to what has been seen in practice: Santiago, Chile, reported 8.9 per 10,000 births (live births and stillbirths) in 2001&ndash;2015, after mandatory fortification.</p>
+          <p class="help">For comparison, total prevalence in Europe, which has no mandatory fortification, was 9.1 per 10,000 in 1991&ndash;2011, with no clear downward trend.</p>
           <p class="help">A higher value is the cautious choice. Try all three and report the range.</p>
         </details>
       </div>
@@ -619,6 +620,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
           <li>The method is adapted from the published model, which uses one lowest achievable level; the choice of three is PEACE&rsquo;s. Cite the sources below for the model, not for that choice.</li>
           <li><b>Preventable cases</b> = (your prevalence &minus; lowest achievable level) &times; births &divide; 10,000.</li>
           <li><b>Cases prevented</b> = preventable cases &times; the share of the remaining gap your scenario closes, that is (after &minus; now) &divide; (100 &minus; now).</li>
+          <li>The published model covers spina bifida and anencephaly. This page applies the same level to all neural tube defects, including encephalocele, so the two are not exactly alike.</li>
           <li>Full protection is assumed above about 150&ndash;200 &micro;g of folic acid a day. The model has no dose&ndash;response below that.</li>
           <li>It assumes the only reason prevalence sits above the floor is folate status. Where anticonvulsants, consanguinity, obesity or diabetes are common, that will be too generous.</li>
           <li>The genetic contribution to neural tube defects is put at 60&ndash;70%, but folate can still prevent cases in genetically susceptible pregnancies.</li>
@@ -1089,12 +1091,13 @@ const FA_REFS = [
   ["Crider KS et al. Population red blood cell folate concentrations for prevention of neural tube defects: Bayesian model. BMJ. 2014;349:g4554.","https://doi.org/10.1136/bmj.g4554"],
   ["Berry RJ et al. Prevention of neural-tube defects with folic acid in China. N Engl J Med. 1999;341(20):1485&ndash;90.","https://doi.org/10.1056/NEJM199911113412001"],
   ["Khoshnood B et al. Long term trends in prevalence of neural tube defects in Europe: population based study. BMJ. 2015;351:h5949.","https://doi.org/10.1136/bmj.h5949"],
-  ["Nazer J et al. Neural tube defects prevalence does not increase after modification of the folic acid fortification program in Chile. Birth Defects Res. 2022;114(5-6):200&ndash;7.","https://doi.org/10.1002/bdr2.1994"],
+  ["Pardo R et al. Neural tube defects prevalence does not increase after modification of the folic acid fortification program in Chile. Birth Defects Res. 2022;114(7):259&ndash;66.","https://doi.org/10.1002/bdr2.1994"],
   ["Blencowe H, Kancherla V et al. Estimates of global and regional prevalence of neural tube defects for 2015. Ann N Y Acad Sci. 2018;1414(1):31&ndash;46.","https://doi.org/10.1111/nyas.13548"],
   ["Zaganjor I et al. Describing the prevalence of neural tube defects worldwide: a systematic literature review. PLoS One. 2016;11(4):e0151586.","https://doi.org/10.1371/journal.pone.0151586"],
   ["De-Regil LM et al. Effects and safety of periconceptional oral folate supplementation for preventing birth defects. Cochrane Database Syst Rev. 2015;(12):CD007950.","https://doi.org/10.1002/14651858.CD007950.pub3"],
   ["Kancherla V, Botto LD et al. Preventing birth defects, saving lives, and promoting health equity: an urgent call to action for universal mandatory food fortification with folic acid. Lancet Glob Health. 2022;10(7):e1053&ndash;7.","https://doi.org/10.1016/S2214-109X(22)00213-3"]];
 
+const faN = (x,d=2) => isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:d}) : "–";
 function faDefaults(){ return {prev:null, floor:5, cov0:0, cov1:100, total:false}; }
 // null prevalence means "follow step 5 on the inputs tab"
 const faPrev = () => { const v = S.fa && S.fa.prev; return isFinite(v) && v!==null ? +v : S.outcomes[FA_NTD_ROW]; };
@@ -1116,32 +1119,33 @@ function faCompute(floor){
 function faOverlap(){
   return DATA.riskFactors.map(r=>{
     const row = compute(r.id).rows.find(x=>x.deRow===FA_NTD_ROW); if(!row) return null;
-    return {name:r.name.trim(), paf:row.paf, att:row.att};
+    return {name:r.name.trim(), paf:row.paf, att:row.paf*faPrev()*S.births/10000}; // cases at the prevalence used on this page
   }).filter(Boolean);
 }
 
 function renderFolate(){
   const C = faCompute(), warn = !S.fa.total;
   $("#fa-births").textContent = nf0.format(S.births);
-  $("#fa-prev").value = S.fa.prev===null ? "" : S.fa.prev;
-  $("#fa-prev").placeholder = fN(S.outcomes[FA_NTD_ROW]) + " (from the inputs tab)";
-  $("#fa-floor").value = FA_FLOORS.includes(S.fa.floor) ? "" : S.fa.floor;
-  $("#fa-cov0").value = S.fa.cov0; $("#fa-cov1").value = S.fa.cov1;
+  const put = (id,v)=>{ const el=$(id); if(document.activeElement!==el) el.value=v; }; // leave the box being typed in alone
+  put("#fa-prev", S.fa.prev===null ? "" : S.fa.prev);
+  $("#fa-prev").placeholder = faN(S.outcomes[FA_NTD_ROW]) + " (from the inputs tab)";
+  put("#fa-floor", FA_FLOORS.includes(S.fa.floor) ? "" : S.fa.floor);
+  put("#fa-cov0", S.fa.cov0); put("#fa-cov1", S.fa.cov1);
   $("#fa-total").checked = !!S.fa.total;
   $$("#fa-floor-btns button").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.floor===S.fa.floor));
 
   $("#fa-kpis").innerHTML = `
-    <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${fC(C.cases)} <small>cases, ${fN(C.prev)} per 10,000</small></div></div>
+    <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${fC(C.cases)} <small>cases, ${faN(C.prev)} per 10,000</small></div></div>
     <div class="kpi"><div class="k">Folate-preventable</div><div class="v">${fP(C.frac)} <small>${fC(C.preventable)} cases</small></div></div>
     <div class="kpi"><div class="k">Prevented by your scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases a year</small></div></div>
-    <div class="kpi"><div class="k">Prevalence after</div><div class="v">${fN(C.newPrev)} <small>per 10,000</small></div></div>
+    <div class="kpi"><div class="k">Prevalence after</div><div class="v">${faN(C.newPrev,1)} <small>per 10,000</small></div></div>
     ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm above that your prevalence includes stillbirths and terminations. If it does not, every figure here is too low.</span></div>`:""}
     ${C.gap===0?`<div class="kpi-foot small muted">Nothing is prevented because your scenario does not raise coverage. Set a higher figure in step 3.</div>`:""}`;
 
   const floors = FA_FLOORS.concat(FA_FLOORS.includes(S.fa.floor)?[]:[S.fa.floor]).sort((a,b)=>a-b);
   $("#fa-sens").innerHTML = `<thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented by your scenario</th></tr></thead><tbody>${
     floors.map(f=>{ const c=faCompute(f);
-      return `<tr${f===S.fa.floor?' style="font-weight:600;background:var(--accent-soft)"':""}><td>${fN(f)} per 10,000${f===S.fa.floor?' <span class="muted" style="font-weight:400">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td>${fC(c.prevented)}</td></tr>`;
+      return `<tr${f===S.fa.floor?' style="font-weight:600;background:var(--accent-soft)"':""}><td>${faN(f)} per 10,000${f===S.fa.floor?' <span class="muted" style="font-weight:400">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td>${fC(c.prevented)}</td></tr>`;
     }).join("")}</tbody>`;
 
   const ov = faOverlap(), sum = ov.reduce((a,x)=>a+x.paf,0), tot = C.frac+sum;
@@ -1153,8 +1157,8 @@ function renderFolate(){
     </tbody></table></div>
     <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Never add these together, and never present one without the others.</b> ${tot>1?`They already come to ${fP(tot)} &mdash; more than every case there is, which shows the overlap plainly. `:``}Each row is a separate estimate of the same births, not a share of a divided whole.</span></p>
     <ul class="small muted" style="margin:10px 0 0;padding-left:18px;line-height:1.6">
-      <li>Women who are obese or have diabetes before pregnancy also tend to have lower folate status, so the same birth can appear in more than one row.</li>
-      <li>Neural tube defects linked to obesity respond less well to the usual dose of folic acid, so part of what this page treats as an unavoidable floor may itself be attributable to obesity and diabetes.</li>
+      <li>Women with obesity or diabetes before pregnancy may also have lower folate status, so the same birth can appear in more than one row.</li>
+      <li>Neural tube defects linked to obesity may respond less well to the usual dose of folic acid. If so, part of what this page treats as an unavoidable floor may itself be attributable to obesity and diabetes.</li>
       <li>The two methods are not comparable. The rows from the results tab use an odds ratio and Levin&rsquo;s formula; this page uses a threshold model with no odds ratio. Set side by side they look alike, but they answer different questions and carry different uncertainty.</li>
       <li>A single figure for how much of the overlap is shared cannot be worked out from these inputs. It would need data on folate status within each exposure group, which PEACE does not hold.</li>
     </ul>`
@@ -1165,10 +1169,12 @@ function renderFolate(){
 
 function faBind(){
   const upd = (k,v)=>{ S.fa[k]=v; save(); renderFolate(); };
-  $("#fa-prev").addEventListener("input", e=>{ const v=e.target.value.trim(); S.fa.prev = v==="" ? null : (isFinite(+v)&&+v>=0 ? +v : S.fa.prev); save(); renderFolate(); });
-  $("#fa-floor").addEventListener("input", e=>{ const v=+e.target.value; if(e.target.value.trim()!=="" && isFinite(v) && v>=0) upd("floor", v); });
+  const read = (el,max)=>{ const s=el.value.trim().replace(",","."), v=+s; return s!=="" && isFinite(v) && v>=0 && v<=max ? v : null; };
+  $("#fa-prev").addEventListener("input", e=>{ const v=read(e.target,10000); if(v!==null) upd("prev", v); else if(e.target.value.trim()==="") upd("prev", null); });
+  $("#fa-floor").addEventListener("input", e=>{ const v=read(e.target,10000); if(v!==null) upd("floor", v); });
+  ["prev","floor","cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("blur", renderFolate)); // show the value actually used
   $$("#fa-floor-btns button").forEach(b=>b.onclick=()=>upd("floor", +b.dataset.floor));
-  ["cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("input", e=>{ const v=+e.target.value; if(e.target.value.trim()!=="" && isFinite(v)) upd(k, Math.min(100,Math.max(0,v))); }));
+  ["cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("input", e=>{ const v=read(e.target,100); if(v!==null) upd(k, v); }));
   $("#fa-total").onchange = e=>upd("total", e.target.checked);
 }
 
