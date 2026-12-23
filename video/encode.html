@@ -31,7 +31,7 @@ async function narration(T){
   return {x,peak,gain:g}; }
 const check=async e=>{ while(e.encodeQueueSize>8) await new Promise(r=>setTimeout(r,2)); };
 async function run(){
-  const T=await (await fetch('timeline.json')).json(), N=Math.floor(T.end*FPS), S=[[1920,1080,2.2e6,'avc1.640028'],[1280,720,1.2e6,'avc1.64001f']], err=[], info={};
+  const T=await (await fetch('timeline.json')).json(), N=Math.floor(T.end*FPS), S=[[1920,1080,7e6,'avc1.640028'],[1280,720,3.5e6,'avc1.64001f']], err=[], info={};
   const au=await narration(T), ad=[]; let ac; info.peak=au.peak; info.gain=au.gain;
   const ae=new AudioEncoder({output:(c,m)=>{ const d=new Uint8Array(c.byteLength); c.copyTo(d); ad.push(d); if(m&&m.decoderConfig&&m.decoderConfig.description&&!ac){ const q=m.decoderConfig.description; ac=new Uint8Array(q.buffer||q).slice(); } },error:e=>err.push('audio '+e)});
   ae.configure({codec:'mp4a.40.2',sampleRate:SR,numberOfChannels:1,bitrate:96000});
@@ -43,9 +43,9 @@ async function run(){
   let k=-1, bm=null, still=0; const bmp=async i=>createImageBitmap(await (await fetch('frames/f'+String(i).padStart(5,'0')+'.jpg')).blob());
   const cv=S.map(([w,h])=>{ const c=new OffscreenCanvas(w,h), x=c.getContext('2d',{alpha:false}); x.imageSmoothingQuality='high'; return [c,x]; });
   for(let n=0;n<N;n++){ const t=n/FPS; let q=Math.max(k,0); while(q+1<T.frames.length&&T.frames[q+1]<=t) q++;
-    still++; if(q!==k){ still=0; k=q; if(bm) bm.close(); bm=await bmp(k); cv.forEach(([c,x])=>x.drawImage(bm,0,0,c.width,c.height)); }
-    // a still picture is encoded a few times, so that it becomes sharp, and then simply held
-    if(still<5||n%300===0||n===N-1) for(let i=0;i<2;i++){ const f=new VideoFrame(cv[i][0],{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)}); V[i].enc.encode(f,{keyFrame:n%300===0}); f.close(); await check(V[i].enc); }
+    still++; if(n%300===0) still=0; if(q!==k){ still=0; k=q; if(bm) bm.close(); bm=await bmp(k); cv.forEach(([c,x])=>x.drawImage(bm,0,0,c.width,c.height)); }
+    // a still picture (also after each key frame) is encoded for up to 3 seconds, so that it becomes sharp, and then simply held
+    if(still<90||n===N-1) for(let i=0;i<2;i++){ const f=new VideoFrame(cv[i][0],{timestamp:Math.round(n*1e6/FPS),duration:Math.round(1e6/FPS)}); V[i].enc.encode(f,{keyFrame:n%300===0}); f.close(); await check(V[i].enc); }
     if(n===Math.round(3*FPS)){ const c=new OffscreenCanvas(1280,720); c.getContext('2d').drawImage(bm,0,0,1280,720); await fetch('/save/peace_intro_poster.jpg',{method:'POST',body:await c.convertToBlob({type:'image/jpeg',quality:.85})}); }
     if(n%300===0) document.title=n+'/'+N; }
   const esd=cat([u8(3,23+ac.length),u16(2),u8(0),u8(4,15+ac.length,0x40,0x15,0,0,0),u32(96000),u32(96000),u8(5,ac.length),ac,u8(6,1,2)]);
