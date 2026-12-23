@@ -43,8 +43,18 @@ section.tab{display:none} section.tab.active{display:block}
 .panel h2{font-size:16px;margin:0 0 10px}
 .panel h3{font-size:14px;margin:14px 0 6px}
 .muted{color:var(--muted)} .small{font-size:12.5px}
-.intro-video video{display:block;width:100%;max-width:960px;aspect-ratio:16/9;background:#123c4c;border-radius:8px}
-.intro-video details{margin-top:10px;max-width:960px} .transcript p{margin:6px 0;line-height:1.5}
+#video-dlg{max-width:min(1040px,96vw)} #video-dlg .dlg-b{max-height:calc(100vh - 110px)}
+#video-dlg video{display:block;width:100%;max-height:calc(100vh - 190px);aspect-ratio:16/9;background:#123c4c;border-radius:8px}
+#video-dlg details{margin-top:10px}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:26px;align-items:start}
+.vid-card{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.vid-card:hover{border-color:var(--accent)} .vid-card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.vid-pic{position:relative;display:block;aspect-ratio:16/9;background:#123c4c} .vid-pic img{display:block;width:100%;height:100%;object-fit:cover;opacity:.55}
+.vid-play{position:absolute;inset:0;margin:auto;width:54px;height:54px;border-radius:50%;background:#fff;color:#123c4c;display:flex;align-items:center;justify-content:center;font-size:22px;padding-left:4px;box-shadow:0 2px 10px rgba(0,0,0,.35)}
+.vid-time{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:1px 6px;border-radius:4px}
+.vid-cap{display:block;padding:8px 12px;font-size:14px;font-weight:600}.vid-cap small{display:block;font-weight:400;font-size:12.5px;color:var(--muted)}
+#intro-link{display:none}
+@media (max-width:760px){.hero-grid{display:block}.vid-card{display:none}#intro-link{display:inline-block}} .transcript p{margin:6px 0;line-height:1.5}
 a.btn{text-decoration:none;display:inline-block}
 .grid2{display:grid;grid-template-columns:minmax(280px,1fr) minmax(320px,1.4fr);gap:16px}
 .grid2>*,.xp-grid>*,.xp-vis>*{min-width:0}
@@ -342,6 +352,8 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <section class="tab active" id="tab-welcome" role="tabpanel" aria-labelledby="tabbtn-welcome" tabindex="-1" data-print="no">
   <div class="panel hero">
     <h2>How many birth defects and other adverse pregnancy outcomes are attributable to maternal smoking, diabetes, obesity or low folate, and how many could be prevented?</h2>
+    <div class="hero-grid">
+    <div>
     <p>PEACE helps public health teams, birth defects programmes and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
     <ul class="hero-list">
       <li><a href="#" data-goto="results">Results by risk factor</a>: cases attributable to smoking, diabetes and obesity</li>
@@ -352,18 +364,23 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
       <button class="btn" data-goto="results">See the example results</button>
-      <a class="btn" href="#intro-video" id="intro-link">▶ Watch the introduction (5:15)</a>
+      <button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (5:15)</button>
+    </div>
+    </div>
+    <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 5 minutes 15 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">5:15</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
     </div>
   </div>
 
-  <div class="panel intro-video" id="intro-video">
-    <h2>Watch the introduction <span class="muted small">(5:15, narrated, with captions on screen)</span></h2>
+  <dialog id="video-dlg" aria-labelledby="video-title">
+    <div class="dlg-h"><h2 id="video-title">Introduction to PEACE</h2><span style="flex:1"></span><button class="btn tiny" id="video-x" aria-label="Close the video">✕</button></div>
+    <div class="dlg-b">
     <video id="intro-player" controls preload="none" playsinline poster="media/peace_intro_poster.jpg" aria-label="PEACE introduction video">
       <source src="media/peace_intro_1080.mp4" media="(min-width: 901px)" type="video/mp4">
       <source src="media/peace_intro_720.mp4" type="video/mp4">
     </video>
     <details class="small"><summary>Transcript</summary><div class="transcript"><p><b>Title.</b> Hello, and welcome to PEACE, short for Population Estimates of Attributable Fraction for Congenital Conditions Everywhere.</p><p><b>About PEACE.</b> PEACE is a free web tool. It estimates how many adverse pregnancy outcomes in a population are attributable to smoking, diabetes and obesity, and how many could be avoided. PEACE combines published relative risks with figures from your own country or area.</p><p><b>Step 1: your own data.</b> Start with your own data, if you have them. For example, a province with 40,000 births a year. Suppose a local survey found that 12% of pregnant women smoke, with a range of 10 to 14%. Enter those figures here. Then enter how often each outcome occurs. Here, a registry reports 6 cases of spina bifida per 10,000 births. You can also paste values from a spreadsheet. Where you have no local figure, keep the default.</p><p><b>Step 1: country estimates.</b> If you have no local data, choose a country. The list here covers 237 countries and areas. PEACE fills in the births projected for 2026 by the United Nations. Where published estimates exist, it also fills in smoking in pregnancy and obesity, each with its range. The obesity figures come from the World Health Organization. They cover all adult women, not only pregnant women, so if you have a better local figure, enter it. For diabetes before pregnancy, you can choose a regional estimate, such as Europe.</p><p><b>Step 2: results.</b> The results first show the figures behind them. Values in amber are defaults, not figures for your country. Next comes the main result in one sentence: here, an estimated 82 heart defects attributable to smoking, with the uncertainty interval. The chart shows the attributable fraction for each outcome: the share of cases attributable to the risk factor. Switch to the number of cases, or to another risk factor. For common outcomes, PEACE converts odds ratios to relative risks, because odds ratios would overstate the effect.</p><p><b>Prevention scenario.</b> What if fewer women smoked? Choose a reduction, here 25%. The orange figures show the cases that could be avoided. Keep in mind that this is a best case. It assumes that women who stop smoking have the same risk as women who never smoked.</p><p><b>Compare risk factors.</b> You can also compare the three risk factors side by side. A dot means that PEACE has no odds ratio for that pair, not that there is no association. However, do not add the columns together, because many women have more than one risk factor.</p><p><b>Formula page.</b> To see how the calculations work, use the formula page. Move the sliders, or open a worked example.</p><p><b>Evidence and limits.</b> Every odds ratio shows its source. Corrected and added values are marked, and you can replace any value with better evidence. Now, these are estimates, and not counts. They assume that the risk factor causes the outcome, and this page explains the limits.</p><p><b>Share and report.</b> When you are finished, you can share your inputs with a link that opens PEACE with the same values. Or you can create a one-page report with the results, methods and citation.</p><p><b>Closing.</b> PEACE also works on phones. PEACE brings published evidence and local data together in one free tool, for any country or area. You can explore what-if scenarios, and help make the case for prevention and action. It estimates, in numbers and in charts, how many cases are attributable to each risk factor, and how many could be avoided. We built it to be flexible and transparent. It shows where the figures come from, how the estimates are derived, and how uncertain they are. Please try it, and send us your feedback. The contact details are on the About page. Thank you.</p></div></details>
-  </div>
+    </div>
+  </dialog>
 
   <h2 class="w-h">What PEACE estimates</h2>
   <div class="cards">
@@ -4321,9 +4338,12 @@ const trunc=(s,n)=>s.length>n?s.slice(0,n-1)+"…":s;
 const SHARE_BASE = "https://ldbotto.github.io/peace-tool/";
 // introduction video: served next to the app; a copy opened from a file uses the published files
 (()=>{ const v=$("#intro-player"); if(!v) return;
-  if (!/^https?:$/.test(location.protocol)){ v.poster=SHARE_BASE+"media/peace_intro_poster.jpg";
+  if (!/^https?:$/.test(location.protocol)){ v.poster=$("#intro-thumb").src=SHARE_BASE+"media/peace_intro_poster.jpg";
     v.querySelectorAll("source").forEach(x=>x.src=SHARE_BASE+x.getAttribute("src")); v.load(); }
-  $("#intro-link").onclick=e=>{ e.preventDefault(); $("#intro-video").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"}); v.focus({preventScroll:true}); }; })();
+  const d=$("#video-dlg"), open=()=>{ d.showModal(); v.focus({preventScroll:true}); const p=v.play(); if(p) p.catch(()=>{}); };   // if the browser blocks playback, the controls remain
+  $("#intro-card").onclick=$("#intro-link").onclick=open;
+  $("#video-x").onclick=()=>d.close(); d.onclick=e=>{ if(e.target===d) d.close(); };
+  d.addEventListener("close",()=>v.pause()); })();
 const b64u = {
   enc: str=>{ const by=new TextEncoder().encode(str); let bin=""; by.forEach(c=>bin+=String.fromCharCode(c)); return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""); },
   dec: t=>{ t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; const bin=atob(t); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }};
