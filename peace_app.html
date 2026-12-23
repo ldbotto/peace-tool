@@ -769,14 +769,15 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Two thirds of the diabetes estimates and about half of the obesity estimates are not adjusted for confounders. Many of the smoking estimates, and the other diabetes estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
-    <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in most meta-analyses, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardisation is better still when individual-level data are available.</p>
+    <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardisation is better still when individual-level data are available.</p>
 
     <h3 id="lim-or">3. Odds ratios and relative risks</h3>
     <p>Levin’s formula needs a relative risk, but most of the published estimates in PEACE are odds ratios. The odds ratio approximates the relative risk only when the outcome is rare, below about 10%. For common outcomes the odds ratio lies further from 1 than the relative risk, so using it directly overestimates the attributable fraction.</p>
     <p><b>What PEACE does.</b> By default, each odds ratio is converted to a relative risk with the Zhang–Yu method, RR = OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR). The risk among the unexposed, P<sub>0</sub>, is solved exactly from your inputs, so that unexposed and exposed women together give the outcome prevalence you entered at the exposure prevalence you entered. The conversion is applied to the odds ratio, to its confidence limits and to each Monte Carlo draw, so the uncertainty interval reflects it. For rare outcomes, such as congenital anomalies, the change is negligible. Estimates that their sources report as relative risks (marked RR) are used as they are. The conversion can be switched off on the Results tab, which reproduces the original workbook.</p>
-    <p><b>Caveats.</b> The conversion is exact for an unadjusted odds ratio. Most published odds ratios are adjusted for confounders, and for these it is only approximate. It may also give intervals that are too narrow (McNutt et al., 2003). A published relative risk for the same comparison, where one exists, is preferable. The table below shows the effect of the conversion for the outcomes that affect 10% or more, with your current inputs.</p>
+    <p><b>Caveats.</b> The conversion is exact for an unadjusted odds ratio. For odds ratios adjusted for confounders, fully or in part, it is only approximate. It may also give intervals that are too narrow (McNutt et al., 2003). A published relative risk for the same comparison, where one exists, is preferable. The table below shows the effect of the conversion for the outcomes that affect 10% or more, with your current inputs.</p>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Odds ratio versus relative risk table"><table id="or-rr-table"></table></div>
 
     <h3 id="lim-exp">4. Exposure prevalence</h3>
@@ -3566,6 +3567,10 @@ const RF_HELP = {
   diabetes: "Diagnosed before pregnancy.",
   obesity: "Before pregnancy."};
 const RF_SHORT = {smoking:"Smoking", diabetes:"Pre-gestational diabetes", obesity:"Obesity"};
+// adjustment for confounding in the default estimates, as checked in the source papers (see README)
+const RF_ADJ = {smoking:"many of the smoking estimates pool adjusted and unadjusted results",
+  diabetes:"most of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
+  obesity:"many of the obesity estimates are not adjusted for confounding"};
 const RF_LETTER = {smoking:"S", diabetes:"D", obesity:"O"};
 const rfShort = r => RF_SHORT[r.id] || r.name.trim();
 const nfInt = new Intl.NumberFormat(undefined,{maximumFractionDigits:0});
@@ -4231,7 +4236,7 @@ function buildReport(){
      <p><b>Outcome prevalence.</b> ${(()=>{ const nm=f=>C.rows.filter(r=>f(r.deRow)).map(r=>r.name.trim().toLowerCase()), est=C.rows.filter(r=>outPick(r.deRow)), own=nm(x=>!outPick(x)&&!outDefault(x)), nD=nm(outDefault).length;
        return [est.length?`Published country estimates: ${est.map(r=>`${esc(r.name.trim().toLowerCase())} (${esc(outSrcText(r.deRow).replace(" estimate",""))})`).join(", ")}.`:"", own.length?`Entered by the user: ${esc(own.join(", "))}.`:"",
          nD?`${nD===C.rows.length?"All outcomes use":`The other ${nD} use`} PEACE default rates${placeName()?`, not figures for ${esc(placeName())}, so their numbers of cases may be too high or too low`:""}.`:""].filter(Boolean).join(" "); })()}</p>
-     <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; most odds ratios are not adjusted for confounding. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
+     <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; ${RF_ADJ[R.id]||"some are not adjusted for confounding"}, so confounding may affect the results. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
    </div>
    ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
    <div class="rp-cite"><b>Cite as:</b> ${esc(cite)}</div>
