@@ -548,7 +548,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel">
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add them: they overlap, because some women have more than one exposure.</p>
-    <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association. A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</p>
+    <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association.<span id="cmp-dash"> A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</span></p>
+    <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 10px"><span class="small" id="cmp-count" aria-live="polite"></span>
+      <button type="button" class="btn no-print" id="cmp-all"></button></div>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
   </div>
 </section>
@@ -1991,13 +1993,19 @@ $("#btn-fa-report").onclick=()=>{ buildFaReport(); document.body.classList.add("
 window.addEventListener("afterprint",()=>document.body.classList.remove("print-report"));
 
 // ---------- compare ----------
+let CMP_ALL=false;   // false: only outcomes with estimates for two or more risk factors; printing always shows all
+$("#cmp-all").onclick=()=>{ CMP_ALL=!CMP_ALL; renderCompare(); };
 function renderCompare(){
   popLine($("#popline2"), DATA.riskFactors.map(r=>r.id));
   const Cs = DATA.riskFactors.map(r=>compute(r.id));
   const rowsByDe = {};
   Cs.forEach((C,k)=>C.rows.forEach(r=>{ (rowsByDe[r.deRow] ||= {name:r.name, v:[]}).v[k]=r; }));
   const maxP = Math.max(...Cs.flatMap(C=>C.rows.map(r=>r.paf)));
-  const order = Object.keys(rowsByDe).map(Number).sort((a,b)=>a-b);
+  const every = Object.keys(rowsByDe).map(Number).sort((a,b)=>a-b), shared = every.filter(d=>rowsByDe[d].v.filter(Boolean).length>1);
+  const all = CMP_ALL || printW>0, order = all ? every : shared;
+  $("#cmp-count").textContent = all ? `All ${every.length} outcomes with an estimate for at least one risk factor.` : `${shared.length} of ${every.length} outcomes: those with estimates for two or more risk factors.`;
+  $("#cmp-all").textContent = CMP_ALL ? `Show only the ${shared.length} shared outcomes` : `Show all ${every.length} outcomes`;
+  $("#cmp-dash").hidden = !order.some(d=>rowsByDe[d].v.some(r=>r&&r.pafOnly));
   $("#cmp-table").innerHTML = `<thead><tr><th rowspan="2">Outcome</th>${Cs.map(C=>`<th colspan="2" style="text-align:center">${esc(C.R.name.trim())} <span class="muted">(${(C.p*100).toFixed(1)}%)</span></th>`).join("")}</tr>
     <tr>${Cs.map(()=>`<th>No. attributable</th><th>% of all cases</th>`).join("")}</tr></thead>
     <tbody>${GROUPS.map(g=>{ const ds=order.filter(g.has); if(!ds.length) return "";
@@ -2306,7 +2314,7 @@ window.addEventListener("resize",()=>{ if($("#tab-results").classList.contains("
 window.addEventListener("beforeprint",()=>{ if(document.body.classList.contains("print-report")) return;
   if($("#tab-folate").classList.contains("active")){ buildFaReport(); document.body.classList.add("print-report"); return; }
   printW=700; renderResults(); renderCompare(); });
-window.addEventListener("afterprint",()=>{ if(!printW) return; printW=0; renderResults(); });
+window.addEventListener("afterprint",()=>{ if(!printW) return; printW=0; renderResults(); renderCompare(); });
 
 buildSeg($("#rf-seg")); buildSeg($("#rf-seg2"));
 buildInputs(); buildAbout(); buildExplore(); faBind(); renderAll();
