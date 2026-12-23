@@ -356,7 +356,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h2>How many birth defects and other adverse pregnancy outcomes are attributable to maternal smoking, diabetes, obesity or low folate, and how many could be prevented?</h2>
     <div class="hero-grid">
     <div>
-    <p>PEACE helps public health teams, birth defects programmes and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
+    <p>PEACE helps public health teams, birth defects programs and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
     <ol class="hero-list">
       <li><b>Describe your population:</b> choose a country or enter your own area, then check the exposure and outcome figures.</li>
       <li><b>See the results:</b> cases attributable to smoking, diabetes and obesity, and neural tube defects preventable with folic acid.</li>
@@ -401,7 +401,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="card"><div class="card-k">Attributable cases</div>
       <p>The attributable fraction applied to the expected <b>number of cases</b> in the population.</p></div>
     <div class="card"><div class="card-k">Cases prevented</div>
-      <p>The estimated number of cases <b>avoided</b> if fewer women were exposed, for example after a smoking cessation programme. It is an upper limit, because it assumes that former exposure leaves no excess risk.</p></div>
+      <p>The estimated number of cases <b>avoided</b> if fewer women were exposed, for example after a smoking cessation program. It is an upper limit, because it assumes that former exposure leaves no excess risk.</p></div>
   </div>
 
   <div class="panel example">
@@ -662,9 +662,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <p class="help">The percentage of women with a protective folic acid intake before conception, from fortified staples or supplements.</p>
         <label class="field">Current coverage (%)
           <input type="text" inputmode="decimal" id="fa-cov0" autocomplete="off" style="max-width:140px" aria-describedby="fa-cov0-hint">
-          <span class="hint" id="fa-cov0-hint">Enter 0 only if there is no programme. The prevalence entered above already reflects current coverage.</span>
+          <span class="hint" id="fa-cov0-hint">Enter 0 only if there is no program. The prevalence entered above already reflects current coverage.</span>
         </label>
-        <label class="field">Coverage after the programme (%)
+        <label class="field">Coverage after the program (%)
           <input type="text" inputmode="decimal" id="fa-cov1" autocomplete="off" style="max-width:140px" aria-describedby="fa-cov1-hint">
           <span class="hint" id="fa-cov1-hint">Mandatory fortification of a widely eaten staple can reach most women. Supplements usually reach fewer, because they must be started before conception. 100% is a theoretical maximum.</span>
         </label>
@@ -877,7 +877,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <li><b>Reversibility.</b> The scenario assumes that women who stop being exposed immediately take on the risk of women never exposed. This is an upper limit.</li>
       <li><b>Timing.</b> Most congenital anomalies arise in the first weeks of pregnancy, often before pregnancy is recognised. Change must happen before conception to affect them.</li>
       <li><b>Diabetes.</b> Few women can stop having pre-gestational diabetes. The realistic intervention is good glycaemic control before and during early pregnancy, which lowers but does not remove the excess risk. The diabetes scenario is therefore a maximum, not an expected effect.</li>
-      <li><b>Uniform reduction.</b> The reduction is applied evenly. Real programmes may reach lighter or heavier exposure first.</li>
+      <li><b>Uniform reduction.</b> The reduction is applied evenly. Real programs may reach lighter or heavier exposure first.</li>
     </ul>
 
     <h3 id="lim-small">10. Small numbers</h3>
@@ -1263,7 +1263,7 @@ function faCompute(floor){
   const cases = prev*S.births/10000;
   const preventable = Math.max(0, prev-f)*S.births/10000;
   const frac = prev>0 ? Math.max(0, (prev-f)/prev) : 0;
-  // the prevalence you entered already reflects today's coverage, so a programme closes
+  // the prevalence you entered already reflects today's coverage, so a program closes
   // this share of what is left: (after - now) / (100 - now)
   const gap = cov1>cov0 && cov0<100 ? (cov1-cov0)/(100-cov0) : 0;
   const prevented = preventable*gap;
@@ -1393,7 +1393,7 @@ const RF_ADJ = {smoking:"many of the smoking estimates pool adjusted and unadjus
   diabetes:"most of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
   obesity:"most of the obesity estimates are not adjusted for confounding"};
 // what the prevention scenario means for each risk factor
-const RF_SCEN = {smoking:"Choose how much an intervention, such as a smoking cessation programme, would reduce smoking during pregnancy.",
+const RF_SCEN = {smoking:"Choose how much an intervention, such as a smoking cessation program, would reduce smoking during pregnancy.",
   diabetes:"Choose how much an intervention, such as the prevention of type 2 diabetes before pregnancy, would reduce the prevalence of pre-gestational diabetes. Better glucose control in women who already have diabetes is a different intervention, which this scenario does not estimate.",
   obesity:"Choose how much an intervention, such as support for weight management before pregnancy, would reduce the prevalence of obesity before pregnancy."};
 const RF_LETTER = {smoking:"S", diabetes:"D", obesity:"O"};
