@@ -105,7 +105,9 @@ td.range-in{width:132px;white-space:nowrap} td.range-in input{width:52px} .warn-
 td .help{margin:2px 0 0}
 .hero h2{font-size:22px;line-height:1.3;margin:0 0 10px;color:var(--accent)}
 .hero p{font-size:15.5px;line-height:1.55;max-width:860px}
-.hero-list{margin:0 0 12px;padding-left:20px;font-size:15.5px;line-height:1.6} .hero-list a{font-weight:600}
+.hero-list{margin:0 0 12px;padding-left:20px;font-size:15.5px;line-height:1.6} .hero-list li{margin-bottom:3px} .ex-link{font-size:14px;margin-left:6px}
+.ex-note{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:0 0 14px;padding:12px 16px;border:1px solid #e0a63a;border-left-width:5px;border-radius:var(--radius);background:#fff6e0;color:#4a3300;font-size:15px;line-height:1.45}
+.ex-note[hidden]{display:none} .ex-note span{flex:1 1 320px}
 .w-h{font-size:17px;margin:22px 0 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
@@ -355,16 +357,16 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="hero-grid">
     <div>
     <p>PEACE helps public health teams, birth defects programmes and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
-    <ul class="hero-list">
-      <li><a href="#" data-goto="results">Results by risk factor</a>: cases attributable to smoking, diabetes and obesity</li>
-      <li><a href="#" data-goto="folate">Folic acid &amp; NTDs</a>: neural tube defects preventable with folic acid</li>
-      <li><a href="#" data-goto="explore">Learning center</a>: how the formulas work, with interactive examples</li>
-    </ul>
+    <ol class="hero-list">
+      <li><b>Describe your population:</b> choose a country or enter your own area, then check the exposure and outcome figures.</li>
+      <li><b>See the results:</b> cases attributable to smoking, diabetes and obesity, and neural tube defects preventable with folic acid.</li>
+      <li><b>Explore further:</b> compare risk factors, or see how the formulas work in the <a href="#" data-goto="explore">Learning center</a>.</li>
+    </ol>
     <p class="muted">The estimates assume that the associations are causal. See <a href="#" data-goto="limits">Interpreting the estimates</a> for this and other limitations.</p>
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
-      <button class="btn" data-goto="results">See the example results</button>
       <button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (5:15)</button>
+      <a href="#" class="ex-link" data-goto="results">See an example first</a>
     </div>
     </div>
     <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 5 minutes 15 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">5:15</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
@@ -560,6 +562,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       <button class="btn" onclick="window.print()">Print all risk factor results</button>
     </div>
   </div>
+  <div class="ex-note" data-ex="results" role="note" hidden></div>
   <div class="popline" id="popline"></div>
   <div class="headline" id="headline"></div>
   <div class="readme"><details><summary>How to read these results</summary><p>The <b>attributable fraction</b> is the proportion of all cases of an outcome attributable to the risk factor. <b>Attributable cases</b> are that proportion expressed as a number of cases. <b>Cases prevented</b> (orange) are those avoided at the reduction chosen below. Ranges in brackets are 95% uncertainty intervals from 10,000 Monte Carlo draws. They include the odds ratio’s confidence interval and, if a 95% range is entered on the inputs tab, uncertainty in exposure prevalence.</p></details><span class="caution"><span class="warn-ic">⚠</span> Estimates, not exact counts. Do not add them across risk factors or outcomes. <a href="#" data-goto="limits">Limitations</a></span></div>
@@ -598,6 +601,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
 <!-- ============ COMPARE ============ -->
 <section class="tab" id="tab-compare" role="tabpanel" aria-labelledby="tabbtn-compare" tabindex="-1">
+  <div class="ex-note" data-ex="compare" role="note" hidden></div>
   <div class="popline" id="popline2"></div>
   <div class="panel">
     <h2>Selected results across risk factors</h2>
@@ -611,6 +615,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
 <!-- ============ FOLIC ACID ============ -->
 <section class="tab" id="tab-folate" role="tabpanel" aria-labelledby="tabbtn-folate" tabindex="-1" data-print="no">
+  <div class="ex-note" data-ex="folate" role="note" hidden></div>
   <div class="panel" style="border-left:4px solid var(--accent2)">
     <div class="toolbar" style="margin-bottom:4px"><h2 style="margin:0">Folic acid and neural tube defects</h2><span class="spacer"></span>
       <button class="btn primary" id="btn-fa-report" title="A one-page summary: inputs, results, overlap with obesity and diabetes, methods, limits and sources">One-page report (print / PDF)</button></div>
@@ -3631,7 +3636,7 @@ function faOverlap(){
 }
 
 function renderFolate(){
-  const C = faCompute(), warn = !S.fa.total;
+  exNotes(); const C = faCompute(), warn = !S.fa.total;
   $("#fa-births").textContent = nf0.format(S.births);
   const put = (id,v)=>{ const el=$(id); if(document.activeElement!==el) el.value=v; }; // leave the box being typed in alone
   put("#fa-prev", S.fa.prev===null ? "" : S.fa.prev);
@@ -4168,7 +4173,12 @@ $("#red-btns").onclick=e=>{ const b=e.target.closest("[data-red]"); if(!b) retur
 
 // ---------- whose results these are, and which inputs are still defaults ----------
 const sameAsDefault = id => ["prev","prevLo","prevHi","bias"].every(k=>same(S.rf[id][k],DEF.rf[id][k]));
-function popLine(el, ids){
+// nothing about a population entered yet: the results are the built-in example
+const isExample = () => !placeName() && S.births===DEF.births && DATA.riskFactors.every(r=>sameAsDefault(r.id)) && DATA.outcomes.every(o=>same(S.outcomes[o.row],DEF.outcomes[o.row]));
+function exNotes(){ const ex=isExample();
+  $$(".ex-note").forEach(el=>{ const fa=el.dataset.ex==="folate"; el.hidden = !ex || (fa && faOwn());
+    if(!el.hidden) el.innerHTML=`<span><b>These are example results, not for your population.</b> They use ${nfInt.format(DEF.births)} births and ${fa?`a default prevalence of ${faN(S.outcomes[FA_NTD_ROW])} neural tube defects per 10,000`:"US exposure figures"}.</span><button type="button" class="btn primary no-print" data-jump="in-country">Choose your country or area</button>`; }); }
+function popLine(el, ids){ exNotes();
   const place=S.region.trim(), items=[], bDef=S.births===DEF.births;
   items.push({t:`Births ${nfInt.format(S.births)}: ${usesUN()?`UN projection, ${COUNTRY[S.country].name} ${BIRTHS.year}`:bDef?"example value":"your figure"}`, d:bDef, id:"in-births"});
   ids.forEach(id=>{ const st=S.rf[id], pu=presetUsed(id), R=DATA.riskFactors.find(r=>r.id===id);
@@ -4178,7 +4188,7 @@ function popLine(el, ids){
   if (used.length) items.push({t:`Outcome prevalence: ${nD===used.length?"all defaults":nY===used.length?"your figures":[nE?`${nE} country estimate${nE===1?"":"s"}`:"", nY?`${nY} your figure${nY===1?"":"s"}`:"", nD?`${nD} default${nD===1?"":"s"}`:""].filter(Boolean).join(", ")}`, d:nD>0, id:"out-filter"});
   const anyDef=items.some(i=>i.d), all=items.every(i=>i.d), anyW=items.some(i=>i.w);
   el.innerHTML=`<span class="who">${place?esc(place):bDef?"Example population":"Unnamed area"}</span>`+items.map(i=>`<button type="button" class="${i.d||i.w?"dflt":""}" data-jump="${i.id}" title="Go to this input">${esc(i.t)}</button>`).join("")
-    +(anyDef||anyW?`<span class="pop-note">${anyW?`Check the values marked in amber: they are ${anyDef?"PEACE defaults, or ":""}published estimates that may not describe pregnant women ${place?`in ${esc(place)} `:""}today.`:place?`Values marked in amber are PEACE defaults, not figures for ${esc(place)}.`:all?"These are example results. Select an item to enter your own figures.":"Values marked in amber are PEACE defaults, not local figures."}</span>`:""); }
+    +(anyDef||anyW?`<span class="pop-note">${anyW?`Check the values marked in amber: they are ${anyDef?"PEACE defaults, or ":""}published estimates that may not describe pregnant women ${place?`in ${esc(place)} `:""}today.`:place?`Values marked in amber are PEACE defaults, not figures for ${esc(place)}.`:all?(isExample()?"":"These are example results. Select an item to enter your own figures."):"Values marked in amber are PEACE defaults, not local figures."}</span>`:""); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-jump]"); if(b) jumpTo({tab:"inputs", id:b.dataset.jump}); });
 // the main result in words. With a place chosen, numbers of cases are quoted only for outcomes with a country estimate or an entered rate
 const lowerFirst = s => s.charAt(0).toLowerCase()+s.slice(1);
@@ -4200,7 +4210,7 @@ function headline(C, rows, rfl){
       +(C.red>0?` Reducing exposure by ${red}% would avoid ${r.prevented<1?"":"at most about "}<b style="color:var(--accent2-text)">${r.prevented<1?"fewer than 1":fC(r.prevented)}</b>.`:"")
       +(only?"":` <span class="small muted">Most attributable cases among ${selOn()?"the selected ":""}${noun}${place?" with a country estimate or a rate you entered":""}.</span>`)+`</p>`; };
   if(!groups.length) return `The number of cases cannot be shown at these values. The table below gives the attributable fraction.${missT}${warn}`;
-  return `<div class="hl-pop">${place?`In ${esc(place)}`:"In this population"}, with ${nfInt.format(S.births)} births:</div><div class="hl-parts">${groups.map(x=>`<div class="hl-part"><h3>${esc(x.g.label)}</h3>${part(x)}</div>`).join("")}</div>`+missT+warn; }
+  return `<div class="hl-pop">${place?`In ${esc(place)}`:isExample()?"In this example":"In this population"}, with ${nfInt.format(S.births)} births:</div><div class="hl-parts">${groups.map(x=>`<div class="hl-part"><h3>${esc(x.g.label)}</h3>${part(x)}</div>`).join("")}</div>`+missT+warn; }
 
 // ---------- results ----------
 function renderResults(){
@@ -4486,7 +4496,7 @@ function buildReport(){
         ${showPrev?`<td class="prev">${r.pafOnly?`${fP(r.pif)} of cases`:`<b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span>`}</td>`:""}</tr>`; }).join("");
   }).join("");
   const cite = ($("#tab-about .quote")?.textContent||"").replace(/Accessed\s*date\.?/i, `Accessed ${dstr}.`);
-  const region = S.region.trim() || "Region not specified";
+  const region = S.region.trim() || (isExample()?"Example results, not a real population":"Region not specified");
   const nEditOut = edits.filter(e=>e.id.startsWith("out-")).length;
   $("#report").innerHTML = `<div class="rp">
    <div class="rp-head"><div><h1>PEACE · ${esc(rfn)}</h1><div class="sub">Cases of pregnancy, perinatal, child and congenital-anomaly outcomes attributable to ${esc(rfl)} (${esc(R.help||RF_HELP[R.id]||"").replace(/\.$/,"").toLowerCase()}) · ${esc(region)}</div></div>
@@ -4533,7 +4543,7 @@ $("#btn-report").onclick=()=>{ buildReport(); document.body.classList.add("print
 // ---------- one-page report: folic acid ----------
 function buildFaReport(){
   const C=faCompute(), F=S.fa, dstr=new Date().toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"});
-  const region=S.region.trim() || "Region not specified", nInvalid=INVALID.size+ORINV.size;
+  const region=S.region.trim() || (isExample()&&!faOwn()?"Example results, not a real population":"Region not specified"), nInvalid=INVALID.size+ORINV.size;
   const isDef=faIsDefault();
   const floors=FA_FLOORS.concat(FA_FLOORS.includes(F.floor)?[]:[F.floor]).sort((a,b)=>a-b);
   const rows=floors.map(f=>faCompute(f)), W=190;
