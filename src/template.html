@@ -548,7 +548,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="panel">
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add them: they overlap, because some women have more than one exposure.</p>
-    <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association.<span id="cmp-dash"> A dash (—) means the outcome is measured per pregnancy, not per birth, so only its share of cases is shown.</span></p>
+    <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association.<span id="cmp-dash"></span></p>
     <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 10px"><span class="small" id="cmp-count" aria-live="polite"></span>
       <button type="button" class="btn no-print" id="cmp-all"></button></div>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
@@ -793,7 +793,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h3 id="lim-out">5. Outcome data</h3>
     <ul>
       <li><b>Ascertainment.</b> Outcome prevalence depends on how completely cases are found. Registries that miss terminations of pregnancy, stillbirths or conditions diagnosed after the newborn period, such as some heart defects, will undercount attributable cases. The attributable fraction itself is not affected.</li>
-      <li><b>Country estimates.</b> Choosing a country fills in published rates of stillbirth, infant death and, where available, preterm birth. They are modelled national estimates, some with wide uncertainty, which the intervals in PEACE do not include. Stillbirths are those at 28 weeks or later. All other outcomes, including congenital anomalies and perinatal death, stay at PEACE defaults, mostly from high-income countries. The number of cases may therefore be too high or too low elsewhere.</li>
+      <li><b>Country estimates.</b> Choosing a country fills in published rates of stillbirth, infant death and, where available, preterm birth. They are modelled national estimates, some with wide uncertainty, which the intervals in PEACE do not include. Stillbirths are those at 28 weeks or later. All other outcomes, including congenital anomalies and perinatal death, stay at PEACE defaults, mostly from high-income countries. The number of cases may therefore be too high or too low elsewhere. Perinatal deaths include stillbirths: where the default perinatal rate is not above the stillbirth rate, PEACE shows only the attributable fraction until a local rate is entered.</li>
       <li><b>Denominators.</b> All outcomes are entered per 10,000 births. Infertility and spontaneous abortion are not included, because they mostly occur without a birth. Ectopic pregnancy is measured per pregnancy, so PEACE shows only its attributable fraction. Some other outcomes are not naturally measured per birth either (maternal depression per woman, childhood conditions at a given age), so their case counts are approximate.</li>
     </ul>
 
@@ -952,10 +952,13 @@ const COUNTRY = Object.fromEntries(BIRTHS.countries.map(([code,name,births])=>[c
 const hasCountry = c => typeof c==="string" && Object.prototype.hasOwnProperty.call(COUNTRY,c);
 const PRESETS = UPDATES.exposurePresets||{};
 // published country estimates of outcome prevalence (UN IGME, WHO/UNICEF), by data-entry row: [value, low, high] per 10,000
-const OUTP = UPDATES.outcomePresets||{}, OUTP_ROWS = Object.keys(OUTP).map(Number), PERINATAL_ROW = 18;
+const OUTP = UPDATES.outcomePresets||{}, OUTP_ROWS = Object.keys(OUTP).map(Number), STILLBIRTH_ROW = 17, PERINATAL_ROW = 18;
 const outEst = (row, code=S.country) => { const v = code && OUTP[row] && OUTP[row].values[code]; return v ? {v:v[0], lo:v[1], hi:v[2]} : null; };
 const outPick = row => { const e=outEst(row); return !!e && same(S.outcomes[row], e.v); };       // the country estimate is in use
 const outDefault = row => !outPick(row) && same(S.outcomes[row], DEF.outcomes[row]);             // the PEACE default is in use
+// perinatal deaths include stillbirths, so a default at or below the stillbirth rate is too low to give a number of cases
+const perinatalLow = () => outDefault(PERINATAL_ROW) && S.outcomes[PERINATAL_ROW]<=S.outcomes[STILLBIRTH_ROW];
+const LOWRATE = "Default rate too low: enter a local rate";
 const outSrcText = row => `${OUTP[row].short} estimate, ${COUNTRY[S.country].name} ${OUTP[row].year}`;
 const placeName = () => S.region.trim() || (hasCountry(S.country) ? COUNTRY[S.country].name : "");
 // estimates chosen from the "No local figure?" menus, by risk factor; unknown entries are dropped
@@ -1085,14 +1088,14 @@ function compute(rfId){
   const pd = prevDraws(st);
   const rows = R.rows.map((row,i)=>{
     const o = S.ors[rfId][i], prev10k = S.outcomes[row.deRow];
-    const K = prev10k*S.births/10000;
+    const K = prev10k*S.births/10000, lowRate = row.deRow===PERINATAL_ROW && perinatalLow();
     // converted: an odds ratio turned into the relative risk for this population (row.measure "OR", conversion on)
     const converted = S.convert!==false && row.measure==="OR", P = prev10k/10000;
     const rr = converted ? orToRR(o.or,P,p) : o.or, rrLo = converted ? orToRR(o.lo,P,p) : o.lo, rrHi = converted ? orToRR(o.hi,P,p) : o.hi;
     const f = paf(p,rr), [fl,fh] = pafUI(p,pd,o,converted?P:null);
     const q = pif(p,p2,rr), ql = red*fl, qh = red*fh;
     const bad = !(o.lo<=o.or && o.or<=o.hi);
-    return {name:outName[row.deRow], deRow:row.deRow, source:row.source, pafOnly:pafOnly.has(row.deRow), prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
+    return {name:outName[row.deRow], deRow:row.deRow, source:row.source, pafOnly:pafOnly.has(row.deRow)||lowRate, lowRate, prev10k, K, or:o.or, lo:o.lo, hi:o.hi,
       measure:row.measure, converted, rr, rrLo:Math.min(rrLo,rrHi), rrHi:Math.max(rrLo,rrHi), shown: converted && fOR(rr)!==fOR(o.or),
       paf:f, pafLo:Math.min(fl,fh), pafHi:Math.max(fl,fh), att:f*K, attLo:Math.min(fl,fh)*K, attHi:Math.max(fl,fh)*K,
       pif:q, pifLo:Math.min(ql,qh), pifHi:Math.max(ql,qh),
@@ -1414,7 +1417,8 @@ function outNotes(){
   OUTP_ROWS.forEach(row=>{ const el=$("#est-"+row), e=outEst(row), P=OUTP[row]; if(!el) return;
     el.innerHTML = !c ? "" : !e ? `No published estimate for ${esc(c.name)} in this source.`
       : `${outPick(row)?"Using the estimate for":"Estimate for"} ${esc(c.name)}: ${fDef(e.v)} (${fDef(e.lo)}–${fDef(e.hi)}), ${P.short} ${P.year}${infoBtn(`${P.name.toLowerCase()} estimates by country`, P.note)}${outPick(row)?"":` <button type="button" class="btn tiny" data-useest="${row}">Use it</button>`}`; });
-  const pn=$("#est-"+PERINATAL_ROW); if(pn) pn.textContent = c && outDefault(PERINATAL_ROW) ? `No country estimate. It includes stillbirths, so it should be higher than the stillbirth rate${S.outcomes[PERINATAL_ROW]<=S.outcomes[17]?"; the default is too low here":""}.` : ""; }
+  const pn=$("#est-"+PERINATAL_ROW); if(pn) pn.textContent = perinatalLow() ? `${c?"No country estimate. ":""}Perinatal deaths include stillbirths, but this default is no higher than the stillbirth rate. Results show only the share of cases until you enter a local rate.`
+    : c && outDefault(PERINATAL_ROW) ? "No country estimate. It includes stillbirths, so it should be higher than the stillbirth rate." : ""; }
 function useEst(rows){ rows.forEach(row=>{ const e=outEst(row); if(!e) return; S.outcomes[row]=e.v; setInvalid($("#out-"+row), "", $("#err-out-"+row)); $("#out-"+row).value=e.v; }); save(); syncInputs(); }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-useest]"); if(b) useEst(b.dataset.useest.split(",").map(Number)); });
 const OUT_OPEN=new Set(); // outcome groups opened by the user; a filter opens all groups with a match
@@ -1678,15 +1682,16 @@ function renderResults(){
       <td>${esc(r.name)}${warnBadge(r)}${commonBadge(r)}</td><td>${fN(r.prev10k)}${placeName()&&outDefault(r.deRow)?`<div class="ci" title="PEACE default rate, not a figure for ${esc(placeName())}">default</div>`:""}</td>
       <td>${effCell(r)}</td>
       <td class="src">${srcCell(r.source)}</td>
-      ${r.pafOnly ? `<td class="muted" title="${esc(NOCOUNT)}">—</td>` : `<td>${fN(r.K)}</td>`}
+      ${r.pafOnly ? `<td class="muted" title="${esc(noCountWhy(r))}">—</td>` : `<td>${fN(r.K)}</td>`}
       <td><b>${fP(r.paf)}</b> <span class="ci">(${fP(r.pafLo)}–${fP(r.pafHi)})</span></td>
-      ${r.pafOnly ? `<td class="muted" colspan="${st.reduction?3:1}" style="text-align:center">${esc(NOCOUNT)}</td>` : `
+      ${r.pafOnly ? `<td class="muted" colspan="${st.reduction?3:1}" style="text-align:center">${esc(noCountWhy(r))}</td>` : `
       <td><b>${fC(r.att)}</b> <span class="ci">(${fC(r.attLo)}–${fC(r.attHi)})</span></td>
       ${st.reduction?`<td style="color:var(--accent2-text)"><b>${fC(r.prevented)}</b> <span class="ci">(${fC(r.prevLo)}–${fC(r.prevHi)})</span></td>
       <td>${fC(r.remaining)}</td>`:""}`}</tr>`).join("")).join("")}</tbody>`;
 }
 
 const NOCOUNT = (UPDATES.countsNotShown||{}).note || "Attributable fraction only.";
+const noCountWhy = r => r.lowRate ? LOWRATE : NOCOUNT;
 $("#convert-or").addEventListener("change",e=>{ S.convert=e.target.checked; save(); renderAll(); renderEdits(); });
 // links to a section of the Limitations tab
 document.addEventListener("click",e=>{ const a=e.target.closest("[data-lim]"); if(!a) return; e.preventDefault();
@@ -1743,7 +1748,7 @@ function drawChart(C){
     const r=rows[+rc.dataset.i];
     rc.onmousemove=e=>{ tip.style.opacity=1; tip.style.left=(e.clientX+14)+"px"; tip.style.top=(e.clientY+12)+"px";
       tip.innerHTML=`<b>${esc(r.name)}</b><br>OR ${fOR(r.or)} (${fOR(r.lo)}–${fOR(r.hi)})${r.source?` · ${esc(r.source)}`:""}<br>PAF ${fP(r.paf)} (95% UI ${fP(r.pafLo)}–${fP(r.pafHi)})<br>`+
-        (r.pafOnly ? esc(NOCOUNT)+(red?`<br>Share of cases prevented at ${red}% reduction: ${fP(r.pif)}`:"")
+        (r.pafOnly ? esc(noCountWhy(r))+(red?`<br>Share of cases prevented at ${red}% reduction: ${fP(r.pif)}`:"")
           : `Attributable: ${fC(r.att)} of ${fN(r.K)} cases${red?`<br>Prevented at ${red}% reduction: ${fC(r.prevented)} (${fP(r.pif)} of cases)`:""}`); };
     rc.onmouseleave=()=>tip.style.opacity=0;
   });
@@ -1868,11 +1873,12 @@ function buildReport(){
     d:"Measured per pregnancy, not per birth: attributable fraction only.",
     e:"Odds ratio outside its own 95% CI: check the source.",
     f:"Odds ratio edited by the user (PEACE default not used).",
+    g:"The default perinatal death rate is no higher than the stillbirth rate, so it is too low here: attributable fraction only.",
     t:"Total of the anomalies listed below it: not additive with them."};
   const used=new Set();
   const flags=(r,i)=>{ const f=[];
     if(r.lo<=1) f.push("a"); else if(!r.pafOnly && r.attLo>0 && r.attHi>3*r.attLo) f.push("b");
-    if(r.common) f.push("c"); if(r.pafOnly) f.push("d"); if(r.bad) f.push("e"); if(orEdited.has(i)) f.push("f");
+    if(r.common) f.push("c"); if(r.lowRate) f.push("g"); else if(r.pafOnly) f.push("d"); if(r.bad) f.push("e"); if(orEdited.has(i)) f.push("f");
     if(combined.has(r.name.trim().toLowerCase())) f.push("t");
     f.forEach(x=>used.add(x)); return f.length?`<span class="fl">${f.join(",")}</span>`:""; };
   const idx=new Map(C.rows.map((r,i)=>[r,i]));
@@ -2006,7 +2012,9 @@ function renderCompare(){
   const all = CMP_ALL || printW>0, order = all ? every : shared;
   $("#cmp-count").textContent = all ? `All ${every.length} outcomes with an estimate for at least one risk factor.` : `${shared.length} of ${every.length} outcomes: those with estimates for two or more risk factors.`;
   $("#cmp-all").textContent = CMP_ALL ? `Show only the ${shared.length} shared outcomes` : `Show all ${every.length} outcomes`;
-  $("#cmp-dash").hidden = !order.some(d=>rowsByDe[d].v.some(r=>r&&r.pafOnly));
+  const dash=order.flatMap(d=>rowsByDe[d].v.filter(r=>r&&r.pafOnly)), why=[dash.some(r=>!r.lowRate)?"ectopic pregnancy is measured per pregnancy, not per birth":"", dash.some(r=>r.lowRate)?"the default perinatal death rate is no higher than the stillbirth rate, so it is too low":""].filter(Boolean);
+  $("#cmp-dash").hidden = !why.length;
+  $("#cmp-dash").textContent = why.length ? ` A dash (—) means that only the share of cases is shown: ${why.join("; ")}.` : "";
   $("#cmp-table").innerHTML = `<thead><tr><th rowspan="2">Outcome</th>${Cs.map(C=>`<th colspan="2" style="text-align:center">${esc(C.R.name.trim())} <span class="muted">(${(C.p*100).toFixed(1)}%)</span></th>`).join("")}</tr>
     <tr>${Cs.map(()=>`<th>No. attributable</th><th>% of all cases</th>`).join("")}</tr></thead>
     <tbody>${GROUPS.map(g=>{ const ds=order.filter(g.has); if(!ds.length) return "";
@@ -2285,7 +2293,7 @@ $("#btn-csv").onclick=()=>{
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
       r.measure, S.convert!==false?"on":"off", r.rr, r.rrLo, r.rrHi,
       ...(r.pafOnly ? ["",r.paf,r.pafLo,r.pafHi,"","","",r.pif,r.pifLo,r.pifHi,"","","",""]
-        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc, outPick(r.deRow)?outSrcText(r.deRow):outDefault(r.deRow)?"PEACE default":"entered by user"].map(csvCell).join(","))); });
+        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc, outPick(r.deRow)?outSrcText(r.deRow):outDefault(r.deRow)?(r.lowRate?"PEACE default; no higher than the stillbirth rate, so number of cases not shown":"PEACE default"):"entered by user"].map(csvCell).join(","))); });
   download(`peace_results_${slug(S.region)}.csv`, "﻿"+lines.join("\r\n"), "text/csv");
 };
 const csvCell=v=>{ if(typeof v==="number") return isFinite(v)?String(+v.toPrecision(10)):""; const s=String(v); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
