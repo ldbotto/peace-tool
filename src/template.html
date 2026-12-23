@@ -111,6 +111,11 @@ td .help{margin:2px 0 0}
 .popline button:hover{border-color:var(--accent);color:var(--accent)}
 .popline button.dflt{background:var(--warn-bg);color:var(--warn);border-color:transparent}
 .popline .pop-note{flex-basis:100%;color:var(--muted);font-size:12.5px}
+.lead{font-size:19px;font-weight:700;line-height:1.35;color:var(--accent);margin:0 0 2px}
+.hl-parts{display:grid;grid-template-columns:1fr 1fr;gap:6px 26px;margin-top:6px}
+.hl-part h3{font-size:13px;letter-spacing:.02em;color:var(--accent);margin:0 0 2px}.hl-part p{margin:0;font-size:16px}
+.hl-part+.hl-part{border-left:1px solid var(--line);padding-left:24px}
+@media (max-width:760px){.hl-parts{grid-template-columns:1fr;gap:12px}.hl-part+.hl-part{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
 .headline{font-size:17px;line-height:1.5;margin:0 0 14px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius)}
 .red-btns{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px} .red-btns .btn[aria-pressed="true"]{border-color:var(--accent2);color:var(--accent2-text);font-weight:700}
 .grp-btn{font:inherit;font-weight:700;color:inherit;background:none;border:0;padding:6px 0;width:100%;text-align:left;cursor:pointer;text-transform:inherit;letter-spacing:inherit}
@@ -321,9 +326,9 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <button role="tab" data-tab="results" id="tabbtn-results" aria-controls="tab-results" aria-selected="false" tabindex="-1"><span class="lg">2 · Results by risk factor</span><span class="sm">2 · Results</span></button>
     <button role="tab" data-tab="folate" id="tabbtn-folate" aria-controls="tab-folate" aria-selected="false" tabindex="-1"><span class="lg">Folic acid &amp; NTDs</span><span class="sm">Folic acid</span></button>
     <button role="tab" data-tab="compare" id="tabbtn-compare" aria-controls="tab-compare" aria-selected="false" tabindex="-1"><span class="lg">Compare risk factors</span><span class="sm">Compare</span></button>
-    <button role="tab" class="extra" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1"><span class="lg">Explore the formulas</span><span class="sm">Formulas</span></button>
-    <button role="tab" class="extra" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1"><span class="lg">Odds ratios &amp; sources</span><span class="sm">Odds ratios</span></button>
     <button role="tab" class="extra" data-tab="limits" id="tabbtn-limits" aria-controls="tab-limits" aria-selected="false" tabindex="-1"><span class="lg">Interpreting the estimates</span><span class="sm">Interpreting</span></button>
+    <button role="tab" class="extra" data-tab="ors" id="tabbtn-ors" aria-controls="tab-ors" aria-selected="false" tabindex="-1"><span class="lg">Odds ratios &amp; sources</span><span class="sm">Odds ratios</span></button>
+    <button role="tab" class="extra" data-tab="explore" id="tabbtn-explore" aria-controls="tab-explore" aria-selected="false" tabindex="-1"><span class="lg">Learning center</span><span class="sm">Learning</span></button>
     <button role="tab" class="extra" data-tab="about" id="tabbtn-about" aria-controls="tab-about" aria-selected="false" tabindex="-1"><span class="lg">About &amp; FAQ</span><span class="sm">About</span></button>
   </nav><button type="button" id="nav-more" aria-expanded="false" aria-controls="tabs">More ▾</button></div>
 </header>
@@ -385,7 +390,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   <div class="grid2">
     <div class="panel">
       <h2>What drives the numbers</h2>
-      <p>Two quantities: <b>how common the exposure is</b> and <b>how strongly it is associated with the outcome</b>. A common exposure with a modest relative risk, such as smoking or obesity, can account for more cases than a rare exposure with a large one. <a href="#" data-goto="explore">Explore the formulas</a> shows this interactively.</p>
+      <p>Two quantities: <b>how common the exposure is</b> and <b>how strongly it is associated with the outcome</b>. A common exposure with a modest relative risk, such as smoking or obesity, can account for more cases than a rare exposure with a large one. The <a href="#" data-goto="explore">Learning center</a> shows this interactively.</p>
       <h2 style="margin-top:14px">Intended users</h2>
       <p>Public health planners, birth defects registries, clinicians and researchers. The outcomes covered also include maternal, pregnancy and child health.</p>
     </div>
@@ -405,13 +410,13 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <!-- ============ INPUTS ============ -->
 <section class="tab" id="tab-inputs" role="tabpanel" aria-labelledby="tabbtn-inputs" tabindex="-1" data-print="no">
   <div class="panel">
+    <p class="lead">Enter data for your population, or keep the published defaults.</p>
+    <p class="muted" style="margin:0 0 10px">Changes are saved in this browser; edited values are highlighted.</p>
     <div class="toolbar">
-      <div class="muted">Enter data for your population, or keep the published defaults. Changes are saved in this browser; edited values are highlighted.</div>
-      <span class="spacer"></span>
       <button class="btn" data-share>Copy link to these inputs</button>
       <button class="btn" id="btn-save">Save inputs to file</button>
       <button class="btn" id="btn-load">Load inputs from file</button>
-      <input type="file" id="file-load" accept=".json,application/json" hidden>
+      <input type="file" id="file-load" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain" hidden>
       <button class="btn" id="btn-reset">Reset all to defaults</button>
     </div>
     <details class="edits" id="edits"><summary></summary><ul></ul></details>
@@ -493,6 +498,20 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <textarea id="in-notes" rows="5" aria-label="Notes" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
   </div>
   <div class="no-print" style="text-align:right;margin:0 0 16px"><button type="button" class="btn primary" data-goto="results">See the results &rarr;</button></div>
+  <dialog id="load-dlg" aria-labelledby="load-title">
+    <div class="dlg-h"><h2 id="load-title">Load inputs from file</h2><span style="flex:1"></span><button class="btn tiny" data-load-x aria-label="Close">✕</button></div>
+    <div class="dlg-b">
+      <h3 style="margin:0 0 4px">A file saved by PEACE</h3>
+      <p style="margin:0 0 8px">Choose a file made earlier with <b>Save inputs to file</b>. Its name starts with <code>peace_inputs_</code> and ends in <code>.json</code>. It replaces all current inputs, and you can undo this. There is no need to write or edit such a file yourself.</p>
+      <button class="btn primary" id="load-choose">Choose a PEACE file…</button>
+      <div class="err" id="load-err" role="alert" style="margin-top:8px"></div>
+      <h3 style="margin:18px 0 4px">Your own data in a spreadsheet</h3>
+      <p style="margin:0 0 6px">Outcome rates can be uploaded or pasted. Use one row per outcome:</p>
+      <table style="margin:0 0 8px"><thead><tr><th style="text-align:left">outcome</th><th>rate per 10,000 births</th></tr></thead><tbody><tr><td>Spina bifida</td><td>4.9</td></tr><tr><td>Cleft palate</td><td>6.1</td></tr></tbody></table>
+      <p style="margin:0 0 8px">The template lists the outcome names PEACE recognises. Enter births and risk factor prevalence directly on this page.</p>
+      <button class="btn" id="load-template">Download template (CSV)</button> <button class="btn" id="load-paste">Paste or upload values…</button>
+    </div>
+  </dialog>
   <dialog id="paste-dlg" aria-labelledby="paste-title">
     <div class="dlg-h"><h2 id="paste-title">Paste or upload outcome prevalence</h2><span style="flex:1"></span><button class="btn tiny" id="paste-x" aria-label="Close">✕</button></div>
     <div class="dlg-b">
@@ -1657,9 +1676,35 @@ $("#btn-reset").onclick=()=>{ if(!confirm("Reset all inputs and odds ratios to t
 $("#btn-save").onclick=()=>{
   const out={app:"PEACE", version:1, saved:new Date().toISOString(), ...S};
   download(`peace_inputs_${slug(S.region)}.json`, JSON.stringify(out,null,2), "application/json"); };
-$("#btn-load").onclick=()=>$("#file-load").click();
+const loadDlg=$("#load-dlg");
+$("#btn-load").onclick=()=>{ $("#load-err").textContent=""; loadDlg.showModal(); };
+$("[data-load-x]").onclick=()=>loadDlg.close();
+$("#load-choose").onclick=()=>$("#file-load").click();
+$("#load-template").onclick=()=>$("#btn-template").click();
+const openPaste = text => { loadDlg.close(); $("#btn-paste").click(); if(text){ $("#paste-text").value=text; previewPaste(); } };
+$("#load-paste").onclick=()=>openPaste("");
+// values in a saved file that fail the input checks are removed, so the default is used, and counted
+function cleanFile(j){ let bad=0; const isObj=x=>x&&typeof x==="object"&&!Array.isArray(x), num=v=>typeof v==="number"&&isFinite(v);
+  if ("births" in j && !(num(j.births)&&j.births>0)){ delete j.births; bad++; }
+  if (!isObj(j.outcomes)) delete j.outcomes; else for(const k in j.outcomes) if(!num(j.outcomes[k])||checkOut(j.outcomes[k])){ delete j.outcomes[k]; bad++; }
+  if (!isObj(j.rf)) delete j.rf; else for(const id in j.rf){ const x=j.rf[id]; if(!isObj(x)){ delete j.rf[id]; bad++; continue; }
+    for(const k of ["prev","prevLo","prevHi","bias","reduction"]){ if(!(k in x) || ((k==="prevLo"||k==="prevHi")&&x[k]===null)) continue; const v=x[k];
+      if(!num(v) || (k==="reduction" ? v<0||v>100 : checkRf(k,v,String(v)))){ delete x[k]; bad++; } } }
+  if (!isObj(j.ors)) delete j.ors; else for(const id in j.ors) if(Array.isArray(j.ors[id])) j.ors[id].forEach((o,i)=>{ if(!isObj(o)||!["or","lo","hi"].every(k=>num(o[k])&&o[k]>0)){ j.ors[id][i]={}; bad++; } });
+  return bad; }
+function loadFile(text, name){
+  const err=m=>{ $("#load-err").textContent=m; if(!loadDlg.open) loadDlg.showModal(); };
+  if (!text.trim()) return err(`“${name}” is empty. Your inputs are unchanged.`);
+  let j; try{ j=JSON.parse(text.replace(/^\ufeff/,"")); }catch(e){
+    if (parsePaste(text).rows.some(r=>r.row!=null)) return openPaste(text);   // a table of outcome rates: handled by the paste window
+    return err(`“${name}” is not a file saved by PEACE, and no outcome names were recognised in it. Your inputs are unchanged.`); }
+  if (!j || typeof j!=="object" || !(j.app==="PEACE" || (j.rf && j.outcomes))) return err(`“${name}” is not a file saved by PEACE. Your inputs are unchanged.`);
+  const bad=cleanFile(j), backup=JSON.parse(JSON.stringify(S)), when=j.saved && !isNaN(Date.parse(j.saved)) ? new Date(j.saved).toLocaleDateString(undefined,{year:"numeric",month:"long",day:"numeric"}) : "";
+  applyShared(merge(j)); loadDlg.close(); const n=editList().length;
+  shareBar(`<span><b>Inputs loaded from file</b> (${[S.region.trim()&&esc(S.region.trim()), when&&`saved ${esc(when)}`, `${n} value${n===1?"":"s"} changed from the defaults`].filter(Boolean).join(" · ")}).${bad?` ${bad} value${bad===1?" was":"s were"} not valid and ${bad===1?"was":"were"} left at the default.`:""}</span> <button class="btn tiny" data-undo>Undo: restore my inputs</button> <button class="btn tiny" data-close>Close</button>`);
+  $("#share-bar [data-undo]").onclick=()=>{ applyShared(backup); shareBar(`<span>Your inputs are restored.</span> <button class="btn tiny" data-close>Close</button>`); }; }
 $("#file-load").onchange=e=>{ const f=e.target.files[0]; if(!f) return; const rd=new FileReader();
-  rd.onload=()=>{ try{ S=merge(JSON.parse(rd.result)); ORINV.clear(); save(); buildInputs(); renderAll(); }catch(err){ alert("Could not read that file: "+err.message); } };
+  rd.onload=()=>loadFile(String(rd.result), f.name);
   rd.readAsText(f); e.target.value=""; };
 
 // ----- paste or upload outcome prevalence -----
@@ -1763,16 +1808,19 @@ const listNames = ds => ds.map(d=>lowerFirst(outName[d].trim())).join(", ");
 function headline(C, rows, rfl){
   const miss=noEstimate(C.R), missT=miss.length?` <span class="small muted">Selected, but PEACE has no estimate for ${rfl}: ${esc(listNames(miss))}. This does not mean there is no association.</span>`:"";
   if(!rows.length && !C.rows.length) return `None of the selected outcomes has an estimate for ${rfl}. <button type="button" class="btn tiny" data-jump="only-1">Change the selection</button>${missT}`;
-  const place=placeName(), able=rows.filter(r=>!r.pafOnly && r.att>0), anyCa=rows.some(r=>groupOf(r.deRow).id==="ca"), ca=anyCa ? able.filter(r=>groupOf(r.deRow).id==="ca") : able, noun=anyCa?"congenital anomaly":"outcome", own=selOn()?" among those selected":"", most=L=>[...L].sort((a,b)=>b.att-a.att)[0];
-  const local=able.filter(r=>!outDefault(r.deRow)), r=place ? most(local.filter(r=>ca.includes(r))) || most(local) : most(ca);
-  const chk=presetCheck(S.active), warn=missT+(chk?`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> ${esc(chk)} <button type="button" class="btn tiny" data-jump="rf-${S.active}-prev">Enter a local figure</button></span>`:"")+partsWarn(); function partsWarn(){ const tc=totalsCheck(S.active); return tc.length?`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> ${totalsText(tc)} <button type="button" class="btn tiny" data-jump="out-${tc[0].row}">Show</button></span>`:""; }
-  if(!r && place && ca.length){ const s=[...ca].sort((a,b)=>b.paf-a.paf)[0], q=v=>fP(v, s.paf<0.001 ? 2 : 1);
-    return `In ${esc(place)}, an estimated <b>${q(s.paf)}</b> of cases of <b>${esc(lowerFirst(s.name.trim()))}</b> are attributable to ${rfl}, if the association is causal; 95% uncertainty interval ${q(s.pafLo)}–${q(s.pafHi)}. <span class="small muted">This is the ${noun} with the largest share${own}. No number of cases is quoted, because these outcome rates are PEACE defaults, not figures for ${esc(place)}. <button type="button" class="btn tiny" data-jump="out-filter">Enter local rates</button></span>${warn}`; }
-  const pc = v => fP(v, r.paf<0.001 || (r.pafLo>0 && r.pafLo<0.0005) ? 2 : 1); // very small shares need a second decimal
-  if(!r) return `No number of ${anyCa?"congenital anomalies":"cases"} attributable to ${rfl} can be shown at these values. The table below gives the attributable fraction.${warn}`;
-  return `${place?`In ${esc(place)}`:"In this population"}, with ${nfInt.format(S.births)} births, ${r.att<1?`<b>fewer than 1</b>`:`an estimated <b>${fC(r.att)}</b>`} of about ${fC(r.K)} expected cases of <b>${esc(lowerFirst(r.name.trim()))}</b> ${r.att<1?"is":"are"} attributable to ${rfl}, if the association is causal: <b>${pc(r.paf)}</b>, 95% uncertainty interval ${pc(r.pafLo)}–${pc(r.pafHi)}.`
-    +(C.red>0?` Reducing exposure by ${S.rf[S.active].reduction}% would avoid ${r.prevented<1?"":"at most about "}<b style="color:var(--accent2-text)">${r.prevented<1?"fewer than 1":fC(r.prevented)}</b>.`:"")
-    +` <span class="small muted">${selOn()&&C.rows.length===1?"This is the only selected outcome with an estimate for this risk factor.":(place?`This is the ${ca.includes(r)?noun:"outcome"} with the most attributable cases among ${selOn()?"the selected outcomes":"those"} with a country estimate or a rate you entered.`:`This is the ${noun} with the most attributable cases${own}.`)+` All ${selOn()?"selected ":""}outcomes are below.`}</span>`+warn; }
+  const place=placeName(), red=S.rf[S.active].reduction, most=(L,k)=>[...L].sort((a,b)=>b[k]-a[k])[0], groups=byGroup(rows);
+  const chk=presetCheck(S.active), tc=totalsCheck(S.active), line=x=>`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> ${x}</span>`;
+  const warn=(chk?line(`${esc(chk)} <button type="button" class="btn tiny" data-jump="rf-${S.active}-prev">Enter a local figure</button>`):"")+(tc.length?line(`${totalsText(tc)} <button type="button" class="btn tiny" data-jump="out-${tc[0].row}">Show</button>`):"");
+  // one finding for each outcome group
+  const part=({g,rows:R})=>{ const able=R.filter(r=>!r.pafOnly && r.att>0), r=most(place ? able.filter(r=>!outDefault(r.deRow)) : able,"att"), s=r||most(able,"paf"), noun=g.id==="ca"?"congenital anomalies":"these outcomes", only=R.length===1;
+    if(!s) return `<p>The number of cases cannot be shown at these values. The table below gives the attributable fraction.</p>`;
+    const pc=v=>fP(v, s.paf<0.001 || (s.pafLo>0 && s.pafLo<0.0005) ? 2 : 1), nm=`<b>${esc(lowerFirst(s.name.trim()))}</b>`, ui=`95% uncertainty interval ${pc(s.pafLo)}–${pc(s.pafHi)}`; // very small shares need a second decimal
+    if(!r) return `<p>An estimated <b>${pc(s.paf)}</b> of cases of ${nm} are attributable to ${rfl}, if the association is causal (${ui}). <span class="small muted">${only?"":`Largest share among ${selOn()?"the selected ":""}${noun}. `}No number of cases is given, because ${only?"this outcome rate is a PEACE default":"these outcome rates are PEACE defaults"}, not ${only?"a figure":"figures"} for ${esc(place)}. <button type="button" class="btn tiny" data-jump="out-filter">Enter local rates</button></span></p>`;
+    return `<p>${r.att<1?"<b>Fewer than 1</b>":`An estimated <b>${fC(r.att)}</b>`} of about ${fC(r.K)} expected cases of ${nm} ${r.att<1?"is":"are"} attributable to ${rfl}, if the association is causal: <b>${pc(r.paf)}</b> (${ui}).`
+      +(C.red>0?` Reducing exposure by ${red}% would avoid ${r.prevented<1?"":"at most about "}<b style="color:var(--accent2-text)">${r.prevented<1?"fewer than 1":fC(r.prevented)}</b>.`:"")
+      +(only?"":` <span class="small muted">Most attributable cases among ${selOn()?"the selected ":""}${noun}${place?" with a country estimate or a rate you entered":""}.</span>`)+`</p>`; };
+  if(!groups.length) return `The number of cases cannot be shown at these values. The table below gives the attributable fraction.${missT}${warn}`;
+  return `<div class="hl-pop">${place?`In ${esc(place)}`:"In this population"}, with ${nfInt.format(S.births)} births:</div><div class="hl-parts">${groups.map(x=>`<div class="hl-part"><h3>${esc(x.g.label)}</h3>${part(x)}</div>`).join("")}</div>`+missT+warn; }
 
 // ---------- results ----------
 function renderResults(){

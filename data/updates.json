@@ -903,7 +903,7 @@
     },
     "What is the population attributable fraction?": {
       "q": "What is the population attributable fraction?",
-      "a": "The population attributable fraction is the proportion of cases of an outcome in a population that would not have occurred if the exposure had been absent, assuming that the exposure causes the outcome. It depends on two quantities: how common the exposure is and how strongly it increases the risk of the outcome (the relative risk). The Explore the formulas tab shows how the two combine."
+      "a": "The population attributable fraction is the proportion of cases of an outcome in a population that would not have occurred if the exposure had been absent, assuming that the exposure causes the outcome. It depends on two quantities: how common the exposure is and how strongly it increases the risk of the outcome (the relative risk). The Learning center tab shows how the two combine."
     },
     "So what can PEACE do for me?": {
       "q": "What does PEACE calculate?",
@@ -943,7 +943,7 @@
     },
     "How do I actually use this tool?": {
       "q": "How is the tool organised?",
-      "a": "Start here introduces the concepts, Population inputs takes the data, and Results by risk factor presents the estimates. Folic acid & NTDs covers neural tube defects preventable with folic acid. Explore the formulas shows how the attributable fraction responds to its inputs. Results can be downloaded (CSV) or printed, and inputs can be saved to a file and reloaded."
+      "a": "Start here introduces the concepts, Population inputs takes the data, and Results by risk factor presents the estimates. Folic acid & NTDs covers neural tube defects preventable with folic acid. The Learning center shows how the attributable fraction responds to its inputs. Results can be downloaded (CSV) or printed, and inputs can be saved to a file and reloaded."
     },
     "What if I have questions?": {
       "q": "Whom can I contact with questions?",
