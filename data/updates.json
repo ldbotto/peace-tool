@@ -356,12 +356,16 @@
   },
   "exposurePresets": {
     "diabetes": {
-      "prompt": "Use a pooled regional estimate…",
+      "prompt": "Use a national or regional estimate…",
       "about": "pre-gestational diabetes estimates",
+      "recent": [
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 1.1, "source": "AIHW", "measure": "pre-existing diabetes among women who gave birth", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 0.54, "lo": 0.42, "hi": 0.69, "source": "French National Perinatal Survey", "measure": "type 1 or type 2 diabetes before pregnancy", "detail": "Metropolitan France, women with a live birth. Calculated by PEACE from 65 of 12,014 women; previous gestational diabetes is not included.", "ref": "Enquête nationale périnatale, rapport 2021, table 22. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"}
+      ],
       "source": "Chivese 2022, pooled estimate",
       "flag": "few countries per region",
       "caution": "Undiagnosed diabetes is mostly not counted, and older studies may understate current prevalence. Prefer a national figure.",
-      "note": "Pre-gestational diabetes (type 1 or 2) in pregnancy, pooled by International Diabetes Federation region, with 95% confidence intervals. Studies published 2010–2020 from 17 countries; differences between studies are large (I² 91.5% or higher), and the authors caution against applying the estimates to countries without data. Not offered: Africa (two studies, both from Ethiopia) and Asia (one study from China carries 98.6% of the weight; interval 0.0–4.2%). No studies from South America were found. Country estimates are not offered because their published intervals do not reflect the differences between studies. The interval for the Middle East and North Africa follows the text and figure 3 of the paper (1.8–3.1); its abstract gives 1.5–3.1. Source: Chivese T, Hoegfeldt CA, Werfalli M, et al. IDF Diabetes Atlas: The prevalence of pre-existing diabetes in pregnancy – A systematic review and meta-analysis of studies published during 2010–2020. Diabetes Res Clin Pract. 2022;183:109049. https://doi.org/10.1016/j.diabres.2021.109049",
+      "note": "Pre-gestational diabetes (type 1 or 2) in pregnancy, pooled by International Diabetes Federation region, with 95% confidence intervals. Studies published 2010–2020 from 17 countries; differences between studies are large (I² 91.5% or higher), and the authors caution against applying the estimates to countries without data. Not offered: Africa (two studies, both from Ethiopia) and Asia (one study from China carries 98.6% of the weight; interval 0.0–4.2%). No studies from South America were found. Country estimates from this source are not offered because their published intervals do not reflect the differences between studies. The interval for the Middle East and North Africa follows the text and figure 3 of the paper (1.8–3.1); its abstract gives 1.5–3.1. Source: Chivese T, Hoegfeldt CA, Werfalli M, et al. IDF Diabetes Atlas: The prevalence of pre-existing diabetes in pregnancy – A systematic review and meta-analysis of studies published during 2010–2020. Diabetes Res Clin Pract. 2022;183:109049. https://doi.org/10.1016/j.diabres.2021.109049",
       "options": [
         {"label": "Australasia", "prev": 0.6, "lo": 0.4, "hi": 1.0, "detail": "Studies from Australia, Fiji and New Zealand."},
         {"label": "Europe", "prev": 0.5, "lo": 0.4, "hi": 0.7, "detail": "Studies from Finland, Malta, Spain, Sweden and the United Kingdom."},
@@ -371,8 +375,12 @@
       ]
     },
     "obesity": {
-      "prompt": "Use a WHO estimate for all women 18+…",
-      "about": "WHO obesity estimates",
+      "prompt": "Use a national or WHO estimate…",
+      "about": "obesity estimates",
+      "recent": [
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 23.6, "source": "AIHW", "measure": "obesity among women who gave birth", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 14.4, "lo": 13.8, "hi": 15.1, "source": "French National Perinatal Survey", "measure": "obesity before pregnancy", "detail": "Metropolitan France, women with a live birth. Range calculated by PEACE from 1,555 of 10,780 women.", "ref": "Enquête nationale périnatale, rapport 2021, table 10. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"}
+      ],
       "source": "WHO estimate for all women aged 18+, 2024",
       "flag": "may overstate obesity before pregnancy",
       "check": "The obesity prevalence is for all women aged 18 and over and may overstate obesity before pregnancy.",
@@ -589,10 +597,10 @@
       "check": "The smoking prevalence comes from studies published 1985–2016 and may be outdated.",
       "checkShort": "may be outdated",
       "recent": [
-        {"code": "AUS", "id": "AUS-2023", "label": "Australia", "year": "2023", "prev": 7.8, "source": "AIHW", "measure": "smoking at any time during pregnancy", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: smoking during pregnancy. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/antenatal-period/smoking-during-pregnancy"},
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 6.6, "source": "AIHW", "measure": "smoking at any time during pregnancy", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
         {"code": "CAN", "id": "CAN-2022", "label": "Canada", "year": "2022", "prev": 4.2, "source": "Public Health Agency of Canada", "measure": "smoking during pregnancy, self-reported", "detail": "From the Canadian Community Health Survey.", "ref": "Public Health Agency of Canada. Perinatal Health Indicators Data Tool, 2024 edition. https://health-infobase.canada.ca/phi/"},
         {"code": "CZE", "id": "CZE-2024", "label": "Czechia", "year": "2023/2024", "prev": 9.0, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},
-        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 12.2, "source": "French National Perinatal Survey", "measure": "at least one cigarette a day in the third trimester", "detail": "Metropolitan France. Excludes women who stopped earlier in pregnancy.", "ref": "Enquête nationale périnatale, rapport 2021. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 12.2, "lo": 11.6, "hi": 12.8, "source": "French National Perinatal Survey", "measure": "at least one cigarette a day in the third trimester", "detail": "Metropolitan France, women with a live birth. Excludes women who stopped earlier in pregnancy: 20.4% (19.6–21.2) smoked when they learned they were pregnant, which may be more relevant to birth defects.", "ref": "Enquête nationale périnatale, rapport 2021, table 11. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"},
         {"code": "NZL", "id": "NZL-2021", "label": "New Zealand", "year": "2021", "prev": 7.3, "source": "Environmental Health Intelligence NZ", "measure": "smoking two weeks after birth", "detail": "May differ from smoking during pregnancy.", "ref": "Environmental Health Intelligence NZ. Maternal smoking, 2024. https://www.ehinz.ac.nz/assets/Surveillance-reports/Released_2024/maternal-smoking-2024.pdf"},
         {"code": "NOR", "id": "NOR-2024", "label": "Norway", "year": "2023/2024", "prev": 1.0, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Reported as 1%. Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},
         {"code": "SVN", "id": "SVN-2024", "label": "Slovenia", "year": "2023/2024", "prev": 9.9, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},

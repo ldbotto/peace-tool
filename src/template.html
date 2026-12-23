@@ -431,7 +431,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking, obesity, stillbirth, infant death and preterm birth. All can be changed, and a name or figure you typed yourself is kept. For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking, obesity, diabetes, stillbirth, infant death and preterm birth. All can be changed, and a name or figure you typed yourself is kept. For a state, province, city or other area, skip this and enter your own.</span>
           <span class="hint" id="country-done" aria-live="polite" style="color:var(--ink)"></span>
         </label>
         <label class="field">1. Name of your country or area
@@ -970,8 +970,8 @@ const COUNTRY = Object.fromEntries(BIRTHS.countries.map(([code,name,births])=>[c
 const hasCountry = c => typeof c==="string" && Object.prototype.hasOwnProperty.call(COUNTRY,c);
 const PRESETS = UPDATES.exposurePresets||{};
 // recent national figures come first, so they are used before the older international estimates for the same country
-Object.values(PRESETS).forEach(P=>{ if(!P.recent) return; P.options=[...P.recent.map(o=>({...o, lo:null, hi:null})), ...P.options];
-  P.note+=" Recent national figures are used instead for: "+P.recent.map(o=>`${o.label} (${o.prev.toFixed(1)}%, ${o.year})`).join(", ")+"."; });
+Object.values(PRESETS).forEach(P=>{ if(!P.recent) return; P.options=[...P.recent.map(o=>({lo:null, hi:null, ...o})), ...P.options];
+  P.note+=" Recent national figures are used instead for: "+P.recent.map(o=>`${o.label} (${o.prev}%, ${o.year})`).join(", ")+"."; });
 // published country estimates of outcome prevalence (UN IGME, WHO/UNICEF), by data-entry row: [value, low, high] per 10,000
 const OUTP = UPDATES.outcomePresets||{}, OUTP_ROWS = Object.keys(OUTP).map(Number), STILLBIRTH_ROW = 17, PERINATAL_ROW = 18;
 const outEst = (row, code=S.country) => { const v = code && OUTP[row] && OUTP[row].values[code]; return v ? {v:v[0], lo:v[1], hi:v[2]} : null; };
@@ -1441,7 +1441,7 @@ const presetIndex = id => { const st=S.rf[id], i=PRESETS[id].options.findIndex(o
   return v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi ? i : -1; };
 const presetUsed = id => PRESETS[id] ? PRESETS[id].options[presetIndex(id)]||null : null;
 const presetSource = (id,o) => o.year ? `${o.source}, ${o.year}: ${o.measure}` : `${PRESETS[id].source}: ${o.label}${o.modelled?" (modelled)":""}`;
-const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}%${o.year?`, national figure ${o.year}`:` (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}`}</option>`,
+const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.year?fDef(o.prev):o.prev.toFixed(1)}%${o.year?`${o.lo==null?"":` (${fDef(o.lo)}–${fDef(o.hi)})`}, national figure ${o.year}`:` (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}`}</option>`,
   own=S.country ? P.options.map((o,i)=>o.code===S.country?i:-1).filter(i=>i>=0) : [], grp=(label,test)=>{ const h=P.options.map((o,i)=>!own.includes(i) && test(o)?opt(o,i):"").join(""); return h && `<optgroup label="${label}">${h}</optgroup>`; };
   return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own.length?`<optgroup label="Your country">${own.map(i=>opt(P.options[i],i)).join("")}</optgroup>`:"")+grp("Recent national figures",o=>o.year)+grp("Regions",o=>!o.code)+grp("Countries",o=>o.code&&!o.year); };
 const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan="4" style="text-align:left"><div style="contain:inline-size"><label for="preset-${r.id}">No local figure?</label>
@@ -1473,7 +1473,7 @@ function buildInputs(){
      <td class="num-in"><input type="number" step="any" min="0" id="out-${o.row}" data-out="${o.row}" aria-label="${nm}: prevalence per 10,000 births" aria-describedby="err-out-${o.row}"></td>
      <td class="muted def">${fDef(o.prev)}${infoBtn(`default prevalence of ${o.name}`, OUT_SRC[o.row])}</td>
      <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default" aria-label="Reset ${nm} to default">↺</button></td></tr>`; }).join("")).join("");
-  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`+(PRESETS[r.id].recent||[]).map(o=>`<li><b>${esc(o.label)}.</b> ${linkify(`${o.prev.toFixed(1)}%, ${o.year}: ${o.measure}. ${o.detail||""} Source: ${o.ref}`)}</li>`).join(""):""}`).join("");
+  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`+(PRESETS[r.id].recent||[]).map(o=>`<li><b>${esc(o.label)}.</b> ${linkify(`${o.prev}%, ${o.year}: ${o.measure}. ${o.detail||""} Source: ${o.ref}`)}</li>`).join(""):""}`).join("");
   $("#out-refs").innerHTML = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>`<li>${linkify(x)}</li>`).join("");
   $("#out-refs").insertAdjacentHTML("afterbegin", OUTP_ROWS.map(r=>`<li><b>By country.</b> ${linkify(OUTP[r].note)}</li>`).join(""));
   $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births")); birthsSrc();
@@ -1494,9 +1494,9 @@ function syncInputs(){
   $$("#rf-inputs select").forEach(s=>{ const id=s.dataset.preset, P=PRESETS[id], k=presetIndex(id);
      s.value = k<0 ? "" : String(k);
      const o=P.options[k], c=COUNTRY[S.country], parts=[];
-     if (!o){ if (c && P.options.some(x=>x.code) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
+     if (!o){ if (c && P.options.some(x=>x.code&&!x.year) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
      else { if (o.code && c && o.code!==S.country) parts.push(`This estimate is for ${o.label}, not ${c.name}.`);
-       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.year) parts.push(`${o.source}, ${o.year}: ${o.measure}. ${o.detail||""} No range was published, so the intervals reflect the odds ratios only, unless you enter one.`);
+       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.year) parts.push(`${o.source}, ${o.year}: ${o.measure}. ${o.detail||""}${o.lo==null?" No range was published, so the intervals reflect the odds ratios only, unless you enter one.":""}`);
        else { if (o.detail) parts.push(o.detail); if (P.caution) parts.push(P.caution); if (P.options.some(x=>x.year && x.code===o.code)) parts.push("A more recent national figure is available in this list."); }
        if (o.lo===0) parts.push(`The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0, so prevalence is simulated with a different distribution (see Interpreting the estimates, section 7).`); }
      $("#preset-note-"+id).textContent = parts.join(" "); });
@@ -1590,9 +1590,11 @@ function jumpTo(t){
 const isDefaultPrev = id => ["prev","prevLo","prevHi"].every(k=>same(S.rf[id][k],DEF.rf[id][k]));
 const isUSData = id => S.country==="USA" && isDefaultPrev(id);
 function fillPrevalence(code){
-  DATA.riskFactors.forEach(({id})=>{ const P=PRESETS[id]; if(!P || !P.options.some(o=>o.code)) return;   // diabetes has regional estimates only
+  DATA.riskFactors.forEach(({id})=>{ const P=PRESETS[id]; if(!P || !P.options.some(o=>o.code)) return;
     if (!presetUsed(id) && !isDefaultPrev(id)) return;
-    const o = code && code!=="USA" ? P.options.find(o=>o.code===code) : null, v = o ? presetVals(o) : DEF.rf[id];
+    const o = code && code!=="USA" ? P.options.find(o=>o.code===code) : null, cur=presetUsed(id);
+    if (!o && cur && !cur.code && !P.options.some(x=>x.code&&!x.year)) return;   // diabetes: few countries have a figure, so a regional estimate chosen by the user stays
+    const v = o ? presetVals(o) : DEF.rf[id];
     if (!code && !(presetUsed(id)||{}).code) return;   // "other area": a regional estimate stays
     if (o) S.pick[id]=optCode(o); else delete S.pick[id];
     ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); }); }); }
