@@ -431,7 +431,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking, obesity, stillbirth, infant death and preterm birth. All can be changed, and a name or figure you typed yourself is kept. For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking, obesity, diabetes, stillbirth, infant death and preterm birth. All can be changed, and a name or figure you typed yourself is kept. For a state, province, city or other area, skip this and enter your own.</span>
           <span class="hint" id="country-done" aria-live="polite" style="color:var(--ink)"></span>
         </label>
         <label class="field">1. Name of your country or area
@@ -2297,12 +2297,16 @@ const UPDATES = {
   },
   "exposurePresets": {
     "diabetes": {
-      "prompt": "Use a pooled regional estimate…",
+      "prompt": "Use a national or regional estimate…",
       "about": "pre-gestational diabetes estimates",
+      "recent": [
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 1.1, "source": "AIHW", "measure": "pre-existing diabetes among women who gave birth", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 0.54, "lo": 0.42, "hi": 0.69, "source": "French National Perinatal Survey", "measure": "type 1 or type 2 diabetes before pregnancy", "detail": "Metropolitan France, women with a live birth. Calculated by PEACE from 65 of 12,014 women; previous gestational diabetes is not included.", "ref": "Enquête nationale périnatale, rapport 2021, table 22. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"}
+      ],
       "source": "Chivese 2022, pooled estimate",
       "flag": "few countries per region",
       "caution": "Undiagnosed diabetes is mostly not counted, and older studies may understate current prevalence. Prefer a national figure.",
-      "note": "Pre-gestational diabetes (type 1 or 2) in pregnancy, pooled by International Diabetes Federation region, with 95% confidence intervals. Studies published 2010–2020 from 17 countries; differences between studies are large (I² 91.5% or higher), and the authors caution against applying the estimates to countries without data. Not offered: Africa (two studies, both from Ethiopia) and Asia (one study from China carries 98.6% of the weight; interval 0.0–4.2%). No studies from South America were found. Country estimates are not offered because their published intervals do not reflect the differences between studies. The interval for the Middle East and North Africa follows the text and figure 3 of the paper (1.8–3.1); its abstract gives 1.5–3.1. Source: Chivese T, Hoegfeldt CA, Werfalli M, et al. IDF Diabetes Atlas: The prevalence of pre-existing diabetes in pregnancy – A systematic review and meta-analysis of studies published during 2010–2020. Diabetes Res Clin Pract. 2022;183:109049. https://doi.org/10.1016/j.diabres.2021.109049",
+      "note": "Pre-gestational diabetes (type 1 or 2) in pregnancy, pooled by International Diabetes Federation region, with 95% confidence intervals. Studies published 2010–2020 from 17 countries; differences between studies are large (I² 91.5% or higher), and the authors caution against applying the estimates to countries without data. Not offered: Africa (two studies, both from Ethiopia) and Asia (one study from China carries 98.6% of the weight; interval 0.0–4.2%). No studies from South America were found. Country estimates from this source are not offered because their published intervals do not reflect the differences between studies. The interval for the Middle East and North Africa follows the text and figure 3 of the paper (1.8–3.1); its abstract gives 1.5–3.1. Source: Chivese T, Hoegfeldt CA, Werfalli M, et al. IDF Diabetes Atlas: The prevalence of pre-existing diabetes in pregnancy – A systematic review and meta-analysis of studies published during 2010–2020. Diabetes Res Clin Pract. 2022;183:109049. https://doi.org/10.1016/j.diabres.2021.109049",
       "options": [
         {"label": "Australasia", "prev": 0.6, "lo": 0.4, "hi": 1.0, "detail": "Studies from Australia, Fiji and New Zealand."},
         {"label": "Europe", "prev": 0.5, "lo": 0.4, "hi": 0.7, "detail": "Studies from Finland, Malta, Spain, Sweden and the United Kingdom."},
@@ -2312,8 +2316,12 @@ const UPDATES = {
       ]
     },
     "obesity": {
-      "prompt": "Use a WHO estimate for all women 18+…",
-      "about": "WHO obesity estimates",
+      "prompt": "Use a national or WHO estimate…",
+      "about": "obesity estimates",
+      "recent": [
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 23.6, "source": "AIHW", "measure": "obesity among women who gave birth", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 14.4, "lo": 13.8, "hi": 15.1, "source": "French National Perinatal Survey", "measure": "obesity before pregnancy", "detail": "Metropolitan France, women with a live birth. Range calculated by PEACE from 1,555 of 10,780 women.", "ref": "Enquête nationale périnatale, rapport 2021, table 10. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"}
+      ],
       "source": "WHO estimate for all women aged 18+, 2024",
       "flag": "may overstate obesity before pregnancy",
       "check": "The obesity prevalence is for all women aged 18 and over and may overstate obesity before pregnancy.",
@@ -2530,10 +2538,10 @@ const UPDATES = {
       "check": "The smoking prevalence comes from studies published 1985–2016 and may be outdated.",
       "checkShort": "may be outdated",
       "recent": [
-        {"code": "AUS", "id": "AUS-2023", "label": "Australia", "year": "2023", "prev": 7.8, "source": "AIHW", "measure": "smoking at any time during pregnancy", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: smoking during pregnancy. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/contents/antenatal-period/smoking-during-pregnancy"},
+        {"code": "AUS", "id": "AUS-2024", "label": "Australia", "year": "2024", "prev": 6.6, "source": "AIHW", "measure": "smoking at any time during pregnancy", "ref": "Australian Institute of Health and Welfare. Australia’s mothers and babies: mothers and babies dashboard, accessed 23 December 2026. https://www.aihw.gov.au/reports/mothers-babies/australias-mothers-babies/mothers-and-babies-dashboard"},
         {"code": "CAN", "id": "CAN-2022", "label": "Canada", "year": "2022", "prev": 4.2, "source": "Public Health Agency of Canada", "measure": "smoking during pregnancy, self-reported", "detail": "From the Canadian Community Health Survey.", "ref": "Public Health Agency of Canada. Perinatal Health Indicators Data Tool, 2024 edition. https://health-infobase.canada.ca/phi/"},
         {"code": "CZE", "id": "CZE-2024", "label": "Czechia", "year": "2023/2024", "prev": 9.0, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},
-        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 12.2, "source": "French National Perinatal Survey", "measure": "at least one cigarette a day in the third trimester", "detail": "Metropolitan France. Excludes women who stopped earlier in pregnancy.", "ref": "Enquête nationale périnatale, rapport 2021. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"},
+        {"code": "FRA", "id": "FRA-2021", "label": "France", "year": "2021", "prev": 12.2, "lo": 11.6, "hi": 12.8, "source": "French National Perinatal Survey", "measure": "at least one cigarette a day in the third trimester", "detail": "Metropolitan France, women with a live birth. Excludes women who stopped earlier in pregnancy: 20.4% (19.6–21.2) smoked when they learned they were pregnant, which may be more relevant to birth defects.", "ref": "Enquête nationale périnatale, rapport 2021, table 11. https://www.santepubliquefrance.fr/sites/default/files/rdd/document/2022-10_rapport_ENP2021.pdf"},
         {"code": "NZL", "id": "NZL-2021", "label": "New Zealand", "year": "2021", "prev": 7.3, "source": "Environmental Health Intelligence NZ", "measure": "smoking two weeks after birth", "detail": "May differ from smoking during pregnancy.", "ref": "Environmental Health Intelligence NZ. Maternal smoking, 2024. https://www.ehinz.ac.nz/assets/Surveillance-reports/Released_2024/maternal-smoking-2024.pdf"},
         {"code": "NOR", "id": "NOR-2024", "label": "Norway", "year": "2023/2024", "prev": 1.0, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Reported as 1%. Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},
         {"code": "SVN", "id": "SVN-2024", "label": "Slovenia", "year": "2023/2024", "prev": 9.9, "source": "Euro-Peristat", "measure": "smoking in the third trimester", "detail": "Excludes women who stopped earlier in pregnancy.", "ref": "National level data collection on risk factors in pregnancy in Europe. Eur J Public Health (abstract). https://doi.org/10.1093/eurpub/ckag169.224"},
@@ -3319,8 +3327,8 @@ const COUNTRY = Object.fromEntries(BIRTHS.countries.map(([code,name,births])=>[c
 const hasCountry = c => typeof c==="string" && Object.prototype.hasOwnProperty.call(COUNTRY,c);
 const PRESETS = UPDATES.exposurePresets||{};
 // recent national figures come first, so they are used before the older international estimates for the same country
-Object.values(PRESETS).forEach(P=>{ if(!P.recent) return; P.options=[...P.recent.map(o=>({...o, lo:null, hi:null})), ...P.options];
-  P.note+=" Recent national figures are used instead for: "+P.recent.map(o=>`${o.label} (${o.prev.toFixed(1)}%, ${o.year})`).join(", ")+"."; });
+Object.values(PRESETS).forEach(P=>{ if(!P.recent) return; P.options=[...P.recent.map(o=>({lo:null, hi:null, ...o})), ...P.options];
+  P.note+=" Recent national figures are used instead for: "+P.recent.map(o=>`${o.label} (${o.prev}%, ${o.year})`).join(", ")+"."; });
 // published country estimates of outcome prevalence (UN IGME, WHO/UNICEF), by data-entry row: [value, low, high] per 10,000
 const OUTP = UPDATES.outcomePresets||{}, OUTP_ROWS = Object.keys(OUTP).map(Number), STILLBIRTH_ROW = 17, PERINATAL_ROW = 18;
 const outEst = (row, code=S.country) => { const v = code && OUTP[row] && OUTP[row].values[code]; return v ? {v:v[0], lo:v[1], hi:v[2]} : null; };
@@ -3790,7 +3798,7 @@ const presetIndex = id => { const st=S.rf[id], i=PRESETS[id].options.findIndex(o
   return v.prev===st.prev && v.prevLo===st.prevLo && v.prevHi===st.prevHi ? i : -1; };
 const presetUsed = id => PRESETS[id] ? PRESETS[id].options[presetIndex(id)]||null : null;
 const presetSource = (id,o) => o.year ? `${o.source}, ${o.year}: ${o.measure}` : `${PRESETS[id].source}: ${o.label}${o.modelled?" (modelled)":""}`;
-const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.prev.toFixed(1)}%${o.year?`, national figure ${o.year}`:` (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}`}</option>`,
+const presetOptions = id => { const P=PRESETS[id], opt=(o,i)=>`<option value="${i}">${esc(o.label)}: ${o.year?fDef(o.prev):o.prev.toFixed(1)}%${o.year?`${o.lo==null?"":` (${fDef(o.lo)}–${fDef(o.hi)})`}, national figure ${o.year}`:` (${o.lo.toFixed(1)}–${o.hi.toFixed(1)})${o.modelled?", modelled":""}`}</option>`,
   own=S.country ? P.options.map((o,i)=>o.code===S.country?i:-1).filter(i=>i>=0) : [], grp=(label,test)=>{ const h=P.options.map((o,i)=>!own.includes(i) && test(o)?opt(o,i):"").join(""); return h && `<optgroup label="${label}">${h}</optgroup>`; };
   return `<option value="">${esc(P.prompt||"Use a regional estimate…")}</option>`+(own.length?`<optgroup label="Your country">${own.map(i=>opt(P.options[i],i)).join("")}</optgroup>`:"")+grp("Recent national figures",o=>o.year)+grp("Regions",o=>!o.code)+grp("Countries",o=>o.code&&!o.year); };
 const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan="4" style="text-align:left"><div style="contain:inline-size"><label for="preset-${r.id}">No local figure?</label>
@@ -3822,7 +3830,7 @@ function buildInputs(){
      <td class="num-in"><input type="number" step="any" min="0" id="out-${o.row}" data-out="${o.row}" aria-label="${nm}: prevalence per 10,000 births" aria-describedby="err-out-${o.row}"></td>
      <td class="muted def">${fDef(o.prev)}${infoBtn(`default prevalence of ${o.name}`, OUT_SRC[o.row])}</td>
      <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default" aria-label="Reset ${nm} to default">↺</button></td></tr>`; }).join("")).join("");
-  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`+(PRESETS[r.id].recent||[]).map(o=>`<li><b>${esc(o.label)}.</b> ${linkify(`${o.prev.toFixed(1)}%, ${o.year}: ${o.measure}. ${o.detail||""} Source: ${o.ref}`)}</li>`).join(""):""}`).join("");
+  $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`+(PRESETS[r.id].recent||[]).map(o=>`<li><b>${esc(o.label)}.</b> ${linkify(`${o.prev}%, ${o.year}: ${o.measure}. ${o.detail||""} Source: ${o.ref}`)}</li>`).join(""):""}`).join("");
   $("#out-refs").innerHTML = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>`<li>${linkify(x)}</li>`).join("");
   $("#out-refs").insertAdjacentHTML("afterbegin", OUTP_ROWS.map(r=>`<li><b>By country.</b> ${linkify(OUTP[r].note)}</li>`).join(""));
   $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births")); birthsSrc();
@@ -3843,9 +3851,9 @@ function syncInputs(){
   $$("#rf-inputs select").forEach(s=>{ const id=s.dataset.preset, P=PRESETS[id], k=presetIndex(id);
      s.value = k<0 ? "" : String(k);
      const o=P.options[k], c=COUNTRY[S.country], parts=[];
-     if (!o){ if (c && P.options.some(x=>x.code) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
+     if (!o){ if (c && P.options.some(x=>x.code&&!x.year) && !P.options.some(x=>x.code===S.country)) parts.push(`No estimate for ${c.name} in this source.`); }
      else { if (o.code && c && o.code!==S.country) parts.push(`This estimate is for ${o.label}, not ${c.name}.`);
-       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.year) parts.push(`${o.source}, ${o.year}: ${o.measure}. ${o.detail||""} No range was published, so the intervals reflect the odds ratios only, unless you enter one.`);
+       if (o.modelled) parts.push("Modelled, because there was one national study or none."); if (o.year) parts.push(`${o.source}, ${o.year}: ${o.measure}. ${o.detail||""}${o.lo==null?" No range was published, so the intervals reflect the odds ratios only, unless you enter one.":""}`);
        else { if (o.detail) parts.push(o.detail); if (P.caution) parts.push(P.caution); if (P.options.some(x=>x.year && x.code===o.code)) parts.push("A more recent national figure is available in this list."); }
        if (o.lo===0) parts.push(`The published range (${o.lo.toFixed(1)}–${o.hi.toFixed(1)}%) starts at 0, so prevalence is simulated with a different distribution (see Interpreting the estimates, section 7).`); }
      $("#preset-note-"+id).textContent = parts.join(" "); });
@@ -3939,9 +3947,11 @@ function jumpTo(t){
 const isDefaultPrev = id => ["prev","prevLo","prevHi"].every(k=>same(S.rf[id][k],DEF.rf[id][k]));
 const isUSData = id => S.country==="USA" && isDefaultPrev(id);
 function fillPrevalence(code){
-  DATA.riskFactors.forEach(({id})=>{ const P=PRESETS[id]; if(!P || !P.options.some(o=>o.code)) return;   // diabetes has regional estimates only
+  DATA.riskFactors.forEach(({id})=>{ const P=PRESETS[id]; if(!P || !P.options.some(o=>o.code)) return;
     if (!presetUsed(id) && !isDefaultPrev(id)) return;
-    const o = code && code!=="USA" ? P.options.find(o=>o.code===code) : null, v = o ? presetVals(o) : DEF.rf[id];
+    const o = code && code!=="USA" ? P.options.find(o=>o.code===code) : null, cur=presetUsed(id);
+    if (!o && cur && !cur.code && !P.options.some(x=>x.code&&!x.year)) return;   // diabetes: few countries have a figure, so a regional estimate chosen by the user stays
+    const v = o ? presetVals(o) : DEF.rf[id];
     if (!code && !(presetUsed(id)||{}).code) return;   // "other area": a regional estimate stays
     if (o) S.pick[id]=optCode(o); else delete S.pick[id];
     ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); }); }); }
