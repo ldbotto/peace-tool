@@ -105,7 +105,7 @@ sub append_ref { my ($sh, $x) = @_; my $L = (sort { $b->{n} <=> $a->{n} } grep {
   @{$S{$sh}{rows}} = sort { $a->{n} <=> $b->{n} } @{$S{$sh}{rows}}, {n=>$n, a=>$L->{a}, c=>\@c};
   if ($S{$sh}{post} =~ /<mergeCell ref="A$l:([A-Z]+)$l"\/>/) { my $e = $1; $S{$sh}{post} =~ s{<mergeCells count="(\d+)">(.*?)</mergeCells>}{'<mergeCells count="'.($1+1).qq(">$2<mergeCell ref="A$n:$e$n"/></mergeCells>)}se }
   my $o = $c[0]; clear($o); $S{$sh}{pre} =~ s/(<dimension ref="[^"]*?)(\d+)"/$1.($2 < $n ? $n : $2).'"'/e; set_text($sh, "A$n", $x) }
-for (['smoking',29,'Sudden infant death','A50'], ['diabetes',13,'All major congenital anomalies','A25'], ['diabetes',12,'Preterm birth','A24'], ['diabetes',11,'Perinatal death','A23'],
+for (['obesity',10,'Pre-eclampsia','A38'], ['smoking',29,'Sudden infant death','A50'], ['diabetes',13,'All major congenital anomalies','A25'], ['diabetes',12,'Preterm birth','A24'], ['diabetes',11,'Perinatal death','A23'],
      ['diabetes',10,'Stillbirth',''], ['obesity',16,'Large for gestational age','A43'], ['obesity',17,'Macrosomia > 4,000 g','A44'], ['smoking',11,'Placenta previa','A40'],
      ['smoking',25,'Clubfoot','+A45'], ['smoking',27,'Craniosynostosis','+A45'], ['smoking',34,'Acute lymphoblastic leukemia','A54']) {
   my ($sh, $r, $name, $rc) = @$_; (my $l = cur(cell($sh, "A$r"))) =~ s/^\s+|\s+$//g; die "$sh row $r is $l\n" unless $l eq $name;
