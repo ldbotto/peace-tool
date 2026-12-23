@@ -95,6 +95,7 @@ td.range-in{width:132px;white-space:nowrap} td.range-in input{width:52px} .warn-
 td .help{margin:2px 0 0}
 .hero h2{font-size:22px;line-height:1.3;margin:0 0 10px;color:var(--accent)}
 .hero p{font-size:15.5px;line-height:1.55;max-width:860px}
+.hero-list{margin:0 0 12px;padding-left:20px;font-size:15.5px;line-height:1.6} .hero-list a{font-weight:600}
 .w-h{font-size:17px;margin:22px 0 10px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-bottom:16px}
 .card{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:var(--radius);padding:14px 16px;box-shadow:var(--shadow)}
@@ -340,9 +341,14 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <!-- ============ WELCOME ============ -->
 <section class="tab active" id="tab-welcome" role="tabpanel" aria-labelledby="tabbtn-welcome" tabindex="-1" data-print="no">
   <div class="panel hero">
-    <h2>How many cases of birth defects and other adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes or obesity, and how many might be avoided if exposure fell?</h2>
-    <p>PEACE estimates this for a country or region by combining published relative risks for each risk factor with local data on births, outcomes and exposures. The estimates assume that the associations are causal and carry the limitations described under <a href="#" data-goto="limits">Interpreting the estimates</a>. PEACE is free, runs in the browser and needs no statistical software.</p>
-    <p>A separate page, <a href="#" data-goto="folate">Folic acid &amp; NTDs</a>, estimates the neural tube defects preventable with folic acid.</p>
+    <h2>How many birth defects and other adverse pregnancy outcomes are attributable to maternal smoking, diabetes, obesity or low folate, and how many could be prevented?</h2>
+    <p>PEACE helps public health teams, birth defects programmes and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
+    <ul class="hero-list">
+      <li><a href="#" data-goto="results">Results by risk factor</a>: cases attributable to smoking, diabetes and obesity</li>
+      <li><a href="#" data-goto="folate">Folic acid &amp; NTDs</a>: neural tube defects preventable with folic acid</li>
+      <li><a href="#" data-goto="explore">Learning center</a>: how the formulas work, with interactive examples</li>
+    </ul>
+    <p class="muted">The estimates assume that the associations are causal. See <a href="#" data-goto="limits">Interpreting the estimates</a> for this and other limitations.</p>
     <div class="toolbar">
       <button class="btn primary" data-goto="inputs">Start with your population →</button>
       <button class="btn" data-goto="results">See the example results</button>
