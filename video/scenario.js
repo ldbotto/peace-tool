@@ -1,7 +1,7 @@
 // Runs inside the PEACE page: overlays (captions, pointer, highlights, cards) and the walkthrough itself.
 // record.R injects it with window.__say = {id: {cap, dur}} from narration.json and the narration audio, and records the screen.
 (()=>{ if (window.__ov) return;
-  const css = document.createElement('style'); css.textContent = `*{scrollbar-width:none!important} #intro-video,#intro-link,.rp-link{display:none!important} #share-bar input{filter:blur(4px)} #rng-smoking{visibility:hidden} #ov-card .sm{display:block!important} .rp-in .ci{white-space:normal!important}
+  const css = document.createElement('style'); css.textContent = `*{scrollbar-width:none!important} .vid-card,#intro-link,.rp-link{display:none!important} .hero-grid{display:block!important} #share-bar input{filter:blur(4px)} #rng-smoking{visibility:hidden} #ov-card .sm{display:block!important} .rp-in .ci{white-space:normal!important}
   #ov-cap{position:fixed;left:50%;bottom:40px;transform:translateX(-50%);max-width:1560px;width:max-content;background:rgba(18,28,36,.92);color:#fff;
     font:500 31px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:20px 38px;border-radius:16px;z-index:2147483640;
     box-shadow:0 8px 30px rgba(0,0,0,.25);opacity:0;transition:opacity .45s;text-align:center;pointer-events:none}
@@ -55,7 +55,7 @@
   // title
   ov.cur(1980, 1140);
   ov.card(`<h1>PEACE</h1><div class="sub">Population Estimates of Attributable Fraction for Congenital Conditions Everywhere</div>
-    <div class="q">How many adverse pregnancy outcomes in a population are attributable to maternal smoking, diabetes and obesity, and how many could be avoided?</div>`);
+    <div class="q">How many birth defects and other adverse pregnancy outcomes are attributable to maternal smoking, diabetes, obesity or low folate, and how many could be prevented?</div>`);
   await wait(900); window.__peaceRec('start'); await wait(700);
   await say('title'); ov.cap(''); await done(900); ov.card(''); await wait(700);
   // start page
@@ -77,7 +77,8 @@
   await say('country', 1500); await pick('#in-country', 'KEN'); await wait(900); await pick('#in-country', 'BRA'); await wait(900); await pick('#in-country', 'ITA');
   await done(); ov.hl('#in-births', 8); await say('births'); await done(); ov.hl('');
   await scrollY_('.rf-table', 190); ov.hl('#rf-inputs tr.rf-vals', 6); park(); await say('fill'); await done(); ov.hl(''); await centre('#preset-obesity'); ov.hl('#preset-obesity', 8); await say('who'); await done(); ov.hl('');
-  await say('diabetes', 900); await centre('#preset-diabetes'); await pick('#preset-diabetes', '1'); ov.hl('#preset-diabetes', 8); await quiet('Step 2 · Results');
+  await say('diabetes', 900); await centre('#preset-diabetes'); await pick('#preset-diabetes', [...$('#preset-diabetes').options].find(o => /^Europe/.test(o.text)).value); ov.hl('#preset-diabetes', 8); await done(); ov.hl('');
+  await centre('.only-bar'); await say('only', 200); ov.hl('.only-bar', 6); await click('#only-1'); await done(900); ov.hl(''); await click('#only-0'); await quiet('Step 2 · Results');
   // results
   await tab('results'); await wait(300); ov.hl('#popline', 6); await say('whose'); await done(); ov.hl('#headline', 6); await say('main'); await done(); ov.hl('');
   park(); await scrollY_('#chart-title', 150); await say('chart'); await done();
@@ -86,16 +87,19 @@
   await centre('.convert-row'); ov.hl('.convert-row', 8); await say('convert'); await quiet('Prevention scenario');
   // prevention
   scrollTo(0, 0); await wait(250); await click('#rf-seg button[data-rf=smoking]'); await centre('#red-btns'); await say('reduce', 1500); await click('#red-btns [data-red="25"]'); ov.hl('.slider-row', 10);
-  await done(); ov.hl(''); park(); await scrollY_('#chart-title', 150); await say('orange'); await say('best'); await quiet('Compare risk factors');
+  await done(); ov.hl(''); park(); await scrollY_('#chart-title', 150); await say('orange'); await say('best'); await quiet('Folic acid');
+  // folic acid
+  await tab('folate'); park(); await say('folate'); await done(); await say('coverage', 200); ov.hl('#fa-prev', 8); await moveTo('#fa-prev'); await wait(3600); ov.hl('');
+  await centre('#fa-cov1'); ov.hl('#fa-cov1', 8); await type('#fa-cov1', '70'); await done(); ov.hl(''); scrollTo({ top: 0, behavior: 'smooth' }); await wait(850); park(); ov.hl('#fa-kpis', 6); await wait(2600); await quiet('Compare risk factors');
   // compare
-  await tab('compare'); park(); await scrollY_('#cmp-table', 110); await say('compare'); await done(); scrollTo({ top: 0, behavior: 'smooth' }); await wait(700); ov.hl('#tab-compare .panel p', 8); await say('add'); await quiet('Formula page');
-  // formulas
-  await tab('explore'); await say('explore', 200); await scrollY_('.xp-grid', 170); await slide('#xp-p', +$('#xp-p').value, 40, 1, 45);
-  await wait(300); scrollTo({ top: 0, behavior: 'smooth' }); await wait(800); await click('#xp-scen [data-s=orcommon]'); ov.hl('#xp-explain', 6); await done(1800); await quiet('Evidence');
-  // evidence and limits
+  await tab('compare'); park(); await scrollY_('#cmp-table', 110); await say('compare'); await done(); scrollTo({ top: 0, behavior: 'smooth' }); await wait(700); ov.hl('#tab-compare .panel p', 8); await say('add'); await quiet('Interpreting the estimates');
+  // limits and evidence
+  await tab('limits'); park(); await say('limits', 3500); scrollTo({ top: 500, behavior: 'smooth' }); await quiet('Odds ratios and sources');
   await tab('ors'); await say('ors', 900); await click('#tab-ors button[data-rf=diabetes]');
-  if ($('#or-table .upd')) { await centre('#or-table .upd'); ov.hl('#or-table .upd', 5); park(); } await quiet();
-  await tab('limits'); park(); await say('limits', 3500); scrollTo({ top: 500, behavior: 'smooth' }); await quiet('Share and report');
+  if ($('#or-table .upd')) { await centre('#or-table .upd'); ov.hl('#or-table .upd', 5); park(); } await quiet('Learning center');
+  // learning center
+  await tab('explore'); await say('explore', 200); await scrollY_('.xp-grid', 170); await slide('#xp-p', +$('#xp-p').value, 40, 1, 45);
+  await wait(300); scrollTo({ top: 0, behavior: 'smooth' }); await wait(800); await click('#xp-scen [data-s=orcommon]'); ov.hl('#xp-explain', 6); await done(1800); await quiet('Share and report');
   // share and report
   await tab('results'); await click('#rf-seg button[data-rf=smoking]'); await say('share', 100); await click('#tab-results [data-share]'); await wait(250); ov.hl('#share-bar', 4); await done(400); ov.hl('');
   $('#share-bar [data-close]').click(); await wait(250); await say('report', 100); await moveTo('#btn-report'); ov.click(); await wait(350); ov.step(''); ov.cur(1980, 1140);

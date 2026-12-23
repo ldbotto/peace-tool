@@ -24,7 +24,7 @@ b$Page$screencastFrame(callback_=function(m) { b$Page$screencastFrameAck(session
   writeBin(base64_dec(m$data), file.path(F, sprintf("f%05d.jpg", st$k))); st$k <- st$k+1L; st$ts[st$k] <- m$metadata$timestamp })
 b$Runtime$evaluate(paste0("window.__errs=[];addEventListener('error',e=>__errs.push(e.message));document.body.style.zoom='1.5';navigator.clipboard.writeText=()=>Promise.resolve();window.__say=", toJSON(say, auto_unbox=TRUE, digits=4)))
 r <- b$Runtime$evaluate(paste(readLines(file.path(D, "scenario.js"), encoding="UTF-8", warn=FALSE), collapse="\n"), awaitPromise=FALSE); if (!is.null(r$exceptionDetails)) stop(toJSON(r$exceptionDetails, auto_unbox=TRUE))
-t0 <- Sys.time(); while (is.null(st$out) && difftime(Sys.time(), t0, units="secs") < 420) later::run_now(0.02)
+t0 <- Sys.time(); while (is.null(st$out) && difftime(Sys.time(), t0, units="secs") < 600) later::run_now(0.02)
 b$Page$stopScreencast(); b$close(); if (is.null(st$out$end)) stop("recording failed: ", toJSON(st$out, auto_unbox=TRUE))
 ts <- st$ts[seq_len(st$k)]; z <- ts[1]
 au <- lapply(st$out$log, function(l) list(id=l[[1]], at=l[[2]]-z, t0=say[[l[[1]]]]$t0, dur=say[[l[[1]]]]$dur))
