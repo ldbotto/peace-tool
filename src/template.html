@@ -425,7 +425,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>Population</h2>
         <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking and obesity. All can be changed, and figures you typed yourself are kept. For a state, province, city or other area, skip this and enter your own.</span>
+          <span class="hint" id="country-hint">Fills in the name, projected births and, where published estimates exist, smoking, obesity, stillbirth, infant death and preterm birth. All can be changed, and figures you typed yourself are kept. For a state, province, city or other area, skip this and enter your own.</span>
           <span class="hint" id="country-done" aria-live="polite" style="color:var(--ink)"></span>
         </label>
         <label class="field">1. Name of your country or area
@@ -473,7 +473,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <thead><tr><th>Outcome</th><th>Prevalence per 10,000</th><th>Default</th><th><span class="sr">Reset</span></th></tr></thead>
         <tbody id="out-inputs"></tbody>
       </table></div>
-      <details><summary>Sources for default outcome prevalence</summary><ul class="refs" id="out-refs"></ul></details>
+      <details><summary>Sources for outcome prevalence</summary><ul class="refs" id="out-refs"></ul></details>
     </div>
   </div>
   <div class="panel">
@@ -789,6 +789,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h3 id="lim-out">5. Outcome data</h3>
     <ul>
       <li><b>Ascertainment.</b> Outcome prevalence depends on how completely cases are found. Registries that miss terminations of pregnancy, stillbirths or conditions diagnosed after the newborn period, such as some heart defects, will undercount attributable cases. The attributable fraction itself is not affected.</li>
+      <li><b>Country estimates.</b> Choosing a country fills in published rates of stillbirth, infant death and, where available, preterm birth. They are modelled national estimates, some with wide uncertainty, which the intervals in PEACE do not include. Stillbirths are those at 28 weeks or later. All other outcomes, including congenital anomalies and perinatal death, stay at PEACE defaults, mostly from high-income countries. The number of cases may therefore be too high or too low elsewhere.</li>
       <li><b>Denominators.</b> All outcomes are entered per 10,000 births. Infertility and spontaneous abortion are not included, because they mostly occur without a birth. Ectopic pregnancy is measured per pregnancy, so PEACE shows only its attributable fraction. Some other outcomes are not naturally measured per birth either (maternal depression per woman, childhood conditions at a given age), so their case counts are approximate.</li>
     </ul>
 
@@ -946,6 +947,13 @@ const byGroup = rows => GROUPS.map(g=>({g, rows:rows.filter(r=>g.has(r.deRow ?? 
 const COUNTRY = Object.fromEntries(BIRTHS.countries.map(([code,name,births])=>[code,{code,name,births}]));
 const hasCountry = c => typeof c==="string" && Object.prototype.hasOwnProperty.call(COUNTRY,c);
 const PRESETS = UPDATES.exposurePresets||{};
+// published country estimates of outcome prevalence (UN IGME, WHO/UNICEF), by data-entry row: [value, low, high] per 10,000
+const OUTP = UPDATES.outcomePresets||{}, OUTP_ROWS = Object.keys(OUTP).map(Number), PERINATAL_ROW = 18;
+const outEst = (row, code=S.country) => { const v = code && OUTP[row] && OUTP[row].values[code]; return v ? {v:v[0], lo:v[1], hi:v[2]} : null; };
+const outPick = row => { const e=outEst(row); return !!e && same(S.outcomes[row], e.v); };       // the country estimate is in use
+const outDefault = row => !outPick(row) && same(S.outcomes[row], DEF.outcomes[row]);             // the PEACE default is in use
+const outSrcText = row => `${OUTP[row].short} estimate, ${COUNTRY[S.country].name} ${OUTP[row].year}`;
+const placeName = () => S.region.trim() || (hasCountry(S.country) ? COUNTRY[S.country].name : "");
 // estimates chosen from the "No local figure?" menus, by risk factor; unknown entries are dropped
 const goodPick = p => Object.fromEntries(Object.entries(p&&typeof p==="object"?p:{}).filter(([id,c])=>PRESETS[id] && PRESETS[id].options.some(o=>(o.code||o.label)===c)));
 function defaults(){
@@ -1359,12 +1367,13 @@ function buildInputs(){
     rows.map(o=>{ const u=USES[o.row]||[], nm=esc(o.name);
       return `<tr data-name="${esc(o.name.toLowerCase())}" data-uses="${u.join(" ")}">
      <td>${nm}${u.length ? `<span class="uses">${u.map(id=>{ const R=DATA.riskFactors.find(r=>r.id===id); return `<i class="${id}" title="Used by ${esc(rfShort(R).toLowerCase())}" aria-label="used by ${esc(rfShort(R).toLowerCase())}">${RF_LETTER[id]||id[0].toUpperCase()}</i>`; }).join("")}</span>` : `<span class="unused" title="No risk factor in PEACE uses this outcome, so its value does not affect any result.">not used</span>`}
-       <div class="err" id="err-out-${o.row}"></div></td>
+       <div class="err" id="err-out-${o.row}"></div>${OUTP[o.row]||o.row===PERINATAL_ROW?`<div class="help" id="est-${o.row}"></div>`:""}</td>
      <td class="num-in"><input type="number" step="any" min="0" id="out-${o.row}" data-out="${o.row}" aria-label="${nm}: prevalence per 10,000 births" aria-describedby="err-out-${o.row}"></td>
      <td class="muted def">${fDef(o.prev)}${infoBtn(`default prevalence of ${o.name}`, OUT_SRC[o.row])}</td>
      <td><button class="btn tiny" data-reset="${o.row}" title="Reset to default" aria-label="Reset ${nm} to default">↺</button></td></tr>`; }).join("")).join("");
   $("#exp-refs").innerHTML = DATA.riskFactors.map(r=>`<li>${linkify(r.exposureRef)}</li>${PRESETS[r.id]?`<li>${linkify(PRESETS[r.id].note)}</li>`:""}`).join("");
   $("#out-refs").innerHTML = DATA.outcomeRefs.slice(4).filter(x=>x && x.includes(":")).map(x=>`<li>${linkify(x)}</li>`).join("");
+  $("#out-refs").insertAdjacentHTML("afterbegin", OUTP_ROWS.map(r=>`<li><b>By country.</b> ${linkify(OUTP[r].note)}</li>`).join(""));
   $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births")); birthsSrc();
   syncInputs(); applyOutFilter();
 }
@@ -1390,8 +1399,16 @@ function syncInputs(){
   $$("#out-inputs input").forEach(i=>{ const v=S.outcomes[i.dataset.out];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value=v;
      i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); });
-  renderEdits();
+  outNotes(); renderEdits();
 }
+function outNotes(){
+  const c=COUNTRY[S.country];
+  OUTP_ROWS.forEach(row=>{ const el=$("#est-"+row), e=outEst(row), P=OUTP[row]; if(!el) return;
+    el.innerHTML = !c ? "" : !e ? `No published estimate for ${esc(c.name)} in this source.`
+      : `${outPick(row)?"Using the estimate for":"Estimate for"} ${esc(c.name)}: ${fDef(e.v)} (${fDef(e.lo)}–${fDef(e.hi)}), ${P.short} ${P.year}${infoBtn(`${P.name.toLowerCase()} estimates by country`, P.note)}${outPick(row)?"":` <button type="button" class="btn tiny" data-useest="${row}">Use it</button>`}`; });
+  const pn=$("#est-"+PERINATAL_ROW); if(pn) pn.textContent = c && outDefault(PERINATAL_ROW) ? `No country estimate. It includes stillbirths, so it should be higher than the stillbirth rate${S.outcomes[PERINATAL_ROW]<=S.outcomes[17]?"; the default is too low here":""}.` : ""; }
+function useEst(rows){ rows.forEach(row=>{ const e=outEst(row); if(!e) return; S.outcomes[row]=e.v; setInvalid($("#out-"+row), "", $("#err-out-"+row)); $("#out-"+row).value=e.v; }); save(); syncInputs(); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-useest]"); if(b) useEst(b.dataset.useest.split(",").map(Number)); });
 const OUT_OPEN=new Set(); // outcome groups opened by the user; a filter opens all groups with a match
 function applyOutFilter(){
   const q=$("#out-filter").value.trim().toLowerCase(), show=$("#out-show").value;
@@ -1413,7 +1430,7 @@ function editList(){
     if (v==null && d==null) return; if (v!=null && d!=null && Math.abs(v-d)<=1e-9) return;
     L.push({label:`${rfShort(R)} ${kn[k]}: ${d==null?"empty":fDef(d)} → ${v==null?"empty":fDef(v)}`, tab:"inputs", id:`rf-${R.id}-${k}`}); }));
   DATA.outcomes.forEach(o=>{ const v=S.outcomes[o.row], d=DEF.outcomes[o.row];
-    if (Math.abs(v-d)>1e-9) L.push({label:`${o.name}: ${fDef(d)} → ${fDef(v)} per 10,000`, tab:"inputs", id:`out-${o.row}`}); });
+    if (Math.abs(v-d)>1e-9) L.push({label:`${o.name}: ${fDef(d)} → ${fDef(v)} per 10,000${outPick(o.row)?` (${outSrcText(o.row)})`:""}`, tab:"inputs", id:`out-${o.row}`}); });
   DATA.riskFactors.forEach(R=>S.ors[R.id].forEach((o,i)=>{ const d=DEF.ors[R.id][i];
     if (["or","lo","hi"].some(k=>Math.abs(o[k]-d[k])>1e-9))
       L.push({label:`Odds ratio, ${rfShort(R).toLowerCase()} → ${outName[R.rows[i].deRow]}: ${fOR(d.or)} (${fOR(d.lo)}–${fOR(d.hi)}) → ${fOR(o.or)} (${fOR(o.lo)}–${fOR(o.hi)})`, tab:"ors", rf:R.id, id:`or-${i}-or`}); }));
@@ -1452,12 +1469,20 @@ function fillPrevalence(code){
     if (!code && !(presetUsed(id)||{}).code) return;   // "other area": a regional estimate stays
     if (o) S.pick[id]=optCode(o); else delete S.pick[id];
     ["prev","prevLo","prevHi"].forEach(k=>{ S.rf[id][k]=v[k]; setInvalid($(`#rf-${id}-${k}`), "", null); }); }); }
+// outcome rates: a default, or the previous country's estimate, is replaced; a figure typed by the user is kept
+function fillOutcomes(code, old){
+  OUTP_ROWS.forEach(row=>{ const was=outEst(row, old), now=outEst(row, code), v=S.outcomes[row];
+    if (!same(v,DEF.outcomes[row]) && !(was && same(v,was.v))) return;
+    S.outcomes[row] = now ? now.v : DEF.outcomes[row]; setInvalid($("#out-"+row), "", $("#err-out-"+row)); }); }
 function countryStatus(){
   const c=COUNTRY[S.country], el=$("#country-done"); if(!c){ el.textContent=""; return; }
   const nm=id=>rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase(), val=id=>`${nm(id)} ${fDef(S.rf[id].prev)}%`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   const ids=DATA.riskFactors.map(r=>r.id), hit=ids.filter(id=>(presetUsed(id)||{}).code===c.code), us=ids.filter(isUSData), dflt=ids.filter(id=>isDefaultPrev(id)&&!us.includes(id)&&!hit.includes(id)), own=ids.filter(id=>!presetUsed(id)&&!isDefaultPrev(id));
+  const oUsed=OUTP_ROWS.filter(outPick), oLeft=OUTP_ROWS.filter(r=>outEst(r)&&!outPick(r)), oVal=r=>`${OUTP[r].name.toLowerCase()} ${fDef(outEst(r).v)}`;
   el.textContent = [hit.length?`Published estimates used for ${c.name}: ${list(hit.map(id=>val(id)+(id==="obesity"?" (WHO, all women 18+)":"")))}.`:"", us.length?`US birth-certificate figures used: ${list(us.map(val))}.`:"",
-    own.length?`Your own figure kept: ${list(own.map(val))}.`:"", dflt.length?`Still at the US default: ${list(dflt.map(val))}.`:"", "Please check these in step 3, and enter outcome prevalence in step 5 if you have local data."].filter(Boolean).join(" "); }
+    own.length?`Your own figure kept: ${list(own.map(val))}.`:"", dflt.length?`Still at the US default: ${list(dflt.map(val))}.`:"", oUsed.length?`Outcome estimates used, per 10,000 births: ${list(oUsed.map(oVal))}.`:"", (oUsed.length?"All other outcomes":"Outcomes")+" are at PEACE defaults unless you change them in step 5. Please check these figures and replace them with local data where you can.",
+    oLeft.length?`Available but not used: ${list(oLeft.map(oVal))}.`:""].filter(Boolean).join(" ");
+  if (oLeft.length) el.insertAdjacentHTML("beforeend", ` <button type="button" class="btn tiny" data-useest="${oLeft.join(",")}">Use ${oLeft.length===1?"it":"them"}</button>`); }
 const usesUN = () => hasCountry(S.country) && S.births===COUNTRY[S.country].births;
 function birthsSrc(){
   const c=COUNTRY[S.country], el=$("#births-src"), own=S.region.trim();
@@ -1467,7 +1492,7 @@ function birthsSrc(){
 $("#in-country").onchange=e=>{ const old=COUNTRY[S.country], c=COUNTRY[e.target.value];
   if (c){ S.region=c.name; S.births=c.births; }
   else if (old){ if (S.region===old.name) S.region=""; if (S.births===old.births) S.births=DEF.births; }
-  fillPrevalence(c ? c.code : ""); S.country = c ? c.code : ""; save();
+  fillPrevalence(c ? c.code : ""); fillOutcomes(c ? c.code : "", S.country); S.country = c ? c.code : ""; save();
   $("#in-region").value=S.region; $("#in-births").value=nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births"));
   birthsSrc(); $$("#rf-inputs select").forEach(s=>s.innerHTML=presetOptions(s.dataset.preset)); syncInputs(); updateFoot(); if(!c) $("#in-region").focus(); };
 $("#in-region").oninput=e=>{S.region=e.target.value; save(); birthsSrc(); updateFoot();};
@@ -1487,7 +1512,7 @@ $("#rf-inputs").addEventListener("change",e=>{ const id=e.target.dataset.preset;
   save(); syncInputs(); });
 $("#out-inputs").addEventListener("input",e=>{ const i=e.target; if(!i.dataset.out) return;
   const v=numIn(i), msg=checkOut(v); setInvalid(i, msg, $("#err-out-"+i.dataset.out));
-  if(!msg){ S.outcomes[i.dataset.out]=v; save(); i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); renderEdits(); }});
+  if(!msg){ S.outcomes[i.dataset.out]=v; save(); i.classList.toggle("changed", Math.abs(v-DEF.outcomes[i.dataset.out])>1e-9); outNotes(); countryStatus(); renderEdits(); }});
 $("#out-inputs").addEventListener("click",e=>{ const b=e.target.closest(".grp-btn"); if(!b) return; const g=b.closest("tr").dataset.g; OUT_OPEN.has(g)?OUT_OPEN.delete(g):OUT_OPEN.add(g); applyOutFilter(); });
 $("#out-inputs").addEventListener("click",e=>{ const b=e.target.closest("[data-reset]"); if(!b) return;
   const r=b.dataset.reset; S.outcomes[r]=DEF.outcomes[r]; save(); setInvalid($("#out-"+r), "", $("#err-out-"+r)); $("#out-"+r).value=S.outcomes[r]; syncInputs(); });
@@ -1580,8 +1605,8 @@ function popLine(el, ids){
   items.push({t:`Births ${nfInt.format(S.births)}: ${usesUN()?`UN projection, ${COUNTRY[S.country].name} ${BIRTHS.year}`:bDef?"example value":"your figure"}`, d:bDef, id:"in-births"});
   ids.forEach(id=>{ const st=S.rf[id], pu=presetUsed(id), R=DATA.riskFactors.find(r=>r.id===id);
     items.push({t:`${rfShort(R)} ${fDef(st.prev)}%: ${isUSData(id)?"US birth certificates":sameAsDefault(id)?"US default":pu?`${PRESETS[id].source.split(",")[0]}, ${pu.label}`:"your figure"}${same(st.bias,1)?"":`, bias factor ${fDef(st.bias)}`}`, d:sameAsDefault(id)&&!isUSData(id), id:`rf-${id}-prev`}); });
-  const used=DATA.outcomes.filter(o=>(USES[o.row]||[]).some(u=>ids.includes(u))), ch=used.filter(o=>!same(S.outcomes[o.row],DEF.outcomes[o.row])).length;
-  items.push({t:`Outcome prevalence: ${ch===0?"all defaults":ch===used.length?"your figures":`${ch} of ${used.length} are your figures, the rest defaults`}`, d:ch<used.length, id:"out-filter"});
+  const used=DATA.outcomes.filter(o=>(USES[o.row]||[]).some(u=>ids.includes(u))), nE=used.filter(o=>outPick(o.row)).length, nD=used.filter(o=>outDefault(o.row)).length, nY=used.length-nE-nD;
+  items.push({t:`Outcome prevalence: ${nD===used.length?"all defaults":nY===used.length?"your figures":[nE?`${nE} country estimate${nE===1?"":"s"}`:"", nY?`${nY} your figure${nY===1?"":"s"}`:"", nD?`${nD} default${nD===1?"":"s"}`:""].filter(Boolean).join(", ")}`, d:nD>0, id:"out-filter"});
   const anyDef=items.some(i=>i.d), all=items.every(i=>i.d);
   el.innerHTML=`<span class="who">${place?esc(place):bDef?"Example population":"Unnamed area"}</span>`+items.map(i=>`<button type="button" class="${i.d?"dflt":""}" data-jump="${i.id}" title="Go to this input">${esc(i.t)}</button>`).join("")
     +(anyDef?`<span class="pop-note">${place?`Values marked in amber are PEACE defaults, not figures for ${esc(place)}.`:all?"These are example results. Select an item to enter your own figures.":"Values marked in amber are PEACE defaults, not local figures."}</span>`:""); }
@@ -1594,7 +1619,8 @@ function headline(C, rows, rfl){
   if(!r) return `No congenital anomaly has cases attributable to ${rfl} at these values.`;
   return `${place?`In ${esc(place)}`:"In this population"}, with ${nfInt.format(S.births)} births, ${r.att<1?`<b>fewer than 1</b>`:`an estimated <b>${fC(r.att)}</b>`} of about ${fC(r.K)} expected cases of <b>${esc(lowerFirst(r.name.trim()))}</b> ${r.att<1?"is":"are"} attributable to ${rfl}: <b>${pc(r.paf)}</b>, 95% uncertainty interval ${pc(r.pafLo)}–${pc(r.pafHi)}.`
     +(C.red>0?` Reducing exposure by ${S.rf[S.active].reduction}% would avoid ${r.prevented<1?"":"at most about "}<b style="color:var(--accent2-text)">${r.prevented<1?"fewer than 1":fC(r.prevented)}</b>.`:"")
-    +` <span class="small muted">This is the congenital anomaly with the most attributable cases; all outcomes are below.</span>`; }
+    +` <span class="small muted">This is the congenital anomaly with the most attributable cases; all outcomes are below.</span>`
+    +(placeName() && outDefault(r.deRow)?`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> The number of cases uses a PEACE default rate (${fN(r.prev10k)} per 10,000 births), not a figure for ${esc(placeName())}, and may be too high or too low.</span>`:""); }
 
 // ---------- results ----------
 function renderResults(){
@@ -1614,7 +1640,7 @@ function renderResults(){
     return `<div class="kpi-group"><div class="kpi-gh">${esc(g.label)}</div>
       <div class="kpi-pair">
         <div class="kpi"><div class="k">Largest share of cases attributable to ${rfLow}</div><div class="v">${fP(top.paf)} <small>${esc(top.name)}</small></div></div>
-        <div class="kpi"><div class="k">Most cases attributable to ${rfLow}</div><div class="v">${topAtt?fC(topAtt.att):"–"} <small>${topAtt?esc(topAtt.name):""}</small></div></div>
+        <div class="kpi"><div class="k">Most cases attributable to ${rfLow}</div><div class="v">${topAtt?fC(topAtt.att):"–"} <small>${topAtt?esc(topAtt.name):""}</small></div>${topAtt&&placeName()&&outDefault(topAtt.deRow)?`<div class="k">default rate, not local</div>`:""}</div>
       </div></div>`; }).join("");
   $("#kpis").innerHTML = `
     <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" · births":"Births"}</div><div class="v">${nf0.format(S.births)}</div></div>
@@ -1641,7 +1667,7 @@ function renderResults(){
   T.innerHTML = `<thead><tr><th>Outcome</th><th>Prev. /10,000</th><th>Odds ratio (95% CI)${C.rows.some(r=>r.shown)?`<br><span class="ci">RR: relative risk used</span>`:""}</th><th>Source</th><th>Expected cases</th>
       <th>PAF (95% UI)</th><th>Attributable cases (95% UI)</th>${st.reduction?`<th style="color:var(--accent2-text)">Cases prevented (95% UI)</th><th>Remaining attributable</th>`:""}</tr></thead>
     <tbody>${byGroup(C.rows).map(({g,rows})=>`<tr class="grp"><td colspan="${st.reduction?9:7}">${esc(g.label)} <span class="muted">(${rows.length})</span></td></tr>`+rows.map(r=>`<tr>
-      <td>${esc(r.name)}${warnBadge(r)}${commonBadge(r)}</td><td>${fN(r.prev10k)}</td>
+      <td>${esc(r.name)}${warnBadge(r)}${commonBadge(r)}</td><td>${fN(r.prev10k)}${placeName()&&outDefault(r.deRow)?`<div class="ci" title="PEACE default rate, not a figure for ${esc(placeName())}">default</div>`:""}</td>
       <td>${effCell(r)}</td>
       <td class="src">${srcCell(r.source)}</td>
       ${r.pafOnly ? `<td class="muted" title="${esc(NOCOUNT)}">—</td>` : `<td>${fN(r.K)}</td>`}
@@ -1814,7 +1840,7 @@ function resetNotice(){
   if (!n && !old.region.trim() && !old.notes.trim()){ drop(); return; }   // nothing of the user's to restore
   shareBar(`<span><b>PEACE has been updated, and all inputs were reset to the current defaults.</b> Your earlier inputs${old.region.trim()?` (${esc(old.region.trim())})`:""} are still in this browser.</span>
     <button class="btn tiny primary" data-restore>Restore my earlier inputs</button> <button class="btn tiny" data-fresh>Discard them</button>`);
-  $("#share-bar [data-restore]").onclick=()=>{ applyShared(old); drop(); shareBar(`<span>Your earlier inputs are restored. To use the published smoking and obesity figures for a country, choose it again in the country list.</span> <button class="btn tiny" data-close>Close</button>`); };
+  $("#share-bar [data-restore]").onclick=()=>{ applyShared(old); drop(); shareBar(`<span>Your earlier inputs are restored. To use the published figures for a country, choose it again in the country list.</span> <button class="btn tiny" data-close>Close</button>`); };
   $("#share-bar [data-fresh]").onclick=()=>{ drop(); shareBar(""); };
 }
 
@@ -1884,6 +1910,9 @@ function buildReport(){
      <p><b>Method.</b> Attributable fraction by Levin’s formula, PAF = p(RR − 1) / [1 + p(RR − 1)], with p the adjusted exposure prevalence and RR from published meta-analyses. ${S.convert!==false
   ? "Odds ratios were converted to relative risks with the Zhang–Yu method, RR = OR / (1 − P<sub>0</sub> + P<sub>0</sub>·OR), with the risk among the unexposed P<sub>0</sub> solved from the outcome and exposure prevalence; estimates reported as relative risks (marked RR) were used as they are."
   : "Odds ratios were used directly as relative risks (conversion turned off), which overstates the attributable fraction for common outcomes."} Attributable cases = PAF × prevalence × births / 10,000.${showPrev?` Cases prevented use the potential impact fraction for a ${red}% proportional reduction in exposure.`:""} 95% uncertainty intervals: Monte Carlo, ${nf0.format(MC_N)} draws (fixed seed), from the odds-ratio CI${useR?` and the exposure-prevalence range`:` only; no range was entered for exposure prevalence`}. Uncertainty in outcome prevalence and births is not included.</p>
+     <p><b>Outcome prevalence.</b> ${(()=>{ const nm=f=>C.rows.filter(r=>f(r.deRow)).map(r=>r.name.trim().toLowerCase()), est=C.rows.filter(r=>outPick(r.deRow)), own=nm(x=>!outPick(x)&&!outDefault(x)), nD=nm(outDefault).length;
+       return [est.length?`Published country estimates: ${est.map(r=>`${esc(r.name.trim().toLowerCase())} (${esc(outSrcText(r.deRow).replace(" estimate",""))})`).join(", ")}.`:"", own.length?`Entered by the user: ${esc(own.join(", "))}.`:"",
+         nD?`${nD===C.rows.length?"All outcomes use":`The other ${nD} use`} PEACE default rates${placeName()?`, not figures for ${esc(placeName())}, so their numbers of cases may be too high or too low`:""}.`:""].filter(Boolean).join(" "); })()}</p>
      <p><b>Interpretation.</b> Estimates assume the associations are causal and apply to this population; most odds ratios are not adjusted for confounding. They are estimates, not counts. Attributable fractions for different risk factors or outcomes cannot be added. Outcomes are ranked by attributable cases within each group. Odds-ratio sources are listed in the app (Odds ratios &amp; sources).</p>
    </div>
    ${(()=>{ const u=shareURL(S); return u.length<=400 ? `<div class="rp-link">Reopen these inputs: <a href="${esc(u)}">${esc(u)}</a></div>` : ""; })()}
@@ -2233,7 +2262,7 @@ function orSummary(){
 // ---------- CSV ----------
 $("#btn-csv").onclick=()=>{
   const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_prevalence_lo_pct","exposure_prevalence_hi_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source","effect_measure_reported","or_to_rr_conversion","rr_used","rr_used_lo","rr_used_hi",
-    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source"];
+    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source","outcome_prevalence_source"];
   const lines=[head.join(",")], bsrc = usesUN() ? `${BIRTHS.short}, ${COUNTRY[S.country].name} ${BIRTHS.year}` : S.births===DEF.births ? "PEACE illustrative default" : "entered by user";
   DATA.riskFactors.forEach(R=>{ const C=compute(R.id), st=S.rf[R.id], useR=prevRangeStatus(st).use, pu=presetUsed(R.id);
     const esrc = pu ? presetSource(R.id,pu) : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
@@ -2242,7 +2271,7 @@ $("#btn-csv").onclick=()=>{
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
       r.measure, S.convert!==false?"on":"off", r.rr, r.rrLo, r.rrHi,
       ...(r.pafOnly ? ["",r.paf,r.pafLo,r.pafHi,"","","",r.pif,r.pifLo,r.pifHi,"","","",""]
-        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc].map(csvCell).join(","))); });
+        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc, outPick(r.deRow)?outSrcText(r.deRow):outDefault(r.deRow)?"PEACE default":"entered by user"].map(csvCell).join(","))); });
   download(`peace_results_${slug(S.region)}.csv`, "﻿"+lines.join("\r\n"), "text/csv");
 };
 const csvCell=v=>{ if(typeof v==="number") return isFinite(v)?String(+v.toPrecision(10)):""; const s=String(v); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
