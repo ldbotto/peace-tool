@@ -155,7 +155,8 @@ put_formula('us', 'H2', 'Smoking!D22'); put_formula('us', 'I2', 'Smoking!D21');
 set_text('us', 'H3', 'Cleft lip with or without palate: cases attributable to smoking'); set_text('us', 'I3', 'Cleft palate: cases attributable to smoking');
 for my $r (5..55) { for (['H',22], ['I',21]) { my ($c, $s) = @$_; put_formula('us', "$c$r", "\$C$r*Smoking!\$B\$$s/10000*(\$L$r/100*($c\$2-1))/(1+\$L$r/100*($c\$2-1))", $CNT) } }
 get_cell('us', 'B61'); set_text('us', 'B61', 'Total, 50 states and District of Columbia'); my ($c55) = cell('us','C55')->{a} =~ /s="(\d+)"/;
-put_formula('us', 'C61', 'SUM(C5:C55)', $c55); put_formula('us', "${_}61", "SUM(${_}5:${_}55)", $CNT) for qw(H I);
+put_formula('us', 'C61', 'SUM(C5:C55)', $c55); $S{us}{pre} =~ s{(<col min="3" max="3" width=")[\d.]+(")}{${1}16$2} or die 'US example column C'; # the total needs a wider column
+ put_formula('us', "${_}61", "SUM(${_}5:${_}55)", $CNT) for qw(H I);
 get_cell('us', 'B1'); set_text('us', 'B1', q{Illustrative only (2026): attributable cleft cases = births x cleft prevalence (Smoking sheet, per 10,000) x PAF, with PAF from Levin's formula using the odds ratios on the Smoking sheet. The exposure in column L is smoking among women of childbearing age, which is higher than smoking during pregnancy, so these counts overstate the cases attributable to smoking in pregnancy. The previous relative risks (1.31 and 1.49) had no source in the workbook. Territories have no smoking data and are left blank.});
 
 # 6c. added odds ratios: rows inserted after afterRow; everything below, and every reference to it, shifts down
