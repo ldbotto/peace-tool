@@ -146,6 +146,10 @@ td .help{margin:2px 0 0}
 .quote{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 6px 6px 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
+#ev-table th,#ev-table td{text-align:left;vertical-align:top;white-space:normal}
+#ev-table .ev-src td{background:var(--soft);border-top:2px solid var(--line)}
+#ev-table dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:6px 0 2px;font-size:12.5px} #ev-table dt{color:var(--muted)} #ev-table dd{margin:0}
+@media (max-width:640px){#ev-table dl{grid-template-columns:1fr;gap:0} #ev-table dd{margin-bottom:5px}}
 td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
@@ -816,6 +820,11 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="note" id="or-check" hidden></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Odds ratios table"><table id="or-table"></table></div>
   </div>
+  <div class="panel" id="ev-panel" hidden>
+    <h2>Evidence table</h2>
+    <p class="small muted">What each source measured, and how. The estimates are the PEACE defaults, without your edits. I² is the share of the variation between studies that is due to real differences rather than chance; high values mean that the studies disagree. A dash means that it was not found in the text checked.</p>
+    <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Evidence table"><table id="ev-table"></table></div>
+  </div>
   <div class="panel">
     <h2>References for odds ratios</h2>
     <ol class="refs" id="or-refs"></ol>
@@ -831,7 +840,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
-    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Two thirds of the diabetes estimates and nearly three quarters of the obesity estimates are not adjusted for confounders. Many of the smoking estimates, and the other diabetes estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the diabetes and obesity estimates are not adjusted for confounders. Many of the smoking estimates, and the other diabetes estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardization is better still when individual-level data are available.</p>
@@ -2115,16 +2124,23 @@ const UPDATES = {
     {
       "riskFactor": "diabetes",
       "outcome": "All major congenital anomalies",
-      "or": 1.99,
-      "lo": 1.82,
-      "hi": 2.17,
+      "or": 2.44,
+      "lo": 1.96,
+      "hi": 3.04,
+      "earlier": [
+        {
+          "or": 1.99,
+          "lo": 1.82,
+          "hi": 2.17
+        }
+      ],
       "from": {
         "or": 4,
         "lo": 2.7,
         "hi": 6.25
       },
-      "ref": "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
-      "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
+      "ref": "All major congenital malformations: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Table 1, congenital malformations: 30 studies, 210,265 pregnancies with pre-gestational diabetes and 25,877,314 without; I² 98%.",
+      "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes. An interim value, 1.99 (1.82–2.17; Zhang TN et al. 2022), was also replaced, because that category excludes congenital heart defects."
     },
     {
       "riskFactor": "diabetes",
@@ -2813,6 +2829,69 @@ const UPDATES = {
       "exposureRef": "Obesity before pregnancy (BMI ≥ 30): 29.0% of women giving birth in the United States in 2019 (birth certificates). Driscoll AK, Gregory ECW. Increases in prepregnancy obesity: United States, 2016–2019. NCHS Data Brief. 2020;(392):1-8. https://www.cdc.gov/nchs/products/databriefs/db392.htm. Replaces the workbook default (21.3%, 2009)."
     }
   ],
+  "evidence": {
+    "diabetes": [
+      {
+        "source": "Duckitt 2005",
+        "exposure": "Diabetes present before pregnancy. The types included are not stated in the abstract.",
+        "comparison": "Not confirmed",
+        "period": "Controlled studies published 1966–2002; the estimate is from cohort studies",
+        "adjustment": "Unadjusted",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "13": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Gazis 2025",
+        "exposure": "Diabetes diagnosed before conception, type 1 or type 2",
+        "comparison": "Pregnancies without pre-gestational or gestational diabetes",
+        "period": "Search January 1999 to August 2023; study periods from 1999; English only",
+        "adjustment": "Unadjusted: calculated from the numbers of cases. Few studies matched or adjusted for body mass index.",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "17": {"studies": 17, "i2": "90%", "note": "At or after 20 weeks"},
+          "18": {"studies": 13, "i2": "93%"},
+          "20": {"studies": 43, "i2": "99%", "note": "Before 37 weeks"},
+          "25": {"studies": 30, "i2": "98%", "note": "Congenital malformations as defined by each study"}
+        }
+      },
+      {
+        "source": "Zhang TN 2022",
+        "exposure": "Pre-gestational diabetes, type 1 or type 2",
+        "comparison": "Women without diabetes",
+        "period": "Search to 15 October 2021; population-based studies only, most of them counting live births only",
+        "adjustment": "Mixed: adjusted estimates where reported, otherwise unadjusted",
+        "pooling": "Random effects. Odds ratios and other measures were pooled as relative risks.",
+        "checked": "December 2026, full text",
+        "rows": {
+          "26": {"studies": 3, "i2": "0%"},
+          "27": {"studies": 8, "i2": "71%"},
+          "28": {"studies": 6, "i2": "76%"},
+          "29": {"studies": 5, "i2": "85%"}
+        }
+      },
+      {
+        "source": "Simeone 2015",
+        "exposure": "Diabetes before pregnancy, type 1 or type 2",
+        "comparison": "Women without a diagnosis of pre-gestational diabetes",
+        "period": "Search to December 2012; English only",
+        "adjustment": "Unadjusted: calculated from crude data",
+        "pooling": "Bayesian random effects; intervals are 95% credible intervals",
+        "checked": "December 2026, full text without the appendix",
+        "rows": {
+          "31": {"studies": 12, "i2": null, "note": "Studies had to exclude chromosomal and genetic conditions"},
+          "32": {"studies": "3 to 5", "i2": null},
+          "35": {"studies": "3 to 5", "i2": null, "note": "Wide interval"},
+          "36": {"studies": "3 to 5", "i2": null},
+          "38": {"studies": "3 to 5", "i2": null},
+          "40": {"studies": "3 to 5", "i2": null}
+        }
+      }
+    ]
+  },
   "orSources": {
     "smoking": {
       "9": "Castles 1999",
@@ -2846,7 +2925,7 @@ const UPDATES = {
       "17": "Gazis 2025",
       "18": "Gazis 2025",
       "20": "Gazis 2025",
-      "25": "Zhang TN 2022",
+      "25": "Gazis 2025",
       "26": "Zhang TN 2022",
       "27": "Zhang TN 2022",
       "28": "Zhang TN 2022",
@@ -3026,7 +3105,7 @@ const UPDATES = {
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (congenital anomalies). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (neural tube defects and hydrocephaly). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
@@ -3037,7 +3116,6 @@ const UPDATES = {
     ],
     "diabetes": [
       13,
-      25,
       26,
       27,
       28,
@@ -3349,7 +3427,7 @@ const CONTACT = UPDATES.contact || "", VERSION = UPDATES.version || "";
     const R = DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
     const row = R.rows.find(x=>x.label.trim().toLowerCase()===u.outcome.toLowerCase()); if(!row) return;
     // u.from: the superseded workbook value, kept in updates.json so it survives a rebuild from the updated workbook
-    row.updated = {from:u.from||{or:row.or,lo:row.lo,hi:row.hi}, note:u.note||""};
+    row.updated = {from:u.from||{or:row.or,lo:row.lo,hi:row.hi}, earlier:u.earlier||[], note:u.note||""};
     Object.assign(row, {or:u.or, lo:u.lo, hi:u.hi});
     if (u.ref){ const pre=u.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
@@ -3456,8 +3534,8 @@ function merge(j){ // tolerate old / partial files
       if (L) src=R.rows.map(x=>{ const p=L.indexOf(x.deRow); return p<0 ? undefined : j.ors[k][p]; }); }
     if (!src) continue;
     d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(src[i],["or","lo","hi"]), u=R.rows[i].updated;
-      // a saved value equal to a superseded workbook value means "default", so take the corrected default
-      if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && Math.abs(v[q]-u.from[q])<1e-9) delete v[q]; });
+      // a saved value equal to a superseded workbook value or an earlier PEACE default ("earlier") means "default", so take the corrected default
+      if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && [u.from,...u.earlier].some(f=>Math.abs(v[q]-f[q])<1e-9)) delete v[q]; });
       return Object.assign(x,v); }); }
   if (j.fa && typeof j.fa==="object"){ const v=pickNum(j.fa,["prev","floor","cov0","cov1"]); Object.assign(d.fa, v);
     if (j.fa.prev===null) d.fa.prev=null; if (typeof j.fa.total==="boolean") d.fa.total=j.fa.total; }
@@ -4849,6 +4927,16 @@ function renderJoint(){
     ${bar("<b>Combined</b>, if independent",joint,"joint","1 − ∏(1 − PAF)")}</div>`;
 }
 
+// ---------- evidence table ----------
+function renderEvidence(R){
+  const E=(UPDATES.evidence||{})[R.id]; $("#ev-panel").hidden=!E; if(!E) return;
+  const d=DEF.ors[R.id], na=`<span class="muted">Not confirmed</span>`, val=x=>x==="Not confirmed"?na:esc(x);
+  $("#ev-table").innerHTML=`<thead><tr><th>Outcome</th><th>Estimate (95% CI)</th><th>Studies</th><th>I²</th><th>Note</th></tr></thead>`+E.map(s=>`<tbody>
+    <tr class="ev-src"><td colspan="5"><b>${esc(s.source)}</b><dl>${[["Exposure",s.exposure],["Compared with",s.comparison],["Studies covered",s.period],["Confounding",s.adjustment],["Pooling",s.pooling],["Last checked",s.checked]].map(([k,v])=>`<dt>${k}</dt><dd>${val(v)}</dd>`).join("")}</dl></td></tr>
+    ${R.rows.map((row,i)=>{ const x=s.rows[row.deRow]; if(!x) return "";
+      return `<tr><td>${esc(outName[row.deRow])}</td><td style="white-space:nowrap">${row.measure} ${fOR(d[i].or)} <span class="ci">(${fOR(d[i].lo)}–${fOR(d[i].hi)})</span></td><td>${x.studies==null?na:esc(x.studies)}</td><td>${x.i2==null?`<span class="muted" title="Not found in the text checked">—</span>`:esc(x.i2)}</td><td class="small">${esc(x.note||"")}</td></tr>`; }).join("")}</tbody>`).join("");
+}
+
 // ---------- odds ratio editor ----------
 function renderORs(){
   const act=document.activeElement && document.activeElement.id;
@@ -4868,6 +4956,7 @@ function renderORs(){
      <td id="or-used-${i}">${usedCell(CR[i])}</td>
      <td class="src">${srcCell(row.source)}</td>
      <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default" aria-label="Reset ${nm} odds ratio to default">↺</button></td></tr>`; }).join("")}</tbody>`;
+  renderEvidence(R);
   $("#or-refs").innerHTML = R.refs.map(x=>`<li>${linkify(x)}</li>`).join("");
   orSummary();
   if (act && document.getElementById(act)) document.getElementById(act).focus();

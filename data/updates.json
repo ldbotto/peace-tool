@@ -126,16 +126,23 @@
     {
       "riskFactor": "diabetes",
       "outcome": "All major congenital anomalies",
-      "or": 1.99,
-      "lo": 1.82,
-      "hi": 2.17,
+      "or": 2.44,
+      "lo": 1.96,
+      "hi": 3.04,
+      "earlier": [
+        {
+          "or": 1.99,
+          "lo": 1.82,
+          "hi": 2.17
+        }
+      ],
       "from": {
         "or": 4,
         "lo": 2.7,
         "hi": 6.25
       },
-      "ref": "All major congenital malformations: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
-      "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes."
+      "ref": "All major congenital malformations: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Table 1, congenital malformations: 30 studies, 210,265 pregnancies with pre-gestational diabetes and 25,877,314 without; I² 98%.",
+      "note": "Updated 2026: replaces 4.00 (2.70–6.25). The workbook value was the inverse of the effect of pre-pregnancy care among women who already had diabetes (Wahabi et al.), not a comparison of women with and without diabetes, so it does not fit Levin's formula with the prevalence of diabetes. An interim value, 1.99 (1.82–2.17; Zhang TN et al. 2022), was also replaced, because that category excludes congenital heart defects."
     },
     {
       "riskFactor": "diabetes",
@@ -824,6 +831,69 @@
       "exposureRef": "Obesity before pregnancy (BMI ≥ 30): 29.0% of women giving birth in the United States in 2019 (birth certificates). Driscoll AK, Gregory ECW. Increases in prepregnancy obesity: United States, 2016–2019. NCHS Data Brief. 2020;(392):1-8. https://www.cdc.gov/nchs/products/databriefs/db392.htm. Replaces the workbook default (21.3%, 2009)."
     }
   ],
+  "evidence": {
+    "diabetes": [
+      {
+        "source": "Duckitt 2005",
+        "exposure": "Diabetes present before pregnancy. The types included are not stated in the abstract.",
+        "comparison": "Not confirmed",
+        "period": "Controlled studies published 1966–2002; the estimate is from cohort studies",
+        "adjustment": "Unadjusted",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "13": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Gazis 2025",
+        "exposure": "Diabetes diagnosed before conception, type 1 or type 2",
+        "comparison": "Pregnancies without pre-gestational or gestational diabetes",
+        "period": "Search January 1999 to August 2023; study periods from 1999; English only",
+        "adjustment": "Unadjusted: calculated from the numbers of cases. Few studies matched or adjusted for body mass index.",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "17": {"studies": 17, "i2": "90%", "note": "At or after 20 weeks"},
+          "18": {"studies": 13, "i2": "93%"},
+          "20": {"studies": 43, "i2": "99%", "note": "Before 37 weeks"},
+          "25": {"studies": 30, "i2": "98%", "note": "Congenital malformations as defined by each study"}
+        }
+      },
+      {
+        "source": "Zhang TN 2022",
+        "exposure": "Pre-gestational diabetes, type 1 or type 2",
+        "comparison": "Women without diabetes",
+        "period": "Search to 15 October 2021; population-based studies only, most of them counting live births only",
+        "adjustment": "Mixed: adjusted estimates where reported, otherwise unadjusted",
+        "pooling": "Random effects. Odds ratios and other measures were pooled as relative risks.",
+        "checked": "December 2026, full text",
+        "rows": {
+          "26": {"studies": 3, "i2": "0%"},
+          "27": {"studies": 8, "i2": "71%"},
+          "28": {"studies": 6, "i2": "76%"},
+          "29": {"studies": 5, "i2": "85%"}
+        }
+      },
+      {
+        "source": "Simeone 2015",
+        "exposure": "Diabetes before pregnancy, type 1 or type 2",
+        "comparison": "Women without a diagnosis of pre-gestational diabetes",
+        "period": "Search to December 2012; English only",
+        "adjustment": "Unadjusted: calculated from crude data",
+        "pooling": "Bayesian random effects; intervals are 95% credible intervals",
+        "checked": "December 2026, full text without the appendix",
+        "rows": {
+          "31": {"studies": 12, "i2": null, "note": "Studies had to exclude chromosomal and genetic conditions"},
+          "32": {"studies": "3 to 5", "i2": null},
+          "35": {"studies": "3 to 5", "i2": null, "note": "Wide interval"},
+          "36": {"studies": "3 to 5", "i2": null},
+          "38": {"studies": "3 to 5", "i2": null},
+          "40": {"studies": "3 to 5", "i2": null}
+        }
+      }
+    ]
+  },
   "orSources": {
     "smoking": {
       "9": "Castles 1999",
@@ -857,7 +927,7 @@
       "17": "Gazis 2025",
       "18": "Gazis 2025",
       "20": "Gazis 2025",
-      "25": "Zhang TN 2022",
+      "25": "Gazis 2025",
       "26": "Zhang TN 2022",
       "27": "Zhang TN 2022",
       "28": "Zhang TN 2022",
@@ -1037,7 +1107,7 @@
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (congenital anomalies). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (neural tube defects and hydrocephaly). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
@@ -1048,7 +1118,6 @@
     ],
     "diabetes": [
       13,
-      25,
       26,
       27,
       28,

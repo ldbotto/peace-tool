@@ -146,6 +146,10 @@ td .help{margin:2px 0 0}
 .quote{border-left:3px solid var(--accent);padding:6px 12px;background:var(--soft);border-radius:0 6px 6px 0}
 .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:8px 12px;margin:8px 0;font-size:13px}
 .ci{color:var(--muted);font-size:12px;white-space:nowrap}
+#ev-table th,#ev-table td{text-align:left;vertical-align:top;white-space:normal}
+#ev-table .ev-src td{background:var(--soft);border-top:2px solid var(--line)}
+#ev-table dl{display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:6px 0 2px;font-size:12.5px} #ev-table dt{color:var(--muted)} #ev-table dd{margin:0}
+@media (max-width:640px){#ev-table dl{grid-template-columns:1fr;gap:0} #ev-table dd{margin-bottom:5px}}
 td.src{font-size:12px;color:var(--muted);text-align:left;white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .scroll{max-height:560px;overflow:auto;border:1px solid var(--line);border-radius:8px}
@@ -816,6 +820,11 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="note" id="or-check" hidden></div>
     <div class="scroll" tabindex="0" role="region" aria-label="Odds ratios table"><table id="or-table"></table></div>
   </div>
+  <div class="panel" id="ev-panel" hidden>
+    <h2>Evidence table</h2>
+    <p class="small muted">What each source measured, and how. The estimates are the PEACE defaults, without your edits. I² is the share of the variation between studies that is due to real differences rather than chance; high values mean that the studies disagree. A dash means that it was not found in the text checked.</p>
+    <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Evidence table"><table id="ev-table"></table></div>
+  </div>
   <div class="panel">
     <h2>References for odds ratios</h2>
     <ol class="refs" id="or-refs"></ol>
@@ -831,7 +840,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
-    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Two thirds of the diabetes estimates and nearly three quarters of the obesity estimates are not adjusted for confounders. Many of the smoking estimates, and the other diabetes estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the diabetes and obesity estimates are not adjusted for confounders. Many of the smoking estimates, and the other diabetes estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardization is better still when individual-level data are available.</p>
@@ -984,7 +993,7 @@ const CONTACT = UPDATES.contact || "", VERSION = UPDATES.version || "";
     const R = DATA.riskFactors.find(r=>r.id===u.riskFactor); if(!R) return;
     const row = R.rows.find(x=>x.label.trim().toLowerCase()===u.outcome.toLowerCase()); if(!row) return;
     // u.from: the superseded workbook value, kept in updates.json so it survives a rebuild from the updated workbook
-    row.updated = {from:u.from||{or:row.or,lo:row.lo,hi:row.hi}, note:u.note||""};
+    row.updated = {from:u.from||{or:row.or,lo:row.lo,hi:row.hi}, earlier:u.earlier||[], note:u.note||""};
     Object.assign(row, {or:u.or, lo:u.lo, hi:u.hi});
     if (u.ref){ const pre=u.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
@@ -1091,8 +1100,8 @@ function merge(j){ // tolerate old / partial files
       if (L) src=R.rows.map(x=>{ const p=L.indexOf(x.deRow); return p<0 ? undefined : j.ors[k][p]; }); }
     if (!src) continue;
     d.ors[k]=d.ors[k].map((x,i)=>{ const v=pickNum(src[i],["or","lo","hi"]), u=R.rows[i].updated;
-      // a saved value equal to a superseded workbook value means "default", so take the corrected default
-      if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && Math.abs(v[q]-u.from[q])<1e-9) delete v[q]; });
+      // a saved value equal to a superseded workbook value or an earlier PEACE default ("earlier") means "default", so take the corrected default
+      if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && [u.from,...u.earlier].some(f=>Math.abs(v[q]-f[q])<1e-9)) delete v[q]; });
       return Object.assign(x,v); }); }
   if (j.fa && typeof j.fa==="object"){ const v=pickNum(j.fa,["prev","floor","cov0","cov1"]); Object.assign(d.fa, v);
     if (j.fa.prev===null) d.fa.prev=null; if (typeof j.fa.total==="boolean") d.fa.total=j.fa.total; }
@@ -2484,6 +2493,16 @@ function renderJoint(){
     ${bar("<b>Combined</b>, if independent",joint,"joint","1 − ∏(1 − PAF)")}</div>`;
 }
 
+// ---------- evidence table ----------
+function renderEvidence(R){
+  const E=(UPDATES.evidence||{})[R.id]; $("#ev-panel").hidden=!E; if(!E) return;
+  const d=DEF.ors[R.id], na=`<span class="muted">Not confirmed</span>`, val=x=>x==="Not confirmed"?na:esc(x);
+  $("#ev-table").innerHTML=`<thead><tr><th>Outcome</th><th>Estimate (95% CI)</th><th>Studies</th><th>I²</th><th>Note</th></tr></thead>`+E.map(s=>`<tbody>
+    <tr class="ev-src"><td colspan="5"><b>${esc(s.source)}</b><dl>${[["Exposure",s.exposure],["Compared with",s.comparison],["Studies covered",s.period],["Confounding",s.adjustment],["Pooling",s.pooling],["Last checked",s.checked]].map(([k,v])=>`<dt>${k}</dt><dd>${val(v)}</dd>`).join("")}</dl></td></tr>
+    ${R.rows.map((row,i)=>{ const x=s.rows[row.deRow]; if(!x) return "";
+      return `<tr><td>${esc(outName[row.deRow])}</td><td style="white-space:nowrap">${row.measure} ${fOR(d[i].or)} <span class="ci">(${fOR(d[i].lo)}–${fOR(d[i].hi)})</span></td><td>${x.studies==null?na:esc(x.studies)}</td><td>${x.i2==null?`<span class="muted" title="Not found in the text checked">—</span>`:esc(x.i2)}</td><td class="small">${esc(x.note||"")}</td></tr>`; }).join("")}</tbody>`).join("");
+}
+
 // ---------- odds ratio editor ----------
 function renderORs(){
   const act=document.activeElement && document.activeElement.id;
@@ -2503,6 +2522,7 @@ function renderORs(){
      <td id="or-used-${i}">${usedCell(CR[i])}</td>
      <td class="src">${srcCell(row.source)}</td>
      <td><button class="btn tiny" data-reset-or="${i}" title="Reset to default" aria-label="Reset ${nm} odds ratio to default">↺</button></td></tr>`; }).join("")}</tbody>`;
+  renderEvidence(R);
   $("#or-refs").innerHTML = R.refs.map(x=>`<li>${linkify(x)}</li>`).join("");
   orSummary();
   if (act && document.getElementById(act)) document.getElementById(act).focus();
