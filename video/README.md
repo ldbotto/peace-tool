@@ -28,8 +28,8 @@ Rscript video/record.R
 Rscript video/encode.R
 ```
 
-Recording takes as long as the video (about 5.5 minutes); encoding takes a few minutes. `record.R` records https://ldbotto.github.io/peace-tool/; set `PEACE_URL` to record another copy. Paths assume the repository is in `C:/Users/u0453687/peace_tool`; set `PEACE_VIDEO` to the `video` folder elsewhere.
+Recording takes as long as the video (about 7 minutes); encoding takes a few minutes. `record.R` records https://ldbotto.github.io/peace-tool/; set `PEACE_URL` to record another copy. Paths assume the repository is in `C:/Users/u0453687/peace_tool`; set `PEACE_VIDEO` to the `video` folder elsewhere.
 
 **A person's voice.** Record each sentence as a WAV (16-bit) and save it in `video/voice/` under the name in `narration.json`, replacing the computer voice. Then run `record.R` and `encode.R`: the scenes adjust to the length of each sentence.
 
-After a change to the script or scenes, update the transcript under the player and the video length in `src/template.html`, then rebuild the app. The sentence with the main result (`main`) quotes a number from the app: check it when the data change.
+After a change to the script or scenes, update the transcript under the player, the topic times (`CH`, from `peace_intro.srt`) and the video length in `src/template.html`, then rebuild the app. The sentence with the main result (`main`) quotes a number from the app: check it when the data change.
