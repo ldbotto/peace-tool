@@ -78,6 +78,14 @@
       "replace": "Review. PubMed PMID: 24631708. By type: Table 3, 'Obese' (BMI ≥ 30) vs normal weight (BMI 18.5–24.9), fixed-effect pooled odds ratios. The workbook did not name the source of the by-type odds ratios; confirmed against Table 3 in 2026. Tetralogy of Fallot is the least robust: the excess rests on severe obesity (Cai: moderate obesity 1.14, 0.93–1.39), and a Swedish cohort with measured BMI found none for obesity class I (Persson M, Razaz N, Edstedt Bonamy AK, Villamor E, Cnattingius S. Maternal overweight and obesity and risk of congenital heart defects. J Am Coll Cardiol. 2019;73(1):44-53. doi:10.1016/j.jacc.2018.10.050. PubMed PMID: 30621950)."
     },
     {
+      "find": "doi: 0.1371/journal.pone.0061627",
+      "replace": "doi: 10.1371/journal.pone.0061627"
+    },
+    {
+      "find": "Pre-pregnancy obesity and mental disorders during pregnancy and postpartum: A systematic",
+      "replace": "Obesity and mental disorders during pregnancy and postpartum: a systematic"
+    },
+    {
       "find": "Pregnancy Hypertens. 2014 Jul;4(3):236. doi: 10.1016/j.preghy.2014.03.022. Epub 2014 Jul 9. PubMed PMID: 26104625",
       "replace": "Obstet Gynecol. 2014;123(4):857-67. doi:10.1097/AOG.0000000000000170. PubMed PMID: 24785615; PMCID: PMC4254698. Obese vs normal weight, unadjusted: depression in pregnancy OR 1.43 (1.27–1.61), 29 studies; postpartum OR 1.30 (1.20–1.42), 16 studies. (Previously cited as the conference abstract, Pregnancy Hypertens 2014;4(3):236.)"
     },
