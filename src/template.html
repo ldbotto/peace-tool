@@ -840,7 +840,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
-    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and more than a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardization is better still when individual-level data are available.</p>
@@ -999,11 +999,10 @@ const CONTACT = UPDATES.contact || "", VERSION = UPDATES.version || "";
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
   });
   // odds ratios added after the original workbook: marked, and their reference shown without the workbook note
-  const A = UPDATES.orAdditions;
-  if (A){ const R = DATA.riskFactors.find(r=>r.id===A.riskFactor);
+  [].concat(UPDATES.orAdditions||[]).forEach(A=>{ const R = DATA.riskFactors.find(r=>r.id===A.riskFactor);
     if (R){ A.rows.forEach(a=>{ const row=R.rows.find(x=>x.deRow===a.deRow); if(row) row.added={note:A.note+(a.detail?" ("+a.detail+")":"")}; });
       const pre=A.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
-      if (k>=0) R.refs[k]=A.ref; else R.refs.push(A.ref); } }
+      if (k>=0) R.refs[k]=A.ref; else R.refs.push(A.ref); } });
 })();
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
@@ -1401,7 +1400,7 @@ const RF_HELP = {
 const RF_SHORT = {smoking:"Smoking", diabetes:"Pre-gestational diabetes", obesity:"Obesity"};
 // adjustment for confounding in the default estimates, as checked in the source papers (see README)
 const RF_ADJ = {smoking:"many of the smoking estimates pool adjusted and unadjusted results",
-  diabetes:"a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
+  diabetes:"more than a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
   obesity:"most of the obesity estimates are not adjusted for confounding"};
 // what the prevention scenario means for each risk factor
 const RF_SCEN = {smoking:"Choose how much an intervention, such as a smoking cessation program, would reduce smoking during pregnancy.",

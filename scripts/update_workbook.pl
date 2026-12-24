@@ -158,7 +158,8 @@ put_formula('us', 'C61', 'SUM(C5:C55)', $c55); put_formula('us', "${_}61", "SUM(
 get_cell('us', 'B1'); set_text('us', 'B1', q{Illustrative only (2026): attributable cleft cases = births x cleft prevalence (Smoking sheet, per 10,000) x PAF, with PAF from Levin's formula using the odds ratios on the Smoking sheet. The exposure in column L is smoking among women of childbearing age, which is higher than smoking during pregnancy, so these counts overstate the cases attributable to smoking in pregnancy. The previous relative risks (1.31 and 1.49) had no source in the workbook. Territories have no smoking data and are left blank.});
 
 # 6c. added odds ratios: rows inserted after afterRow; everything below, and every reference to it, shifts down
-{ my $A = $U->{orAdditions}; my $sh = $A->{riskFactor}; my $at = $A->{afterRow}+1; my $n = @{$A->{rows}}; my $nm = $NAME{$sh};
+# (afterRow is a row of the original sheet, so the lowest block comes first in updates.json)
+for my $A (@{$U->{orAdditions}}) { my $sh = $A->{riskFactor}; my $at = $A->{afterRow}+1; my $n = @{$A->{rows}}; my $nm = $NAME{$sh};
   my $sr = sub { my ($f, $on) = @_; $f =~ s{(?:('(?:[^']|'')+'|[A-Za-z_][\w.]*)!)?(\$?)([A-Z]{1,3})(\$?)(\d+)(?![\w(])}{ my ($q, $a, $b, $c, $r) = ($1, $2, $3, $4, $5); my $t = $q // ''; $t =~ s/^'|'$//g; $r += $n if ($q ? $t eq $nm : $on) && $r >= $at; ($q ? "$q!" : '') . "$a$b$c$r" }ge; $f };
   my $sa = sub { my $x = shift; $x =~ s/(\$?[A-Z]+\$?)(\d+)/$1.($2 >= $at ? $2+$n : $2)/ge; $x };
   for my $k (keys %S) { for my $row (@{$S{$k}{rows}}) { for my $c (@{$row->{c}}) { $c->{f} = $sr->($c->{f}, $k eq $sh) if length($c->{f} // ''); next unless $k eq $sh;
@@ -189,13 +190,13 @@ for (@{$U->{replaceText}}) { my ($f, $r) = @$_{qw(find replace)}; $r = "'bias fa
   print "text not found: $f\n" unless $hits; push @LOG, ['(all sheets)', 'text', $f, $r] if $hits }
 
 # taller rows where a reference no longer fits (merged cells do not grow by themselves)
-for (['smoking',37], ['diabetes',21], ['obesity',36], ['dash',61]) { my ($sh, $from) = @$_;
+for (['smoking',37], ['diabetes',25], ['obesity',36], ['dash',61]) { my ($sh, $from) = @$_;
   for my $row (grep { $_->{n} > $from } @{$S{$sh}{rows}}) { my $c = (grep { $_->{r} eq "A$row->{n}" } @{$row->{c}})[0] or next; my $h = 4 + 18.5*(1 + int(length(text($c) // '')/($sh eq 'dash' ? 170 : 200)));
     $row->{a} =~ s/\bht="([^"]*)"/'ht="'.($1 > $h ? $1 : $h).'"'/e; $row->{a} .= ' customHeight="1"' if $row->{a} =~ /\bht=/ && $row->{a} !~ /customHeight/ } }
 
 # Diabetes sheet: two decimals for the heart defect odds ratios, and a wider column F, where the lower limits did not fit
 { my %new; my $t = slurp("$D/xl/styles.xml"); $t =~ m{<cellXfs count="\d+">(.*?)</cellXfs>}s or die; my $body = $1; my @x = $body =~ m{(<xf\b[^>]*?/>|<xf\b.*?</xf>)}gs;
-  for my $r (18..23) { for my $c (map { cell('diabetes', "$_$r") } qw(D F H)) { my ($s) = $c->{a} =~ /\bs="(\d+)"/ or die "no style $c->{r}\n";
+  for my $r (19..24) { for my $c (map { cell('diabetes', "$_$r") } qw(D F H)) { my ($s) = $c->{a} =~ /\bs="(\d+)"/ or die "no style $c->{r}\n";
       $new{$s} //= do { (my $y = $x[$s]) =~ s/numFmtId="\d+"/numFmtId="2"/; push @x, $y; $#x }; $c->{a} =~ s/\bs="\d+"/s="$new{$s}"/ } }
   $t =~ s{<cellXfs count="\d+">.*?</cellXfs>}{'<cellXfs count="'.@x.'">'.join('', @x).'</cellXfs>'}se; spew("$D/xl/styles.xml", $t);
   $S{diabetes}{pre} =~ s{(<col min="6" max="6" width=")[\d.]+(")}{${1}7.7265625$2} or die 'column F' }

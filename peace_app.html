@@ -840,7 +840,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
-    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and more than a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardization is better still when individual-level data are available.</p>
@@ -1532,6 +1532,16 @@ const DATA = {
           "hi": 3.91,
           "xl_paf": 0.021660437904788,
           "xl_att": 1862.79765981177,
+          "xl_prev": 0
+        },
+        {
+          "label": "Large for gestational age",
+          "deRow": 22,
+          "or": 3.95,
+          "lo": 3.47,
+          "hi": 4.49,
+          "xl_paf": 0.0258633286250061,
+          "xl_att": 2586.33286250061,
           "xl_prev": 0
         },
         {
@@ -2942,6 +2952,7 @@ const UPDATES = {
           "17": {"studies": 17, "i2": "90%", "note": "At or after 20 weeks"},
           "18": {"studies": 13, "i2": "93%"},
           "20": {"studies": 43, "i2": "99%", "note": "Before 37 weeks"},
+          "22": {"studies": 32, "i2": "98%", "note": "Birth weight above the 90th percentile"},
           "25": {"studies": 30, "i2": "98%", "note": "Congenital malformations as defined by each study"}
         }
       },
@@ -3001,6 +3012,7 @@ const UPDATES = {
       "17": "Gazis 2025",
       "18": "Gazis 2025",
       "20": "Gazis 2025",
+      "22": "Gazis 2025",
       "25": "Gazis 2025",
       "26": "Zhang TN 2022",
       "27": "Zhang TN 2022",
@@ -3122,46 +3134,64 @@ const UPDATES = {
       "a": "The sources of the relative risks are listed on the Odds ratios & sources tab. Selected references on the population attributable fraction: | 1. Ferguson J, O'Connell M. Estimating and displaying population attributable fractions using the R package graphPAF. Eur J Epidemiol. 2024;39(7):715-742. doi:10.1007/s10654-024-01129-1. A review of attributable-fraction estimation and a tutorial for the graphPAF package in R. https://pubmed.ncbi.nlm.nih.gov/38971917/ | 2. Khosravi A, Nazemipour M, Shinozaki T, Mansournia MA. Population attributable fraction in textbooks: time to revise. Glob Epidemiol. 2021;3:100062. doi:10.1016/j.gloepi.2021.100062. A review of how the population attributable fraction is presented in textbooks, with common interpretations, assumptions and shortcomings. https://pubmed.ncbi.nlm.nih.gov/37635714/"
     }
   },
-  "orAdditions": {
-    "riskFactor": "diabetes",
-    "afterRow": 13,
-    "ref": "Anencephaly, spina bifida, neural tube defects and hydrocephaly: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
-    "note": "Added 2026 from Zhang et al. 2022 (Table 3). Most included studies counted live births only, which may bias estimates for neural tube defects, anencephaly most, because many affected pregnancies end in termination or stillbirth. Neural tube defects include anencephaly and spina bifida, so these rows are not additive.",
-    "rows": [
-      {
-        "deRow": 26,
-        "outcome": "Anencephaly",
-        "or": 2.72,
-        "lo": 2.16,
-        "hi": 3.44,
-        "detail": "3 studies, I² 0%"
-      },
-      {
-        "deRow": 27,
-        "outcome": "Spina bifida",
-        "or": 1.89,
-        "lo": 1.15,
-        "hi": 3.09,
-        "detail": "8 studies, I² 71.1%"
-      },
-      {
-        "deRow": 28,
-        "outcome": "Neural tube defects",
-        "or": 2.74,
-        "lo": 1.46,
-        "hi": 5.14,
-        "detail": "6 studies, I² 75.5%"
-      },
-      {
-        "deRow": 29,
-        "outcome": "Hydrocephaly",
-        "or": 3.46,
-        "lo": 1.62,
-        "hi": 7.42,
-        "detail": "5 studies, I² 85.0%"
-      }
-    ]
-  },
+  "orAdditions": [
+    {
+      "riskFactor": "diabetes",
+      "afterRow": 13,
+      "ref": "Anencephaly, spina bifida, neural tube defects and hydrocephaly: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Added 2026 from Zhang et al. 2022 (Table 3). Most included studies counted live births only, which may bias estimates for neural tube defects, anencephaly most, because many affected pregnancies end in termination or stillbirth. Neural tube defects include anencephaly and spina bifida, so these rows are not additive.",
+      "rows": [
+        {
+          "deRow": 26,
+          "outcome": "Anencephaly",
+          "or": 2.72,
+          "lo": 2.16,
+          "hi": 3.44,
+          "detail": "3 studies, I² 0%"
+        },
+        {
+          "deRow": 27,
+          "outcome": "Spina bifida",
+          "or": 1.89,
+          "lo": 1.15,
+          "hi": 3.09,
+          "detail": "8 studies, I² 71.1%"
+        },
+        {
+          "deRow": 28,
+          "outcome": "Neural tube defects",
+          "or": 2.74,
+          "lo": 1.46,
+          "hi": 5.14,
+          "detail": "6 studies, I² 75.5%"
+        },
+        {
+          "deRow": 29,
+          "outcome": "Hydrocephaly",
+          "or": 3.46,
+          "lo": 1.62,
+          "hi": 7.42,
+          "detail": "5 studies, I² 85.0%"
+        }
+      ]
+    },
+    {
+      "riskFactor": "diabetes",
+      "afterRow": 12,
+      "ref": "Large for gestational age: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Birth weight above the 90th percentile for gestational age: 32 studies, 127,640 pregnancies with pre-gestational diabetes and 18,856,194 without; I² 98%.",
+      "note": "Added 2026 from Gazis et al. 2025. The estimate is unadjusted: obesity, which is more common among women with diabetes, also raises the risk, so the estimate may be too high.",
+      "rows": [
+        {
+          "deRow": 22,
+          "outcome": "Large for gestational age",
+          "or": 3.95,
+          "lo": 3.47,
+          "hi": 4.49,
+          "detail": "32 studies, I² 98%"
+        }
+      ]
+    }
+  ],
   "legacyRows": {
     "_note": "Earlier row layouts of a risk factor (data-entry rows in order), so files saved before rows were added still line up.",
     "diabetes": [
@@ -3171,6 +3201,23 @@ const UPDATES = {
         18,
         20,
         25,
+        31,
+        32,
+        35,
+        36,
+        38,
+        40
+      ],
+      [
+        13,
+        17,
+        18,
+        20,
+        25,
+        26,
+        27,
+        28,
+        29,
         31,
         32,
         35,
@@ -3514,11 +3561,10 @@ const CONTACT = UPDATES.contact || "", VERSION = UPDATES.version || "";
       if (k>=0) R.refs[k]=u.ref; else R.refs.push(u.ref); }
   });
   // odds ratios added after the original workbook: marked, and their reference shown without the workbook note
-  const A = UPDATES.orAdditions;
-  if (A){ const R = DATA.riskFactors.find(r=>r.id===A.riskFactor);
+  [].concat(UPDATES.orAdditions||[]).forEach(A=>{ const R = DATA.riskFactors.find(r=>r.id===A.riskFactor);
     if (R){ A.rows.forEach(a=>{ const row=R.rows.find(x=>x.deRow===a.deRow); if(row) row.added={note:A.note+(a.detail?" ("+a.detail+")":"")}; });
       const pre=A.ref.split(":")[0].toLowerCase(), k=R.refs.findIndex(x=>x.trim().toLowerCase().startsWith(pre));
-      if (k>=0) R.refs[k]=A.ref; else R.refs.push(A.ref); } }
+      if (k>=0) R.refs[k]=A.ref; else R.refs.push(A.ref); } });
 })();
 const $ = (s,el=document)=>el.querySelector(s);
 const $$ = (s,el=document)=>[...el.querySelectorAll(s)];
@@ -3916,7 +3962,7 @@ const RF_HELP = {
 const RF_SHORT = {smoking:"Smoking", diabetes:"Pre-gestational diabetes", obesity:"Obesity"};
 // adjustment for confounding in the default estimates, as checked in the source papers (see README)
 const RF_ADJ = {smoking:"many of the smoking estimates pool adjusted and unadjusted results",
-  diabetes:"a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
+  diabetes:"more than a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
   obesity:"most of the obesity estimates are not adjusted for confounding"};
 // what the prevention scenario means for each risk factor
 const RF_SCEN = {smoking:"Choose how much an intervention, such as a smoking cessation program, would reduce smoking during pregnancy.",

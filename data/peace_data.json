@@ -598,6 +598,16 @@
           "xl_prev": 0
         },
         {
+          "label": "Large for gestational age",
+          "deRow": 22,
+          "or": 3.95,
+          "lo": 3.47,
+          "hi": 4.49,
+          "xl_paf": 0.0258633286250061,
+          "xl_att": 2586.33286250061,
+          "xl_prev": 0
+        },
+        {
           "label": "All major congenital anomalies",
           "deRow": 25,
           "or": 1.99,
