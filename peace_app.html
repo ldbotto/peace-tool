@@ -2090,6 +2090,14 @@ const UPDATES = {
       "replace": "'bias factor' field on the Population inputs tab"
     },
     {
+      "find": "Congenital malformations, except CL(P) and CP, heart defects and cryptorchidism:",
+      "replace": "Eye defects, anorectal atresia, limb reduction deficiency and craniosynostosis:"
+    },
+    {
+      "find": "Cleft lip  w/out cleft palate:",
+      "replace": "Cleft lip with or without cleft palate:"
+    },
+    {
       "find": "Obesity: Riedel C",
       "replace": "Child overweight and obesity: Riedel C"
     },
@@ -2399,15 +2407,92 @@ const UPDATES = {
     {
       "riskFactor": "smoking",
       "outcome": "Clubfoot",
-      "or": 1.28,
-      "lo": 1.1,
-      "hi": 1.47,
+      "or": 1.65,
+      "lo": 1.54,
+      "hi": 1.78,
+      "earlier": [
+        {
+          "or": 1.28,
+          "lo": 1.1,
+          "hi": 1.47
+        }
+      ],
       "from": {
         "or": 1.26,
         "lo": 1.1,
         "hi": 1.47
       },
-      "note": "Corrected 2026: Hackshaw 2011 (Hum Reprod Update 17:589–604) reports 1.28 (1.10–1.47) for clubfoot (12 studies); 1.26 was its estimate for limb reduction defects, entered in error."
+      "ref": "Clubfoot: Chen C, Kaushal N, Scher DM, Doyle SM, Blanco JS, Dodwell ER. Clubfoot etiology: a meta-analysis and systematic review of observational and randomized trials. J Pediatr Orthop. 2018;38(8):e462-e469. doi:10.1097/BPO.0000000000001191. PubMed PMID: 29917009. Maternal smoking: OR 1.65 (1.54–1.78). The review includes 42 studies across all risk factors (31,844 cases, 6,604,013 controls), to May 2016.",
+      "note": "Updated 2026: replaces 1.28 (1.10–1.47; Hackshaw 2011, 12 studies). Chen 2018 is more recent (42 studies across all risk factors) and excluded observational studies of low quality. The workbook value, 1.26, was Hackshaw's estimate for limb reduction defects, entered in error; it was corrected to 1.28 before this update. Whether the pooled estimate is adjusted is not stated in the abstract."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Gastroschisis",
+      "or": 1.56,
+      "lo": 1.4,
+      "hi": 1.74,
+      "from": {
+        "or": 1.5,
+        "lo": 1.28,
+        "hi": 1.76
+      },
+      "ref": "Gastroschisis: Baldacci S, Santoro M, Coi A, Mezzasalma L, Bianchi F, Pierini A. Lifestyle and sociodemographic risk factors for gastroschisis: a systematic review and meta-analysis. Arch Dis Child. 2020;105(8):756-764. doi:10.1136/archdischild-2019-318412. PubMed PMID: 32051127. Maternal smoking, random effects: relative risk 1.56 (1.40–1.74). The review pooled 29 studies across all risk factors, 1990–2018.",
+      "note": "Updated 2026: replaces 1.50 (1.28–1.76; Hackshaw 2011, 12 studies). Baldacci 2020 is more recent (29 studies pooled across all risk factors) and reports relative risks, which are not converted. Whether the pooled estimate is adjusted is not stated in the abstract."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Cleft palate",
+      "or": 1.24,
+      "lo": 1.12,
+      "hi": 1.38,
+      "from": {
+        "or": 1.22,
+        "lo": 1.1,
+        "hi": 1.35
+      },
+      "ref": "Cleft palate: Xuan Z, Zhongpeng Y, Yanjun G, Jiaqi D, Yuchi Z, Bing S, Chenghao L. Maternal active smoking and risk of oral clefts: a meta-analysis. Oral Surg Oral Med Oral Pathol Oral Radiol. 2016;122(6):680-690. doi:10.1016/j.oooo.2016.08.007. PubMed PMID: 27727103. Cleft palate only: OR 1.241 (1.117–1.378). The review includes 29 case-control and cohort studies in all.",
+      "note": "Updated 2026: replaces 1.22 (1.10–1.35; Little 2004, 15 studies, unadjusted). Xuan 2016 is more recent (29 studies in all) and reports odds ratios, which are converted to relative risks. Whether the pooled estimate is adjusted is not stated in the abstract."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Cleft lip with or without cleft palate",
+      "or": 1.37,
+      "lo": 1.26,
+      "hi": 1.49,
+      "from": {
+        "or": 1.34,
+        "lo": 1.25,
+        "hi": 1.44
+      },
+      "ref": "Cleft lip with or without cleft palate: Xuan Z, Zhongpeng Y, Yanjun G, Jiaqi D, Yuchi Z, Bing S, Chenghao L. Maternal active smoking and risk of oral clefts: a meta-analysis. Oral Surg Oral Med Oral Pathol Oral Radiol. 2016;122(6):680-690. doi:10.1016/j.oooo.2016.08.007. PubMed PMID: 27727103. Cleft lip with or without cleft palate: OR 1.368 (1.259–1.486). The review includes 29 case-control and cohort studies in all.",
+      "note": "Updated 2026: replaces 1.34 (1.25–1.44; Little 2004, 15 studies, unadjusted). Xuan 2016 is more recent (29 studies in all) and reports odds ratios, which are converted to relative risks. Whether the pooled estimate is adjusted is not stated in the abstract."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Child overweight",
+      "or": 1.37,
+      "lo": 1.28,
+      "hi": 1.46,
+      "from": {
+        "or": 1.33,
+        "lo": 1.23,
+        "hi": 1.44
+      },
+      "ref": "Child overweight and obesity: Rayfield S, Plugge E. Systematic review and meta-analysis of the association between maternal smoking in pregnancy and childhood overweight and obesity. J Epidemiol Community Health. 2017;71(2):162-173. doi:10.1136/jech-2016-207376. PubMed PMID: 27480843. 39 studies, 236,687 children from Europe, Australia, North America, South America and Asia, published and unpublished studies to 1 January 2015; pooled adjusted odds ratios: child overweight 1.37 (1.28–1.46), I² 45%; child obesity 1.55 (1.40–1.73), I² 24%.",
+      "note": "Updated 2026: replaces 1.33 (1.23–1.44; Riedel 2014, 6 studies). Rayfield 2017 pools adjusted odds ratios (39 studies in all). Riedel adjusted each estimate for paternal or household smoking as well; Rayfield's abstract does not say whether it did."
+    },
+    {
+      "riskFactor": "smoking",
+      "outcome": "Child obesity",
+      "or": 1.55,
+      "lo": 1.4,
+      "hi": 1.73,
+      "from": {
+        "or": 1.6,
+        "lo": 1.37,
+        "hi": 1.88
+      },
+      "note": "Updated 2026: replaces 1.60 (1.37–1.88; Riedel 2014, 4 studies). Rayfield 2017 pools adjusted odds ratios (39 studies in all) (I² 24%). Riedel adjusted each estimate for paternal or household smoking as well; Rayfield's abstract does not say whether it did."
     },
     {
       "riskFactor": "smoking",
@@ -3200,6 +3285,209 @@ const UPDATES = {
           "55": {"studies": 37, "i2": null, "note": "Ages 5–10 years. Ages 2–5: 2.43; ages 10–18: 4.47. The 37 cohorts are the total for all ages."}
         }
       }
+    ],
+    "smoking": [
+      {
+        "source": "Castles 1999",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Non-smokers",
+        "period": "Not confirmed",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "9": {"studies": null, "i2": null, "note": "The estimate 1.77 is confirmed in the abstract; the interval is not. An umbrella review (Jenabi 2023) graded smoking and ectopic pregnancy as suggestive evidence at the same value."}
+        }
+      },
+      {
+        "source": "Shobeiri 2017",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Non-smoking women",
+        "period": "Search to October 2015; 9.1 million participants",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "10": {"studies": null, "i2": null, "note": "The same review reports a relative risk of 1.27 (1.18–1.35) from the cohort studies"}
+        }
+      },
+      {
+        "source": "Ananth 1999",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Non-smokers",
+        "period": "MEDLINE 1966 to 1997, English only; 1.36 million pregnancies",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "11": {"studies": 13, "i2": null, "note": "Stronger outside the United States (1.9 overall; 2.1 in seven studies outside the United States, 1.6 in six studies within it)"}
+        }
+      },
+      {
+        "source": "Marufu 2015",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Mothers who did not smoke in pregnancy",
+        "period": "Search to 31 December 2012; 34 papers in the review",
+        "adjustment": "Mixed: adjusted estimates where reported, otherwise unadjusted. Fourteen studies adjusted for one or more confounders, most often maternal age.",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "17": {"studies": 25, "i2": "79%", "note": "Similar whether stillbirth was defined from 20, 24 or 28 weeks"}
+        }
+      },
+      {
+        "source": "Shah 2000",
+        "exposure": "Any smoking during pregnancy",
+        "comparison": "No smoking during pregnancy",
+        "period": "Prospective studies only; preterm birth defined by gestational age",
+        "adjustment": "Not confirmed",
+        "pooling": "Fixed effects (Mantel-Haenszel)",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "20": {"studies": 20, "i2": null, "note": "An analysis of individual data from 28 cohorts (Philips 2020) found a much smaller adjusted odds ratio of 1.08 (1.02–1.15) for women who continued smoking"}
+        }
+      },
+      {
+        "source": "Hackshaw 2011",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Non-smokers",
+        "period": "Medline 1959 to February 2010; 173,687 malformed cases and 11.7 million controls in 172 articles",
+        "adjustment": "Mixed: adjusted estimates where available, otherwise unadjusted. Separate analyses using adjusted estimates only gave similar results.",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "30": {"studies": 9, "i2": null, "note": "Eye defects only, from a wider group of facial defects"},
+          "45": {"studies": 7, "i2": null},
+          "48": {"studies": 8, "i2": "0%"},
+          "49": {"studies": 5, "i2": null, "note": "Too few studies to assess heterogeneity reliably"}
+        }
+      },
+      {
+        "source": "Lee 2013",
+        "exposure": "Any smoking during pregnancy",
+        "comparison": "No smoking during pregnancy",
+        "period": "Reported as relative risks; 18,282 cases for heart defects as a group",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects where the studies differed, otherwise fixed effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "31": {"studies": null, "i2": null, "note": "A review of 43 studies (Zhang D 2017) gives the same value, 1.11 (1.04–1.18), with high heterogeneity; a larger review of 125 studies (Zhao 2020) gives 1.25 (1.16–1.34)"},
+          "34": {"studies": null, "i2": null, "note": "Zhao 2020 reports 1.27 (1.02–1.59) for atrial septal defect"},
+          "35": {"studies": null, "i2": null},
+          "39": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Xuan 2016",
+        "exposure": "Active smoking during pregnancy",
+        "comparison": "Non-smokers",
+        "period": "29 case-control and cohort studies, searched in Cochrane, PubMed and Ovid Medline",
+        "adjustment": "Not confirmed",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "43": {"studies": null, "i2": null, "note": "The review includes 29 studies in all; the number for each cleft type is not in the abstract. Replaces Little 2004 (1.22, 1.10–1.35; 15 studies, unadjusted), which gave 1.31 (1.17–1.47) for isolated cleft palate"},
+          "44": {"studies": null, "i2": null, "note": "The review includes 29 studies in all; the number for each cleft type is not in the abstract. Replaces Little 2004 (1.34, 1.25–1.44; 15 studies, unadjusted). A review restricted to studies that met a quality threshold (Fell 2022) reports 1.42 (1.27–1.59)."}
+        }
+      },
+      {
+        "source": "Zhang L 2015",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Mothers who did not smoke in pregnancy",
+        "period": "Search to 10 February 2014, English only; 11,900 cases",
+        "adjustment": "Mixed: adjusted estimates where reported, otherwise calculated from the numbers of cases",
+        "pooling": "Fixed effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "46": {"studies": 25, "i2": "28%", "note": "A later review of 20 studies (Yu 2019) reports 1.18 (1.12–1.24)"}
+        }
+      },
+      {
+        "source": "Chen 2018",
+        "exposure": "Maternal smoking",
+        "comparison": "Mothers who did not smoke",
+        "period": "Medline, Embase and Cochrane 1967 to 11 May 2016; 42 studies of clubfoot etiology with 31,844 cases and 6,604,013 controls; studies of low quality excluded",
+        "adjustment": "Not confirmed",
+        "pooling": "Random or fixed effects, chosen by the heterogeneity of each exposure",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "47": {"studies": null, "i2": null, "note": "Replaces Hackshaw 2011 (1.28, 1.10–1.47; 12 studies). The review includes 42 studies across all risk factors; the number for smoking is not in the abstract."}
+        }
+      },
+      {
+        "source": "Baldacci 2020",
+        "exposure": "Maternal smoking",
+        "comparison": "Mothers who did not smoke",
+        "period": "PubMed, Embase and Scopus 1990–2018; 58 studies identified, 29 pooled; reported as relative risks",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "50": {"studies": null, "i2": null, "note": "Replaces Hackshaw 2011 (1.50, 1.28–1.76; 12 studies). The review pooled 29 studies across all risk factors; the number for smoking is not in the abstract. Gastroschisis is strongly associated with young maternal age, which is also associated with smoking."}
+        }
+      },
+      {
+        "source": "Zhang K 2013",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Mothers who did not smoke",
+        "period": "Case-control studies only",
+        "adjustment": "Not confirmed",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "51": {"studies": 35, "i2": null, "note": "Smoking after birth was also associated with sudden infant death (1.97, 1.77–2.19); the two cannot be separated"}
+        }
+      },
+      {
+        "source": "Silvestri 2015",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Children of mothers who did not smoke",
+        "period": "Unselected prospective birth cohorts; 43 papers in the review",
+        "adjustment": "Not confirmed",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "53": {"studies": null, "i2": null, "note": "Wheezing or asthma from age 6 years"},
+          "54": {"studies": null, "i2": null, "note": "Current wheezing below age 6 years"}
+        }
+      },
+      {
+        "source": "Rayfield 2017",
+        "exposure": "Maternal smoking in pregnancy (5.5% to 38.7% of mothers across the studies)",
+        "comparison": "Children of mothers who did not smoke in pregnancy",
+        "period": "Published and unpublished studies in all languages to 1 January 2015; 39 studies of 236,687 children in Europe, Australia, North America, South America and Asia; full-term singleton pregnancies, overweight measured objectively up to age 18",
+        "adjustment": "Adjusted (pooled adjusted odds ratios)",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "56": {"studies": null, "i2": "45%", "note": "The review includes 39 studies in all; the number for each outcome is not in the abstract. Replaces Riedel 2014 (1.33, 1.23–1.44; 6 studies), which also adjusted each estimate for paternal or household smoking. An analysis of individual data from 28 cohorts (Philips 2020) reports 1.42 (1.35–1.48)."},
+          "57": {"studies": null, "i2": "24%", "note": "The review includes 39 studies in all; the number for each outcome is not in the abstract. Replaces Riedel 2014 (1.60, 1.37–1.88; 4 studies), which also adjusted each estimate for paternal or household smoking"}
+        }
+      },
+      {
+        "source": "Zhou 2014",
+        "exposure": "Smoking during pregnancy",
+        "comparison": "Mothers who did not smoke in pregnancy",
+        "period": "Search to 1 September 2013; 16,695 cases and 1.47 million controls across all exposures in the review",
+        "adjustment": "Mixed: adjusted estimates where reported, otherwise calculated from the numbers of cases",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "58": {"studies": 18, "i2": "42%", "note": "No association; results were unchanged in analyses restricted to studies adjusted for maternal age, education, income or ethnicity"}
+        }
+      },
+      {
+        "source": "Antonopoulos 2011",
+        "exposure": "Any smoking during pregnancy",
+        "comparison": "No smoking during pregnancy",
+        "period": "Two cohort and ten case-control articles; 1,072 cases of non-Hodgkin lymphoma",
+        "adjustment": "Not confirmed",
+        "pooling": "Fixed effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "59": {"studies": 12, "i2": null, "note": "No association with Hodgkin lymphoma, 0.90 (0.66–1.21), and no dose-response"}
+        }
+      }
     ]
   },
   "orSources": {
@@ -3214,19 +3502,19 @@ const UPDATES = {
       "34": "Lee 2013",
       "35": "Lee 2013",
       "39": "Lee 2013",
-      "43": "Little 2004",
-      "44": "Little 2004",
+      "43": "Xuan 2016",
+      "44": "Xuan 2016",
       "45": "Hackshaw 2011",
       "46": "Zhang L 2015",
-      "47": "Hackshaw 2011",
+      "47": "Chen 2018",
       "48": "Hackshaw 2011",
       "49": "Hackshaw 2011",
-      "50": "Hackshaw 2011",
+      "50": "Baldacci 2020",
       "51": "Zhang K 2013",
       "53": "Silvestri 2015",
       "54": "Silvestri 2015",
-      "56": "Riedel 2014",
-      "57": "Riedel 2014",
+      "56": "Rayfield 2017",
+      "57": "Rayfield 2017",
       "58": "Zhou 2014",
       "59": "Antonopoulos 2011"
     },
@@ -3495,14 +3783,13 @@ const UPDATES = {
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia), Huo 2021 (infant death). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Baldacci 2020 (gastroschisis). Diabetes: Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia), Huo 2021 (infant death). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
       35,
       39,
-      43,
-      44
+      50
     ],
     "diabetes": [
       26,

@@ -108,7 +108,9 @@ sub append_ref { my ($sh, $x) = @_; my $L = (sort { $b->{n} <=> $a->{n} } grep {
 for (['obesity',10,'Pre-eclampsia','A38'], ['obesity',15,'Infant death (0-1y)','A42'], ['obesity',33,'Asthma / Wheezing','A50'], ['obesity',34,'Overweight / Obesity','A51','Child overweight or obesity'],
      ['smoking',29,'Sudden infant death','A50'], ['diabetes',13,'All major congenital anomalies','A25'], ['diabetes',12,'Preterm birth','A24'], ['diabetes',11,'Perinatal death','A23'],
      ['diabetes',10,'Stillbirth',''], ['obesity',16,'Large for gestational age','A43'], ['obesity',17,'Macrosomia > 4,000 g','A44'], ['smoking',11,'Placenta previa','A40'],
-     ['smoking',25,'Clubfoot','+A45'], ['smoking',27,'Craniosynostosis','+A45'], ['smoking',34,'Acute lymphoblastic leukemia','A54'],
+     ['smoking',25,'Clubfoot',''], ['smoking',27,'Craniosynostosis','+A45'], ['smoking',34,'Acute lymphoblastic leukemia','A54'],
+     ['smoking',28,'Gastroschisis',''], ['smoking',21,'Cleft palate','A47'], ['smoking',22,'Cleft lip with or without palate','A48','Cleft lip with or without cleft palate'],
+     ['smoking',32,'Overweight','A53','Child overweight'], ['smoking',33,'Obesity','-','Child obesity'],
      # one reference covers the six heart defect rows: written once, with cardiovascular defect ("-": no reference cell for this row)
      ['diabetes',9,'Pre-eclampsia','A22'], ['diabetes',14,'Cardiovascular defect','A26'], ['diabetes',15,'d-transposition of the great arteries','-'], ['diabetes',16,'Atrioventricular septal defects','-'],
      ['diabetes',17,'Tetralogy of Fallot','-'], ['diabetes',18,'Hypoplastic left heart S.','-','Hypoplastic left heart syndrome'], ['diabetes',19,'Coarctation of aorta','-']) {
