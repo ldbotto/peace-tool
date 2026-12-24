@@ -2123,6 +2123,20 @@ const UPDATES = {
     },
     {
       "riskFactor": "diabetes",
+      "outcome": "Pre-eclampsia",
+      "or": 4.46,
+      "lo": 3.94,
+      "hi": 5.05,
+      "from": {
+        "or": 3.56,
+        "lo": 2.54,
+        "hi": 4.99
+      },
+      "ref": "Pre-eclampsia: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. 32 studies, 121,092 pregnancies with pre-gestational diabetes and 18,012,208 without; I² 93%.",
+      "note": "Updated 2026: replaces the relative risk 3.56 (2.54–4.99; Duckitt and Harrington 2005, studies published 1966–2002). The new source is more recent and includes 32 studies. Both estimates are unadjusted: obesity, which is more common among women with diabetes, also raises the risk of pre-eclampsia, so the estimate may be too high."
+    },
+    {
+      "riskFactor": "diabetes",
       "outcome": "All major congenital anomalies",
       "or": 2.44,
       "lo": 1.96,
@@ -2916,18 +2930,6 @@ const UPDATES = {
   "evidence": {
     "diabetes": [
       {
-        "source": "Duckitt 2005",
-        "exposure": "Diabetes present before pregnancy. The types included are not stated in the abstract.",
-        "comparison": "Not confirmed",
-        "period": "Controlled studies published 1966–2002; the estimate is from cohort studies",
-        "adjustment": "Unadjusted",
-        "pooling": "Not confirmed",
-        "checked": "December 2026, abstract only",
-        "rows": {
-          "13": {"studies": null, "i2": null}
-        }
-      },
-      {
         "source": "Gazis 2025",
         "exposure": "Diabetes diagnosed before conception, type 1 or type 2",
         "comparison": "Pregnancies without pre-gestational or gestational diabetes",
@@ -2936,6 +2938,7 @@ const UPDATES = {
         "pooling": "Random effects",
         "checked": "December 2026, full text",
         "rows": {
+          "13": {"studies": 32, "i2": "93%"},
           "17": {"studies": 17, "i2": "90%", "note": "At or after 20 weeks"},
           "18": {"studies": 13, "i2": "93%"},
           "20": {"studies": 43, "i2": "99%", "note": "Before 37 weeks"},
@@ -2994,7 +2997,7 @@ const UPDATES = {
       "59": "Antonopoulos 2011"
     },
     "diabetes": {
-      "13": "Duckitt 2005",
+      "13": "Gazis 2025",
       "17": "Gazis 2025",
       "18": "Gazis 2025",
       "20": "Gazis 2025",
@@ -3178,7 +3181,7 @@ const UPDATES = {
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
@@ -3188,7 +3191,6 @@ const UPDATES = {
       44
     ],
     "diabetes": [
-      13,
       26,
       27,
       28,
