@@ -1,140 +1,144 @@
 1
-00:00:00,856 --> 00:00:09,363
+00:00:00,848 --> 00:00:09,827
 Hello, and welcome to PEACE, short for Population Estimates of Attributable Fraction for Congenital Conditions Everywhere.
 
 2
-00:00:11,085 --> 00:00:26,851
+00:00:11,534 --> 00:00:28,465
 PEACE is a free web tool. It estimates how many birth defects and other adverse pregnancy outcomes are attributable to maternal smoking, diabetes and obesity. It also estimates how many could be prevented, including with folic acid.
 
 3
-00:00:26,955 --> 00:00:32,438
+00:00:28,580 --> 00:00:34,437
 PEACE combines published relative risks with figures from your own country or area.
 
 4
-00:00:35,150 --> 00:00:41,457
-Start with your own data, if you have them. For example, a province with 40,000 births a year.
+00:00:34,692 --> 00:00:46,712
+On the first page, you can enter your own area, or use published figures for a country. Let’s begin with a country. The list covers 237 countries and areas.
 
 5
-00:00:42,421 --> 00:00:51,870
-Suppose a local survey found that 12% of pregnant women smoke, with a range of 10 to 14%. Enter those figures here.
+00:00:46,815 --> 00:01:01,651
+PEACE fills in the births projected for 2026 by the United Nations. Where published estimates exist, it also fills in smoking, obesity and some outcome rates, such as preterm birth.
 
 6
-00:00:52,830 --> 00:01:00,914
-Then enter how often each outcome occurs. Here, a registry reports 6 cases of spina bifida per 10,000 births.
+00:01:01,765 --> 00:01:13,928
+Please check these figures. Some are older, and most obesity figures cover all adult women, not only pregnant women. If you have a better local figure, enter it.
 
 7
-00:01:01,024 --> 00:01:06,959
-You can also paste values from a spreadsheet. Where you have no local figure, keep the defaults.
+00:01:16,023 --> 00:01:18,978
+Then select See the results.
 
 8
-00:01:10,078 --> 00:01:17,122
-If you have no local data, choose a country. The list here covers 237 countries and areas.
-
-9
-00:01:17,229 --> 00:01:23,288
-PEACE fills in the births projected for 2026 by the United Nations.
-
-10
-00:01:24,255 --> 00:01:31,831
-Where published estimates exist, it also fills in smoking, obesity and some outcome rates, such as preterm birth.
-
-11
-00:01:32,802 --> 00:01:42,856
-Please check these figures. Some are older, and most obesity figures cover all adult women, not only pregnant women. So if you have a better local figure, enter it.
-
-12
-00:01:42,963 --> 00:01:47,652
-For diabetes before pregnancy, you can choose a regional estimate, such as Europe.
-
-13
-00:01:48,621 --> 00:01:52,104
-If you need only a few outcomes, you can select them here.
-
-14
-00:01:56,229 --> 00:02:05,748
+00:01:19,230 --> 00:01:27,867
 The results first show the figures behind them. Check the values in amber: they are defaults, or estimates that may not fit your country.
 
-15
-00:02:05,853 --> 00:02:20,382
+9
+00:01:27,977 --> 00:01:42,958
 Next come the main results: one for congenital anomalies, and one for other outcomes. Here, an estimated 1,100 preterm births are attributable to smoking, with the uncertainty interval.
 
-16
-00:02:21,336 --> 00:02:28,772
+10
+00:01:43,073 --> 00:01:57,698
+For congenital anomalies, this example gives a share of cases, but no number. That is because the rates here are defaults, not figures for Italy. If you have local rates, enter them, and PEACE will give the number.
+
+11
+00:01:57,802 --> 00:02:13,962
+Below each main result, open Evidence to see where the estimate comes from. Select the source for the number of studies, any adjustment for other factors, and a link to the paper. If a detail cannot be confirmed, PEACE says so.
+
+12
+00:02:14,063 --> 00:02:27,014
+Where published estimates differ, PEACE tells you. For smoking and preterm birth, it uses an odds ratio of 1.27, but a later analysis, adjusted for other factors, found 1.08.
+
+13
+00:02:29,512 --> 00:02:36,677
 The chart shows the attributable fraction for each outcome: the share of cases attributable to the risk factor.
 
-17
-00:02:28,883 --> 00:02:33,327
+14
+00:02:36,780 --> 00:02:39,973
 Switch to the number of cases, or to another risk factor.
 
+15
+00:02:44,181 --> 00:02:50,104
+What if fewer women smoked? Choose a reduction, here 25%.
+
+16
+00:02:50,219 --> 00:02:59,641
+Here, up to about 270 preterm births could be avoided. In the chart, the cases avoided are in orange.
+
+17
+00:03:00,902 --> 00:03:09,371
+Keep in mind that this is a best case. It assumes that women who stop smoking have the same risk as women who never smoked.
+
 18
-00:02:38,680 --> 00:02:47,719
+00:03:10,480 --> 00:03:18,872
 For common outcomes, PEACE converts odds ratios to relative risks, because odds ratios would overstate the effect.
 
 19
-00:02:50,236 --> 00:02:56,650
-What if fewer women smoked? Choose a reduction, here 25%.
+00:03:21,128 --> 00:03:30,301
+You can also use your own data. For example, a province with 40,000 births a year. Go to the inputs page, and enter the births.
 
 20
-00:02:57,605 --> 00:03:01,579
-The orange figures show the cases that could be avoided.
+00:03:31,567 --> 00:03:40,899
+Suppose a local survey found that 12% of pregnant women smoke, with a range of 10 to 14%. Enter those figures here.
 
 21
-00:03:01,687 --> 00:03:10,543
-Keep in mind that this is a best case. It assumes that women who stop smoking have the same risk as women who never smoked.
+00:03:41,863 --> 00:03:50,786
+Then enter how often each outcome occurs. Here, a registry reports 6 cases of spina bifida per 10,000 births.
 
 22
-00:03:12,427 --> 00:03:24,717
-The folic acid page uses a different method. It estimates how many neural tube defects could be prevented if more women have enough folic acid before pregnancy, from fortified foods or supplements.
+00:03:50,898 --> 00:03:56,766
+You can also paste values from a spreadsheet. Where you have no local figure, keep the default.
 
 23
-00:03:24,823 --> 00:03:35,225
-Enter the total prevalence of neural tube defects, including stillbirths and terminations. Then enter the share of women covered, now and after the program.
+00:03:56,873 --> 00:04:01,876
+For diabetes before pregnancy, you can choose a regional estimate, such as Europe.
 
 24
-00:03:41,257 --> 00:03:51,204
-You can also compare the three risk factors side by side. A dot means that PEACE has no odds ratio for that pair, not that there is no association.
+00:04:03,849 --> 00:04:16,355
+The folic acid page uses a different method. It estimates how many neural tube defects could be prevented if more women have enough folic acid before pregnancy, from fortified foods or supplements.
 
 25
-00:03:52,023 --> 00:03:57,416
-However, do not add the columns together, because many women have more than one risk factor.
+00:04:16,457 --> 00:04:26,937
+Enter the total prevalence of neural tube defects, including stillbirths and terminations. Then enter the share of women covered, now and after the program.
 
 26
-00:03:59,282 --> 00:04:08,688
-Now, these are estimates, and not counts. They assume that the risk factor causes the outcome, and this page explains the limits.
+00:04:32,972 --> 00:04:43,284
+You can also compare the three risk factors side by side. A dot means that PEACE has no odds ratio for that pair, not that there is no association.
 
 27
-00:04:10,566 --> 00:04:19,406
-Every odds ratio shows its source. Corrected and added values are marked, and you can replace any value with better evidence.
+00:04:44,100 --> 00:04:50,131
+However, do not add the columns together, because many women have more than one risk factor.
 
 28
-00:04:21,279 --> 00:04:29,326
-To see how the calculations work, open the Learning center. Move the sliders, or open a worked example.
+00:04:51,988 --> 00:05:01,179
+Now, these are estimates, and not counts. They assume that the risk factor causes the outcome, and this page explains the limits.
 
 29
-00:04:34,019 --> 00:04:39,447
-When you are finished, you can share your inputs with a link that opens PEACE with the same values.
+00:05:03,906 --> 00:05:12,959
+Every odds ratio shows its source. Corrected and added values are marked, and you can replace any value with better evidence.
 
 30
-00:04:40,212 --> 00:04:45,543
-Or you can create a one-page report with the results, methods and citation.
+00:05:14,842 --> 00:05:21,916
+To see how the calculations work, open the Learning center. Move the sliders, or open a worked example.
 
 31
-00:04:48,870 --> 00:04:51,577
-PEACE also works on phones.
+00:05:25,488 --> 00:05:30,985
+When you are finished, you can share your inputs with a link that opens PEACE with the same values.
 
 32
-00:04:53,586 --> 00:05:07,973
-PEACE brings published evidence and local data together in one free tool, for any country or area. You can explore what-if scenarios, and help make the case for prevention and action.
+00:05:31,739 --> 00:05:41,044
+Or you can create a two-page report. The first page is a summary in plain language. The second gives every outcome, and the methods.
 
 33
-00:05:08,086 --> 00:05:16,318
-It estimates, in numbers and charts, how many cases are attributable to each risk factor, and how many could be avoided.
+00:05:44,656 --> 00:05:46,960
+PEACE also works on phones.
 
 34
-00:05:16,431 --> 00:05:26,598
-We built it to be flexible and transparent. It shows where the figures come from, how the estimates are derived, and how uncertain they are.
+00:05:48,955 --> 00:06:02,972
+PEACE brings published evidence and local data together in one free tool, for any country or area. You can explore what-if scenarios, and help make the case for prevention and action.
 
 35
-00:05:26,709 --> 00:05:33,551
+00:06:03,079 --> 00:06:12,394
+We built it to be flexible and transparent. It shows where the figures come from, how the estimates are derived, and how uncertain they are.
+
+36
+00:06:12,495 --> 00:06:18,747
 So please try it, and send us your feedback. The contact details are on the About page. Thank you.
 

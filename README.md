@@ -24,7 +24,7 @@ Or open `peace_app.html` in any browser by double-clicking it. It needs no insta
 - **Learning center** (formerly Explore the formulas): a sandbox for seeing how exposure prevalence, relative risk and outcome frequency drive the attributable fraction. It compares Levin's formula, Levin's formula with the odds ratio converted to a relative risk (Zhang–Yu), Miettinen's case-based formula and the potential impact fraction, with the working shown step by step. It has an icon array of 100 cases, a PAF-by-prevalence chart, a clickable PAF map, worked example scenarios, and an illustration of why PAFs for several risk factors cannot be added. It does not change the population inputs.
 - **Odds ratios & sources:** odds ratios and 95% CIs are editable, and the meta-analysis references are listed. Values that are not positive, a lower limit above the upper limit, and point estimates outside their own CI are flagged.
 
-The Start tab has a 5 min 36 s introduction video, narrated and captioned, with a transcript. It opens in a window from a preview in the introduction (a button on phones). Its files are in `media/`, and the sources and rebuild steps are in [`video/`](video/README.md).
+The Start tab has a 6 min 20 s introduction video, narrated and captioned, with a transcript and a list of topics that jump to the matching time. It opens in a window from a preview in the introduction (a button on phones). Its files are in `media/`, and the sources and rebuild steps are in [`video/`](video/README.md).
 
 ## Method
 
