@@ -97,6 +97,48 @@
   "orUpdates": [
     {
       "riskFactor": "obesity",
+      "outcome": "Infant death (0-1y)",
+      "or": 1.55,
+      "lo": 1.41,
+      "hi": 1.7,
+      "from": {
+        "or": 1.42,
+        "lo": 1.24,
+        "hi": 1.63
+      },
+      "ref": "Infant death: Huo N, Zhang K, Wang L, Wang L, Lv W, Cheng W, Jia G. Association of maternal body mass index with risk of infant mortality: a dose-response meta-analysis. Front Pediatr. 2021;9:650413. doi:10.3389/fped.2021.650413. PubMed PMID: 33777870; PubMed Central PMCID: PMC7994890. Relative risk, obese vs normal weight, cohort studies: 1.55 (1.41–1.70); I² 89%.",
+      "note": "Updated 2026: replaces the odds ratio 1.42 (1.24–1.63; Meehan et al. 2014). The new source is more recent, includes cohort studies only and used the adjusted results of each study. The size of the effect varies considerably between studies."
+    },
+    {
+      "riskFactor": "obesity",
+      "outcome": "Asthma / Wheezing",
+      "or": 1.41,
+      "lo": 1.26,
+      "hi": 1.59,
+      "from": {
+        "or": 1.49,
+        "lo": 1.22,
+        "hi": 1.83
+      },
+      "ref": "Asthma: Liu S, Zhou B, Wang Y, Wang K, Zhang Z, Niu W. Pre-pregnancy maternal weight and gestational weight gain increase the risk for childhood asthma and wheeze: an updated meta-analysis. Front Pediatr. 2020;8:134. doi:10.3389/fped.2020.00134. PubMed PMID: 32309270; PubMed Central PMCID: PMC7145976. Adjusted odds ratio, obese vs normal weight, asthma or wheeze: 1.41 (1.26–1.59); I² 67%. Unadjusted: 1.59 (1.38–1.83).",
+      "note": "Updated 2026: replaces 1.49 (1.22–1.83; Forno et al. 2014, asthma or wheeze ever). The new source is a larger review of the same question and pools adjusted results."
+    },
+    {
+      "riskFactor": "obesity",
+      "outcome": "Child overweight or obesity",
+      "or": 3.12,
+      "lo": 2.98,
+      "hi": 3.27,
+      "from": {
+        "or": 3.06,
+        "lo": 2.68,
+        "hi": 3.49
+      },
+      "ref": "Child overweight or obesity: Voerman E, Santos S, Patro Golab B, et al. Maternal body mass index, gestational weight gain, and the risk of overweight and obesity across childhood: an individual participant data meta-analysis. PLoS Med. 2019;16(2):e1002744. doi:10.1371/journal.pmed.1002744. PubMed PMID: 30742624; PubMed Central PMCID: PMC6370184. Table 2, adjusted odds ratio, obese vs normal weight, children aged 5–10 years: 3.12 (2.98–3.27). Ages 2–5: 2.43 (2.24–2.64); ages 10–18: 4.47 (3.99–5.23).",
+      "note": "Updated 2026: replaces 3.06 (2.68–3.49; Yu et al. 2013, four studies, unadjusted). The new source uses individual data from 37 cohorts in Europe, North America and Australia, adjusted for maternal age, education, ethnicity, parity and smoking. The estimate is for ages 5–10 years; it is lower at younger ages and higher at older ages."
+    },
+    {
+      "riskFactor": "obesity",
       "outcome": "Pre-eclampsia",
       "or": 2.93,
       "lo": 2.58,
@@ -971,6 +1013,165 @@
           "40": {"studies": 5, "i2": "61%"}
         }
       }
+    ],
+    "obesity": [
+      {
+        "source": "Torloni 2009",
+        "exposure": "Obesity before pregnancy (BMI ≥ 30)",
+        "comparison": "Women of normal weight",
+        "period": "Studies from 1977 to 2007; 70 studies in the review",
+        "adjustment": "Unadjusted",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "12": {"studies": null, "i2": null, "note": "Estimate for all obesity not yet verified in the full text"}
+        }
+      },
+      {
+        "source": "Wang 2013",
+        "exposure": "Obesity before or in early pregnancy",
+        "comparison": "Women of normal weight",
+        "period": "Prospective cohort studies only; 29 in the review",
+        "adjustment": "Adjusted: pooled from the cohorts that adjusted for other risk factors for pre-eclampsia",
+        "pooling": "Random effects",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "13": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Molyneaux 2014",
+        "exposure": "Obesity at the start of pregnancy, often from self-reported height and weight",
+        "comparison": "Women of normal weight",
+        "period": "Search to January 2013",
+        "adjustment": "Unadjusted",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "14": {"studies": 29, "i2": "44%", "note": "Mostly symptom scales rather than diagnoses"},
+          "15": {"studies": 16, "i2": "49%", "note": "Mostly symptom scales rather than diagnoses"}
+        }
+      },
+      {
+        "source": "Flenady 2011",
+        "exposure": "Not confirmed",
+        "comparison": "Not confirmed",
+        "period": "High-income countries; 96 population-based studies in the review, across all risk factors",
+        "adjustment": "Not confirmed",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "17": {"studies": null, "i2": null, "note": "Estimate not yet verified in the full text"}
+        }
+      },
+      {
+        "source": "Huo 2021",
+        "exposure": "Obesity before or in early pregnancy (BMI ≥ 30 in most studies), often self-reported",
+        "comparison": "Women of normal weight",
+        "period": "Search to 26 November 2020; cohort studies only; any language",
+        "adjustment": "Adjusted: the most fully adjusted result of each study",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "19": {"studies": 8, "i2": "89%", "note": "Odds and hazard ratios were treated as relative risks"}
+        }
+      },
+      {
+        "source": "Yu 2013",
+        "exposure": "Obesity before pregnancy: BMI ≥ 30 in most studies, above 29 or Asian cut-offs in others",
+        "comparison": "Women of normal weight",
+        "period": "Search January 1970 to November 2012; any language",
+        "adjustment": "Unadjusted: calculated from the numbers of cases",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "22": {"studies": 21, "i2": "89%"},
+          "23": {"studies": 12, "i2": null},
+          "24": {"studies": 10, "i2": null, "note": "Wide interval"}
+        }
+      },
+      {
+        "source": "Stothard 2009",
+        "exposure": "Obesity before or in early pregnancy",
+        "comparison": "Women of recommended weight",
+        "period": "Search January 1966 to May 2008; English only; 18 studies in the meta-analysis, across all anomalies",
+        "adjustment": "Unadjusted",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "26": {"studies": null, "i2": null, "note": "Estimate not yet verified in the full text"},
+          "27": {"studies": null, "i2": null},
+          "28": {"studies": null, "i2": null},
+          "29": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Cai 2014",
+        "exposure": "Obesity before or in early pregnancy (BMI ≥ 30)",
+        "comparison": "Women of normal weight (BMI 18.5–24.9)",
+        "period": "Search to February 2013",
+        "adjustment": "Unadjusted. The authors report that unadjusted and adjusted results were mostly similar. Excluding women with pre-gestational diabetes gives 1.16 (1.08–1.23) for all heart defects.",
+        "pooling": "Fixed effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "31": {"studies": 13, "i2": "49%"},
+          "34": {"studies": 4, "i2": "28%"},
+          "36": {"studies": 5, "i2": "12%", "note": "No clear excess with moderate obesity (BMI 30–39.9)"},
+          "38": {"studies": 4, "i2": "0%"},
+          "40": {"studies": 4, "i2": "0%"},
+          "41": {"studies": 3, "i2": "0%"},
+          "42": {"studies": 3, "i2": "0%"}
+        }
+      },
+      {
+        "source": "Blanco 2015",
+        "exposure": "Obesity before pregnancy",
+        "comparison": "Women of normal weight",
+        "period": "8 studies in the review",
+        "adjustment": "Not confirmed",
+        "pooling": "Not confirmed",
+        "checked": "December 2026, abstract only",
+        "rows": {
+          "43": {"studies": null, "i2": null},
+          "44": {"studies": null, "i2": null}
+        }
+      },
+      {
+        "source": "Zwink 2011",
+        "exposure": "Obesity before pregnancy (BMI ≥ 30)",
+        "comparison": "Women of normal weight (BMI 18.5–24.9) in the largest study; not stated for the other two",
+        "period": "Search to August 2010; English only",
+        "adjustment": "Mixed: two of the three studies adjusted for maternal age, parity, smoking and other factors",
+        "pooling": "Fixed effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "45": {"studies": 3, "i2": "0%", "note": "Few studies"}
+        }
+      },
+      {
+        "source": "Liu 2020",
+        "exposure": "Obesity before pregnancy (BMI > 30)",
+        "comparison": "Women of normal weight",
+        "period": "Search to 30 July 2019; English only; 22 studies in the review",
+        "adjustment": "Adjusted; the factors differ between studies",
+        "pooling": "Random effects",
+        "checked": "December 2026, full text",
+        "rows": {
+          "52": {"studies": "19 results", "i2": "67%", "note": "6 results for asthma and 13 for wheeze"}
+        }
+      },
+      {
+        "source": "Voerman 2019",
+        "exposure": "Obesity before pregnancy (BMI ≥ 30); measured before 20 weeks for 5% of women",
+        "comparison": "Women of normal weight (BMI 18.5–24.9)",
+        "period": "Pregnancy and birth cohorts in Europe, North America and Australia",
+        "adjustment": "Adjusted for maternal age, education, ethnicity, parity and smoking during pregnancy",
+        "pooling": "Individual participant data, analyzed together with a random intercept for each cohort",
+        "checked": "December 2026, full text",
+        "rows": {
+          "55": {"studies": 37, "i2": null, "note": "Ages 5–10 years. Ages 2–5: 2.43; ages 10–18: 4.47. The 37 cohorts are the total for all ages."}
+        }
+      }
     ]
   },
   "orSources": {
@@ -1027,7 +1228,7 @@
       "14": "Molyneaux 2014",
       "15": "Molyneaux 2014",
       "17": "Flenady 2011",
-      "19": "Meehan 2014",
+      "19": "Huo 2021",
       "22": "Yu 2013",
       "23": "Yu 2013",
       "24": "Yu 2013",
@@ -1045,8 +1246,8 @@
       "43": "Blanco 2015",
       "44": "Blanco 2015",
       "45": "Zwink 2011",
-      "52": "Forno 2014",
-      "55": "Yu 2013"
+      "52": "Liu 2020",
+      "55": "Voerman 2019"
     }
   },
   "faqAdditions": [
@@ -1266,7 +1467,7 @@
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia), Huo 2021 (infant death). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
@@ -1290,7 +1491,8 @@
       40
     ],
     "obesity": [
-      13
+      13,
+      19
     ]
   }
 }
