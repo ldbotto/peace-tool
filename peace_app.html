@@ -840,7 +840,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 
     <h3 id="lim-causal">1. Causal interpretation</h3>
     <p>Levin’s formula gives a valid attributable fraction only if the exposure–outcome association is causal and free of confounding and other bias. Many of the published associations are observational. They may be partly explained by correlated factors, such as socioeconomic position, diet, alcohol, other substances or co-existing conditions. Residual confounding usually inflates the estimate.</p>
-    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and more than a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
+    <p><b>Adjusted and unadjusted estimates.</b> PEACE uses both. Nearly three quarters of the obesity estimates and a third of the diabetes estimates are not adjusted for confounders. The other diabetes estimates, and many of the smoking estimates, pool adjusted results where available and unadjusted results otherwise. For the remaining smoking and obesity estimates, adjustment has not been confirmed for every source.</p>
 
     <h3 id="lim-levin">2. Levin’s formula with adjusted odds ratios</h3>
     <p>Levin’s formula combines the exposure prevalence in the whole population with a single relative risk. When the relative risk has been adjusted for confounders, as in some of the meta-analyses used here, this combination is not internally consistent and can bias the attributable fraction in either direction. If the exposure prevalence <i>among cases</i> (<i>p<sub>c</sub></i>) is known, Miettinen’s formula, PAF = <i>p<sub>c</sub></i>(RR − 1)/RR, is valid with adjusted estimates. Model-based standardization is better still when individual-level data are available.</p>
@@ -1612,6 +1612,26 @@ const DATA = {
           "hi": 8.3,
           "xl_paf": 0.0330690388706246,
           "xl_att": 7.93656932894991,
+          "xl_prev": 0
+        },
+        {
+          "label": "Ventricular septal defects",
+          "deRow": 33,
+          "or": 3.1,
+          "lo": 2.32,
+          "hi": 4.16,
+          "xl_paf": 0.0185494160369025,
+          "xl_att": 78.0930415153597,
+          "xl_prev": 0
+        },
+        {
+          "label": "Atrial septal defects",
+          "deRow": 34,
+          "or": 3.12,
+          "lo": 2.42,
+          "hi": 4.02,
+          "xl_paf": 0.0187227695568552,
+          "xl_att": 30.8925697688111,
           "xl_prev": 0
         },
         {
@@ -2971,6 +2991,8 @@ const UPDATES = {
           "29": {"studies": 5, "i2": "85%"},
           "31": {"studies": 18, "i2": "98%"},
           "32": {"studies": 9, "i2": "16%", "note": "Transposition of the great vessels"},
+          "33": {"studies": 10, "i2": "90%", "note": "Small defects may be found more often when the mother has diabetes"},
+          "34": {"studies": 7, "i2": "82%", "note": "Small defects may be found more often when the mother has diabetes"},
           "35": {"studies": 6, "i2": "40%", "note": "Not stated whether chromosomal conditions were excluded"},
           "36": {"studies": 6, "i2": "64%"},
           "38": {"studies": 4, "i2": "64%", "note": "Wide interval"},
@@ -3020,6 +3042,8 @@ const UPDATES = {
       "29": "Zhang TN 2022",
       "31": "Zhang TN 2022",
       "32": "Zhang TN 2022",
+      "33": "Zhang TN 2022",
+      "34": "Zhang TN 2022",
       "35": "Zhang TN 2022",
       "36": "Zhang TN 2022",
       "38": "Zhang TN 2022",
@@ -3137,6 +3161,30 @@ const UPDATES = {
   "orAdditions": [
     {
       "riskFactor": "diabetes",
+      "afterRow": 15,
+      "ref": "Ventricular and atrial septal defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Added 2026 from Zhang et al. 2022 (Table 3). Small septal defects may be found more often in infants of women with diabetes, who are more likely to have a heart scan, so the estimate may be too high.",
+      "rows": [
+        {
+          "deRow": 33,
+          "outcome": "Ventricular septal defects",
+          "or": 3.1,
+          "lo": 2.32,
+          "hi": 4.16,
+          "detail": "10 studies, I² 90.2%"
+        },
+        {
+          "deRow": 34,
+          "outcome": "Atrial septal defects",
+          "or": 3.12,
+          "lo": 2.42,
+          "hi": 4.02,
+          "detail": "7 studies, I² 81.9%"
+        }
+      ]
+    },
+    {
+      "riskFactor": "diabetes",
       "afterRow": 13,
       "ref": "Anencephaly, spina bifida, neural tube defects and hydrocephaly: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
       "note": "Added 2026 from Zhang et al. 2022 (Table 3). Most included studies counted live births only, which may bias estimates for neural tube defects, anencephaly most, because many affected pregnancies end in termination or stillbirth. Neural tube defects include anencephaly and spina bifida, so these rows are not additive.",
@@ -3224,6 +3272,24 @@ const UPDATES = {
         36,
         38,
         40
+      ],
+      [
+        13,
+        17,
+        18,
+        20,
+        22,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31,
+        32,
+        35,
+        36,
+        38,
+        40
       ]
     ]
   },
@@ -3244,6 +3310,8 @@ const UPDATES = {
       29,
       31,
       32,
+      33,
+      34,
       35,
       36,
       38,
@@ -3962,7 +4030,7 @@ const RF_HELP = {
 const RF_SHORT = {smoking:"Smoking", diabetes:"Pre-gestational diabetes", obesity:"Obesity"};
 // adjustment for confounding in the default estimates, as checked in the source papers (see README)
 const RF_ADJ = {smoking:"many of the smoking estimates pool adjusted and unadjusted results",
-  diabetes:"more than a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
+  diabetes:"a third of the diabetes estimates are not adjusted for confounding, and the others pool adjusted and unadjusted results",
   obesity:"most of the obesity estimates are not adjusted for confounding"};
 // what the prevention scenario means for each risk factor
 const RF_SCEN = {smoking:"Choose how much an intervention, such as a smoking cessation program, would reduce smoking during pregnancy.",

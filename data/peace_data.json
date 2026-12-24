@@ -678,6 +678,26 @@
           "xl_prev": 0
         },
         {
+          "label": "Ventricular septal defects",
+          "deRow": 33,
+          "or": 3.1,
+          "lo": 2.32,
+          "hi": 4.16,
+          "xl_paf": 0.0185494160369025,
+          "xl_att": 78.0930415153597,
+          "xl_prev": 0
+        },
+        {
+          "label": "Atrial septal defects",
+          "deRow": 34,
+          "or": 3.12,
+          "lo": 2.42,
+          "hi": 4.02,
+          "xl_paf": 0.0187227695568552,
+          "xl_att": 30.8925697688111,
+          "xl_prev": 0
+        },
+        {
           "label": "Atrioventricular septal defects",
           "deRow": 35,
           "or": 10.6,

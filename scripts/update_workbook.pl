@@ -190,13 +190,13 @@ for (@{$U->{replaceText}}) { my ($f, $r) = @$_{qw(find replace)}; $r = "'bias fa
   print "text not found: $f\n" unless $hits; push @LOG, ['(all sheets)', 'text', $f, $r] if $hits }
 
 # taller rows where a reference no longer fits (merged cells do not grow by themselves)
-for (['smoking',37], ['diabetes',25], ['obesity',36], ['dash',61]) { my ($sh, $from) = @$_;
+for (['smoking',37], ['diabetes',27], ['obesity',36], ['dash',61]) { my ($sh, $from) = @$_;
   for my $row (grep { $_->{n} > $from } @{$S{$sh}{rows}}) { my $c = (grep { $_->{r} eq "A$row->{n}" } @{$row->{c}})[0] or next; my $h = 4 + 18.5*(1 + int(length(text($c) // '')/($sh eq 'dash' ? 170 : 200)));
     $row->{a} =~ s/\bht="([^"]*)"/'ht="'.($1 > $h ? $1 : $h).'"'/e; $row->{a} .= ' customHeight="1"' if $row->{a} =~ /\bht=/ && $row->{a} !~ /customHeight/ } }
 
 # Diabetes sheet: two decimals for the heart defect odds ratios, and a wider column F, where the lower limits did not fit
 { my %new; my $t = slurp("$D/xl/styles.xml"); $t =~ m{<cellXfs count="\d+">(.*?)</cellXfs>}s or die; my $body = $1; my @x = $body =~ m{(<xf\b[^>]*?/>|<xf\b.*?</xf>)}gs;
-  for my $r (19..24) { for my $c (map { cell('diabetes', "$_$r") } qw(D F H)) { my ($s) = $c->{a} =~ /\bs="(\d+)"/ or die "no style $c->{r}\n";
+  for my $r (19..26) { for my $c (map { cell('diabetes', "$_$r") } qw(D F H)) { my ($s) = $c->{a} =~ /\bs="(\d+)"/ or die "no style $c->{r}\n";
       $new{$s} //= do { (my $y = $x[$s]) =~ s/numFmtId="\d+"/numFmtId="2"/; push @x, $y; $#x }; $c->{a} =~ s/\bs="\d+"/s="$new{$s}"/ } }
   $t =~ s{<cellXfs count="\d+">.*?</cellXfs>}{'<cellXfs count="'.@x.'">'.join('', @x).'</cellXfs>'}se; spew("$D/xl/styles.xml", $t);
   $S{diabetes}{pre} =~ s{(<col min="6" max="6" width=")[\d.]+(")}{${1}7.7265625$2} or die 'column F' }
