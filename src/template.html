@@ -519,7 +519,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
   </div>
   <div class="panel">
     <h2>6. Notes</h2>
-    <p class="help">Record the sources and reliability of your data. Notes are saved with your inputs and printed in the reports. They are not included in shared links.</p>
+    <p class="help">Record the sources and reliability of your data. Notes are saved with your inputs and included in the reports and the CSV of results. They are not included in shared links.</p>
     <textarea id="in-notes" rows="5" aria-label="Notes" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
   </div>
   <div class="no-print" style="text-align:right;margin:0 0 16px"><button type="button" class="btn primary" data-goto="results">See the results &rarr;</button></div>
@@ -607,6 +607,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <h2>Selected results across risk factors</h2>
     <p class="muted small">Cases attributable to each risk factor, estimated separately. Do not add them: they overlap, because some women have more than one exposure. The ranges are 95% uncertainty intervals.</p>
     <p class="muted small">A dot (·) means that PEACE has no odds ratio for that risk factor and outcome, not that there is no association.<span id="cmp-dash"></span></p>
+    <p class="small" id="cmp-small" style="margin:0 0 10px" hidden></p>
     <div style="display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin:0 0 10px"><span class="small" id="cmp-count" aria-live="polite"></span>
       <button type="button" class="btn no-print" id="cmp-all"></button></div>
     <div class="scroll" style="max-height:none" tabindex="0" role="region" aria-label="Comparison table"><table id="cmp-table"></table></div>
@@ -881,7 +882,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     </ul>
 
     <h3 id="lim-small">10. Small numbers</h3>
-    <p>Attributable and prevented cases are expected values and may include fractions of a case. For rare conditions in small populations, the number observed in a year varies widely by chance: when 3 cases are expected, 0 to about 7 may occur.</p>
+    <p>Attributable and prevented cases are expected values and may include fractions of a case. For rare conditions in small populations, the number observed in a year varies widely by chance: when 3 cases are expected, 0 to about 7 may occur. PEACE shows a note when fewer than 10 cases are expected. In that case, report the attributable fraction with its interval, or enter the births of several years together.</p>
 
     <h3 id="lim-report">Reporting PEACE results</h3>
     <p>State the assumptions with the numbers, for example:</p>
@@ -1297,6 +1298,7 @@ function renderFolate(){
     ${faIsDefault()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> ${faN(C.prev)} per 10,000 is a PEACE default${placeName()?`, not a figure for ${esc(placeName())}`:""}. Prevalence differs several-fold between countries, and so does the number of preventable cases. Enter a local figure in step 1.</span></div>`:""}
     ${faPartsOver()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> ${faPartsText()}</span></div>`:""}
     ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm in step 1 that the prevalence includes stillbirths and terminations. If not, these estimates are too low.</span></div>`:""}
+    ${C.cases<SMALL_K?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}${smallMore}</span></div>`:""}
     ${C.gap===0?`<div class="kpi-foot small muted">No cases are prevented, because the scenario does not increase coverage (step 3).</div>`:""}`;
 
   const floors = FA_FLOORS.concat(FA_FLOORS.includes(S.fa.floor)?[]:[S.fa.floor]).sort((a,b)=>a-b);
@@ -1838,12 +1840,18 @@ const lowerFirst = s => s.charAt(0).toLowerCase()+s.slice(1);
 // outcomes selected by the user that have no estimate for a risk factor
 const noEstimate = R => selOn() ? S.only.rows.filter(d=>!R.rows.some(r=>r.deRow===d)) : [];
 const listNames = ds => ds.map(d=>lowerFirst(outName[d].trim())).join(", ");
+// few expected cases: the number observed can differ widely from the estimate by chance
+const SMALL_K = 10, isSmall = r => !r.pafOnly && r.K<SMALL_K;
+const SMALL_WHY = "The number observed may differ widely from these estimates by chance.";
+function smallText(rows){ const n=rows.filter(isSmall).length;
+  return !n ? "" : `<b>Small numbers.</b> ${n===1?"One outcome has":`${n} outcomes have`} fewer than ${SMALL_K} expected cases. ${SMALL_WHY}`; }
+const smallMore = ` <a href="#lim-small" data-lim="lim-small">More</a>`;
 function headline(C, rows, rfl){
   const miss=noEstimate(C.R), missT=miss.length?` <span class="small muted">Selected, but PEACE has no estimate for ${rfl}: ${esc(listNames(miss))}. This does not mean there is no association.</span>`:"";
   if(!rows.length && !C.rows.length) return `None of the selected outcomes has an estimate for ${rfl}. <button type="button" class="btn tiny" data-jump="only-1">Change the selection</button>${missT}`;
   const place=placeName(), red=S.rf[S.active].reduction, most=(L,k)=>[...L].sort((a,b)=>b[k]-a[k])[0], groups=byGroup(rows);
   const chk=presetCheck(S.active), tc=totalsCheck(S.active), line=x=>`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> ${x}</span>`;
-  const warn=(chk?line(`${esc(chk)} <button type="button" class="btn tiny" data-jump="rf-${S.active}-prev">Enter a local figure</button>`):"")+(tc.length?line(`${totalsText(tc)} <button type="button" class="btn tiny" data-jump="out-${tc[0].row}">Show</button>`):"");
+  const warn=(chk?line(`${esc(chk)} <button type="button" class="btn tiny" data-jump="rf-${S.active}-prev">Enter a local figure</button>`):"")+(tc.length?line(`${totalsText(tc)} <button type="button" class="btn tiny" data-jump="out-${tc[0].row}">Show</button>`):"")+(sm=>sm?line(sm+smallMore):"")(smallText(C.rows));
   // one finding for each outcome group
   const part=({g,rows:R})=>{ const able=R.filter(r=>!r.pafOnly && r.att>0), r=most(place ? able.filter(r=>!outDefault(r.deRow)) : able,"att"), s=r||most(able,"paf"), noun=g.id==="ca"?"congenital anomalies":"these outcomes", only=R.length===1;
     if(!s) return `<p>The number of cases cannot be shown at these values. The table below gives the attributable fraction.</p>`;
@@ -2109,11 +2117,12 @@ function buildReport(){
     f:"Odds ratio edited by the user (PEACE default not used).",
     g:"The default perinatal death rate is no higher than the stillbirth rate, so it is too low here: attributable fraction only.",
     h:"Total that would have fewer attributable cases than one of the outcomes it includes, because the estimates or rates come from different sources: attributable fraction only.",
+    s:`Fewer than ${SMALL_K} expected cases: the number observed may differ widely from the estimate by chance.`,
     t:"Total that includes other anomalies in this table: not additive with them."};
   const used=new Set();
   const flags=(r,i)=>{ const f=[];
     if(r.lo<=1) f.push("a"); else if(!r.pafOnly && r.attLo>0 && r.attHi>3*r.attLo) f.push("b");
-    if(r.common) f.push("c"); if(r.lowRate) f.push("g"); else if(r.partOver) f.push("h"); else if(r.pafOnly) f.push("d"); if(r.bad) f.push("e"); if(orEdited.has(i)) f.push("f");
+    if(r.common) f.push("c"); if(r.lowRate) f.push("g"); else if(r.partOver) f.push("h"); else if(r.pafOnly) f.push("d"); if(r.bad) f.push("e"); if(orEdited.has(i)) f.push("f"); if(isSmall(r)) f.push("s");
     if(combined.has(r.name.trim().toLowerCase())) f.push("t");
     f.forEach(x=>used.add(x)); return f.length?`<span class="fl">${f.join(",")}</span>`:""; };
   const markDef=!!placeName() || C.rows.some(r=>!outDefault(r.deRow)), tc=totalsCheck(S.active);
@@ -2210,6 +2219,7 @@ function buildFaReport(){
    ${isDef?warn(`<b>The prevalence is a PEACE default${placeName()?`, not a figure for ${esc(placeName())}`:""}.</b> Prevalence differs several-fold between countries, and so does the number of preventable cases.`):""}
    ${faPartsOver()?warn(faPartsText()):""}
    ${F.total?"":warn("<b>Not confirmed that the prevalence includes stillbirths and terminations for fetal anomaly.</b> If it does not, these estimates are too low.")}
+   ${C.cases<SMALL_K?warn(`<b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}`):""}
    ${C.prev<=C.floor?warn("The prevalence is at or below the lowest achievable level, so no cases are counted as preventable."):C.gap===0?warn("No cases are prevented, because the scenario does not increase coverage."):""}
    <div class="rp-main">
      <div><b>${fC(C.cases)}</b>neural tube defects expected</div>
@@ -2257,6 +2267,8 @@ function renderCompare(){
   $("#cmp-all").textContent = CMP_ALL ? `Show only the ${shared.length} shared outcomes` : `Show all ${every.length} outcomes`;
   const dash=order.flatMap(d=>rowsByDe[d].v.filter(r=>r&&r.pafOnly)), why=[dash.some(r=>!r.lowRate&&!r.partOver)?"ectopic pregnancy is measured per pregnancy, not per birth":"", dash.some(r=>r.lowRate)?"the default perinatal death rate is no higher than the stillbirth rate, so it is too low":"", dash.some(r=>r.partOver)?"the number for a total would be lower than for one of the outcomes it includes, because the estimates or rates come from different sources":""].filter(Boolean);
   const dag=placeName() && order.some(outDefault) ? ` † PEACE default rate, not a figure for ${placeName()}: the number of cases may be too high or too low.` : "";
+  const sm=smallText(order.map(d=>rowsByDe[d].v.find(r=>r&&!r.pafOnly)).filter(Boolean));
+  $("#cmp-small").hidden = !sm; $("#cmp-small").innerHTML = sm ? `<span class="caution"><span class="warn-ic">⚠</span> ${sm}${smallMore}</span>` : "";
   $("#cmp-dash").hidden = !why.length && !dag;
   $("#cmp-dash").textContent = dag + (why.length ? ` A dash (—) means that only the share of cases is shown: ${why.join("; ")}.` : "");
   $("#cmp-table").innerHTML = `<thead><tr><th rowspan="2">Outcome</th>${Cs.map(C=>`<th colspan="2" style="text-align:center">${esc(C.R.name.trim())} <span class="muted">(${(C.p*100).toFixed(1)}%)</span></th>`).join("")}</tr>
@@ -2531,7 +2543,9 @@ function orSummary(){
 // ---------- CSV ----------
 $("#btn-csv").onclick=()=>{
   const head=["region","births","risk_factor","exposure_prevalence_adj_pct","exposure_prevalence_lo_pct","exposure_prevalence_hi_pct","exposure_reduction_pct","outcome_group","outcome","prevalence_per_10000","odds_ratio","or_lo","or_hi","or_source","effect_measure_reported","or_to_rr_conversion","rr_used","rr_used_lo","rr_used_hi",
-    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source","outcome_prevalence_source","count_not_shown_reason","outcomes_included","peace_version","date_generated"];
+    "expected_cases","paf","paf_lo","paf_hi","attributable_cases","attributable_lo","attributable_hi","potential_impact_fraction","pif_lo","pif_hi","cases_prevented","prevented_lo","prevented_hi","remaining_attributable","interval_method","births_source","exposure_source","outcome_prevalence_source","count_not_shown_reason","outcomes_included","peace_version","date_generated","small_numbers","user_notes","citation"];
+  const today=new Date(), cite=($("#tab-about .quote")?.textContent||"").replace(/\s+/g," ").trim().replace(/Accessed\s*date\.?/i, `Accessed ${today.toLocaleDateString("en-US",{year:"numeric",month:"long",day:"numeric"})}.`);
+  const notes=S.notes.trim().replace(/\s*\n\s*/g," · ").replace(/^(?=[=+\-@])/," ");   // a leading space, so that a spreadsheet does not read "- ..." as a formula
   const lines=[head.join(",")], bsrc = usesUN() ? `${BIRTHS.short}, ${COUNTRY[S.country].name} ${BIRTHS.year}` : S.births===DEF.births ? "PEACE illustrative default" : "entered by user";
   DATA.riskFactors.forEach(R=>{ const C=picked(compute(R.id)), st=S.rf[R.id], useR=prevRangeStatus(st).use, pu=presetUsed(R.id);
     const esrc = pu ? presetSource(R.id,pu) : ["prev","prevLo","prevHi"].every(k=>same(st[k],DEF.rf[R.id][k])) ? "PEACE default" : "changed by user";
@@ -2540,7 +2554,7 @@ $("#btn-csv").onclick=()=>{
     C.rows.forEach(r=>lines.push([S.region,S.births,R.name.trim(),(C.p*100).toFixed(4),pLo,pHi,st.reduction,groupOf(r.deRow).label,r.name,r.prev10k,r.or,r.lo,r.hi,r.source,
       r.measure, S.convert!==false?"on":"off", r.rr, r.rrLo, r.rrHi,
       ...(r.pafOnly ? ["",r.paf,r.pafLo,r.pafHi,"","","",r.pif,r.pifLo,r.pifHi,"","","",""]
-        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc, outPick(r.deRow)?outSrcText(r.deRow):outDefault(r.deRow)?(r.lowRate?"PEACE default; no higher than the stillbirth rate, so number of cases not shown":"PEACE default"):"entered by user", r.partOver?`Number of cases would be lower than for ${lowerFirst(r.partOver)}, which this total includes`:r.lowRate?"Default rate no higher than the stillbirth rate":r.pafOnly?"Measured per pregnancy, not per birth":"", selOn()?"selected by user":"all", VERSION, new Date().toISOString().slice(0,10)].map(csvCell).join(","))); });
+        : [r.K,r.paf,r.pafLo,r.pafHi,r.att,r.attLo,r.attHi,r.pif,r.pifLo,r.pifHi,r.prevented,r.prevLo,r.prevHi,r.remaining]), meth, bsrc, esrc, outPick(r.deRow)?outSrcText(r.deRow):outDefault(r.deRow)?(r.lowRate?"PEACE default; no higher than the stillbirth rate, so number of cases not shown":"PEACE default"):"entered by user", r.partOver?`Number of cases would be lower than for ${lowerFirst(r.partOver)}, which this total includes`:r.lowRate?"Default rate no higher than the stillbirth rate":r.pafOnly?"Measured per pregnancy, not per birth":"", selOn()?"selected by user":"all", VERSION, `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`, isSmall(r)?`Fewer than ${SMALL_K} expected cases`:"", notes, cite].map(csvCell).join(","))); });
   download(`peace_results_${slug(S.region)}.csv`, "﻿"+lines.join("\r\n"), "text/csv");
 };
 const csvCell=v=>{ if(typeof v==="number") return isFinite(v)?String(+v.toPrecision(10)):""; const s=String(v); return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s; };
