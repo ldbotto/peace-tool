@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-23",
+  "version": "2026-12-24",
   "contact": "centre@icbdsr.org",
   "defaults": {
     "region": "",
@@ -185,6 +185,90 @@
       },
       "ref": "Stillbirth: Gazis D, Tranidou A, Siargkas A, Apostolopoulou A, Koutsouki G, Goulis DG, Tsakalidis C, Tsakiridis I, Dagklis T. Pregestational diabetes mellitus and adverse perinatal outcomes: a systematic review and meta-analysis. J Clin Med. 2025;14(13):4789. doi:10.3390/jcm14134789. PubMed PMID: 40649178. Table 1: 17 studies, 207,142 pregnancies with pre-gestational diabetes and 22,776,747 without; I² 90%; stillbirth from 20 weeks.",
       "note": "Updated 2026: replaces 2.90 (2.05–4.09), for which the workbook gave no source."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Cardiovascular defect",
+      "or": 3.46,
+      "lo": 2.77,
+      "hi": 4.32,
+      "from": {
+        "or": 3.8,
+        "lo": 3,
+        "hi": 4.9
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 3.80 (3.00–4.90; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "d-transposition of the great arteries",
+      "or": 3.25,
+      "lo": 2.54,
+      "hi": 4.15,
+      "from": {
+        "or": 4.8,
+        "lo": 2.7,
+        "hi": 8.3
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 4.80 (2.70–8.30; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated. The source category is transposition of the great vessels."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Atrioventricular septal defects",
+      "or": 3.94,
+      "lo": 2.95,
+      "hi": 5.26,
+      "from": {
+        "or": 10.6,
+        "lo": 4.7,
+        "hi": 20.9
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 10.60 (4.70–20.90; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated. It does not state whether chromosomal conditions were excluded; these defects are common in Down syndrome."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Tetralogy of Fallot",
+      "or": 3.46,
+      "lo": 2.27,
+      "hi": 5.28,
+      "from": {
+        "or": 6.5,
+        "lo": 3.3,
+        "hi": 11.8
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 6.50 (3.30–11.80; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Hypoplastic left heart syndrome",
+      "or": 2.23,
+      "lo": 1.07,
+      "hi": 4.64,
+      "from": {
+        "or": 3.7,
+        "lo": 1.5,
+        "hi": 8.9
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 3.70 (1.50–8.90; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated."
+    },
+    {
+      "riskFactor": "diabetes",
+      "outcome": "Coarctation of aorta",
+      "or": 3.35,
+      "lo": 2.25,
+      "hi": 4.99,
+      "from": {
+        "or": 3.7,
+        "lo": 1.7,
+        "hi": 7.4
+      },
+      "ref": "Heart defects: Zhang TN, Huang XM, Zhao XY, Wang W, Wen R, Gao SY. Risks of specific congenital anomalies in offspring of women with diabetes: a systematic review and meta-analysis of population-based studies including over 80 million births. PLoS Med. 2022;19(2):e1003900. doi:10.1371/journal.pmed.1003900. PubMed PMID: 35104296. Table 3, relative risk, pre-gestational diabetes (type 1 or 2) vs no diabetes.",
+      "note": "Updated 2026: replaces 3.70 (1.70–7.40; Simeone et al. 2015, unadjusted, search to 2012). The new source is more recent, includes more studies and uses adjusted results where available. It used isolated defects where studies reported them separately, and most studies counted live births only, so the risk may be underestimated."
     },
     {
       "riskFactor": "obesity",
@@ -866,30 +950,19 @@
         "comparison": "Women without diabetes",
         "period": "Search to 15 October 2021; population-based studies only, most of them counting live births only",
         "adjustment": "Mixed: adjusted estimates where reported, otherwise unadjusted",
-        "pooling": "Random effects. Odds ratios and other measures were pooled as relative risks.",
+        "pooling": "Random effects. Odds ratios and other measures were pooled as relative risks. Isolated anomalies were used where studies reported them separately.",
         "checked": "December 2026, full text",
         "rows": {
           "26": {"studies": 3, "i2": "0%"},
           "27": {"studies": 8, "i2": "71%"},
           "28": {"studies": 6, "i2": "76%"},
-          "29": {"studies": 5, "i2": "85%"}
-        }
-      },
-      {
-        "source": "Simeone 2015",
-        "exposure": "Diabetes before pregnancy, type 1 or type 2",
-        "comparison": "Women without a diagnosis of pre-gestational diabetes",
-        "period": "Search to December 2012; English only",
-        "adjustment": "Unadjusted: calculated from crude data",
-        "pooling": "Bayesian random effects; intervals are 95% credible intervals",
-        "checked": "December 2026, full text without the appendix",
-        "rows": {
-          "31": {"studies": 12, "i2": null, "note": "Studies had to exclude chromosomal and genetic conditions"},
-          "32": {"studies": "3 to 5", "i2": null},
-          "35": {"studies": "3 to 5", "i2": null, "note": "Wide interval"},
-          "36": {"studies": "3 to 5", "i2": null},
-          "38": {"studies": "3 to 5", "i2": null},
-          "40": {"studies": "3 to 5", "i2": null}
+          "29": {"studies": 5, "i2": "85%"},
+          "31": {"studies": 18, "i2": "98%"},
+          "32": {"studies": 9, "i2": "16%", "note": "Transposition of the great vessels"},
+          "35": {"studies": 6, "i2": "40%", "note": "Not stated whether chromosomal conditions were excluded"},
+          "36": {"studies": 6, "i2": "64%"},
+          "38": {"studies": 4, "i2": "64%", "note": "Wide interval"},
+          "40": {"studies": 5, "i2": "61%"}
         }
       }
     ]
@@ -932,12 +1005,12 @@
       "27": "Zhang TN 2022",
       "28": "Zhang TN 2022",
       "29": "Zhang TN 2022",
-      "31": "Simeone 2015",
-      "32": "Simeone 2015",
-      "35": "Simeone 2015",
-      "36": "Simeone 2015",
-      "38": "Simeone 2015",
-      "40": "Simeone 2015"
+      "31": "Zhang TN 2022",
+      "32": "Zhang TN 2022",
+      "35": "Zhang TN 2022",
+      "36": "Zhang TN 2022",
+      "38": "Zhang TN 2022",
+      "40": "Zhang TN 2022"
     },
     "obesity": {
       "12": "Torloni 2009",
@@ -1107,7 +1180,7 @@
     ]
   },
   "rrSources": {
-    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (neural tube defects and hydrocephaly). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
+    "_note": "Data-entry rows whose source reports a relative risk, not an odds ratio (checked against the abstracts, 2026): these are not converted. Smoking: Lee 2013 (heart defects), Little 2004 (clefts). Diabetes: Duckitt 2005 (pre-eclampsia), Zhang TN 2022 (neural tube defects, hydrocephaly and heart defects). Obesity: Wang 2013 (pre-eclampsia). All other sources report odds ratios.",
     "smoking": [
       31,
       34,
@@ -1121,7 +1194,13 @@
       26,
       27,
       28,
-      29
+      29,
+      31,
+      32,
+      35,
+      36,
+      38,
+      40
     ],
     "obesity": [
       13
