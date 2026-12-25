@@ -89,17 +89,17 @@
   await scrollY_('.convert-row', 130); ov.hl('.convert-row', 8); await say('convert', 4200); ov.hl(''); await scrollY_('#res-table', 100); await quiet('Your own data');
   // your own data, with an example
   ov.card('<div class="q" style="margin:0">Your own data</div>'); await wait(900); $('#btn-reset').click(); $('#red-btns [data-red="0"]').click(); $('#metric-seg button[data-m=paf]').click(); $('#tabbtn-welcome').click(); scrollTo(0, 0); await wait(300); ov.card(''); await wait(700);
-  await say('own', 300); ov.hl('.start-own', 6); await wait(2300); ov.hl(''); await click('#home-own'); scrollTo(0, 0); await wait(200); await scrollY_('#in-country', 230); await type('#in-region', 'Example province'); await type('#in-births', '40,000'); await done(300);
-  await scrollY_('.rf-table', 190); await say('survey', 1500); ov.hl('#rf-inputs tr.rf-vals', 6); await type('#rf-smoking-prev', '12'); await type('#rf-smoking-prevLo', '10'); await type('#rf-smoking-prevHi', '14'); await done(); ov.hl('');
-  await scrollY_('.out-tools', 330); await say('registry', 300);
+  await say('own', 300); ov.hl('.start-own', 6); await wait(2300); ov.hl(''); await click('#home-own'); scrollTo(0, 0); await wait(200); await scrollY_('#in-country', 230); await pick('#in-country', 'ITA'); await type('#in-region', 'Example province'); await type('#in-births', '40,000'); await done(300);
+  await scrollY_('.rf-table', 190); await say('survey', 300); await click('#rng-btn'); await scrollY_('.rf-table', 190); ov.hl('#rf-inputs tr.rf-vals', 6); await type('#rf-smoking-prev', '12'); await type('#rf-smoking-prevLo', '10'); await type('#rf-smoking-prevHi', '14'); await done(); ov.hl('');
+  await centre('#in-more > summary'); await click('#in-more > summary'); await scrollY_('.out-tools', 330); await say('registry', 300);
   { const g = $('#out-inputs button').getBoundingClientRect(); ov.cur(g.left + 40, g.top + 14); await wait(780); ov.click(); $('#out-inputs button').click(); await wait(500); }
   const sb = '#' + [...document.querySelectorAll('#out-inputs input')].find(e => /^Spina bifida/.test(e.getAttribute('aria-label'))).id;
   await type(sb, '6'); ov.hl(sb, 8); await done(); ov.hl('');
   await say('paste', 200); ov.hl('#btn-paste', 8); await moveTo('#btn-paste'); await done(); ov.hl('');
   await say('diabetes', 900); await centre('#preset-diabetes'); await pick('#preset-diabetes', [...$('#preset-diabetes').options].find(o => /^Europe/.test(o.text)).value); ov.hl('#preset-diabetes', 8); await quiet('Folic acid');
   // folic acid
-  await tab('folate'); park(); await say('folate'); await done(); await say('coverage', 200); await centre('#fa-prev'); ov.hl('#fa-prev', 8); await moveTo('#fa-prev'); await wait(3300); ov.hl('');
-  await centre('#fa-cov1'); ov.hl('#fa-cov1', 8); await type('#fa-cov1', '70'); await done(); ov.hl(''); scrollTo({ top: 0, behavior: 'smooth' }); await wait(850); park(); ov.hl('#fa-kpis', 6); await wait(2600); await quiet('Compare risk factors');
+  await tab('folate'); park(); await say('folate'); await done(); await say('coverage', 200); await centre('#fa-prev'); ov.hl('#fa-prev', 8); await type('#fa-prev', '11'); await wait(1300); ov.hl(''); await click('#fa-total');
+  await centre('#fa-cov1'); await type('#fa-cov0', '20'); ov.hl('#fa-cov1', 8); await type('#fa-cov1', '70'); await done(); ov.hl(''); scrollTo({ top: 0, behavior: 'smooth' }); await wait(850); park(); ov.hl('#fa-kpis', 6); await wait(2600); await quiet('Compare risk factors');
   // compare
   await tab('compare'); park(); await scrollY_('#cmp-table', 110); await say('compare'); await done(); scrollTo({ top: 0, behavior: 'smooth' }); await wait(700); ov.hl('#tab-compare .panel p', 8); await say('add'); await quiet('Interpreting the estimates');
   // limits and evidence
