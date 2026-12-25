@@ -187,6 +187,12 @@ input.invalid,input.invalid:focus{border-color:#c0392b;outline:2px solid #c0392b
 .share-bar input{flex:1;min-width:220px;max-width:640px;font:12px ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;padding:4px 6px;border:1px solid var(--line);border-radius:5px;background:var(--panel);color:var(--ink)}
 .invalid-bar button{font:inherit;background:none;border:0;color:inherit;text-decoration:underline;cursor:pointer;font-weight:600;padding:0}
 @media (prefers-color-scheme: dark){ .invalid-bar{background:#3b1d19;color:#ffb4a8;border-color:#5c2a24} }
+.in-go{display:flex;gap:14px;align-items:center;justify-content:flex-end;flex-wrap:wrap;margin:0 0 16px} .in-go .btn{padding:10px 18px;font-size:15.5px;font-weight:600}
+.in-more>summary{font-size:15px;color:var(--accent);cursor:pointer} .in-sec{margin-top:16px} .in-sec+.in-sec{border-top:1px solid var(--line);padding-top:16px}
+.rng-sum{display:none;text-align:left!important;font-size:12.5px;color:var(--muted)} .rf-table:not(.rng-on) .rng-sum{display:table-cell} .rf-table:not(.rng-on) .rng-x,.rf-table:not(.rng-on) thead{display:none}
+.rf-table:not(.rng-on) tr.rf-vals td.num-in{width:96px} .rf-table:not(.rng-on) tr.rf-vals td:first-child input{width:80px} .rf-table .preset-row td{padding-top:4px;padding-bottom:12px} .rf-table .err-row td{height:0;line-height:1.35} .rf-table .rf-vals td{border-bottom:0} .rf-table .rng-sum .d{color:var(--warn)} .rf-table .err-row div:empty{display:none} .in-top{display:flex;gap:12px;align-items:flex-start;justify-content:space-between} .in-top .menu summary{white-space:nowrap} @media (max-width:600px){.in-top{display:block}.in-top .menu{margin:10px 0 6px;width:max-content}}
+#part-0,#part-1{padding:7px 14px} .part-seg{margin:0 0 12px}
+@media (max-width:480px){#tab-inputs .seg{display:flex}#tab-inputs .seg button{padding:7px 9px;flex:1 1 auto}}
 .edits{margin:0} .edits summary{font-weight:600;color:var(--accent)} .edits summary.none{color:var(--muted);font-weight:500;cursor:default;list-style:none}
 .edits summary.none::-webkit-details-marker{display:none}
 .edits ul{margin:6px 0 0;padding:8px 12px 8px 28px;background:var(--soft);border-radius:8px;max-height:260px;overflow:auto;font-size:13px}
@@ -380,7 +386,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <p>PEACE helps public health teams, birth defects programs and researchers estimate this for a country or region. It combines published relative risks with data on births, outcomes and exposures. Use your own data, or start from the published figures provided. PEACE is free and runs in your browser.</p>
     <div class="start-box">
       <div class="start-own"><h3>Start with your own area</h3>
-        <p>Enter the births and any local figures you have. Defaults fill the gaps.</p>
+        <p>For a state, province, city or other area. Enter the births and any local figures you have; national figures or defaults fill the gaps.</p>
         <button type="button" class="btn primary" id="home-own" data-goto="inputs">Enter your own area or data →</button></div>
       <div class="start-ctry"><label for="home-country">Or use published figures for a country</label>
         <select id="home-country"></select>
@@ -389,7 +395,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     </div>
     <p class="small" id="home-saved" hidden>Saved in this browser: <b></b>. <a href="#" data-goto="results">See the results</a> or <a href="#" data-goto="inputs">edit the inputs</a>.</p>
     <p class="small" id="home-ex">Just looking? <a href="#" data-goto="results">See an example</a>.</p>
-    <button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (6:20)</button>
+    <button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (6:23)</button>
     <ol class="hero-list">
       <li><b>Describe your population:</b> enter your own area or choose a country, then check the exposure and outcome figures.</li>
       <li><b>See the results:</b> cases attributable to smoking, diabetes and obesity, and neural tube defects preventable with folic acid.</li>
@@ -397,7 +403,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     </ol>
     <p class="muted">The estimates assume that the associations are causal. See <a href="#" data-goto="limits">Interpreting the estimates</a> for this and other limitations.</p>
     </div>
-    <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 6 minutes 20 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">6:20</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
+    <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 6 minutes 23 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">6:23</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
     </div>
   </div>
 
@@ -451,7 +457,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     <div class="panel">
       <h2>Keep in mind</h2>
       <p>Results are model-based estimates, not counts. They assume that each risk factor causes the outcome and that the published relative risks apply to the population. <a href="#" data-goto="limits">Interpreting the estimates</a> explains the limitations.</p>
-      <p>Few countries publish figures for every outcome and exposure. Where PEACE has none for your country, it shows the share of cases, not a number, until you enter a local figure.</p>
+      <p>Few countries publish figures for every outcome and exposure. Where PEACE has none for your country, it shows the share of cases, not a number, until you enter a local figure. For a state or province, PEACE can use the figures for its country, and labels them as national.</p>
     </div>
   </div>
 </section>
@@ -459,68 +465,61 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
 <!-- ============ INPUTS ============ -->
 <section class="tab" id="tab-inputs" role="tabpanel" aria-labelledby="tabbtn-inputs" tabindex="-1" data-print="no">
   <div class="panel">
-    <p class="lead">Enter data for your population, or keep the published defaults.</p>
-    <p class="muted" style="margin:0 0 10px">Changes are saved in this browser; edited values are highlighted.</p>
-    <div class="toolbar">
-      <button class="btn" data-share>Copy link to these inputs</button>
-      <button class="btn" id="btn-save">Save inputs to file</button>
-      <button class="btn" id="btn-load">Load inputs from file</button>
+    <div class="in-top"><div><p class="lead">Enter data for your population, or keep the published defaults.</p>
+      <p class="muted" style="margin:0">Changes are saved in this browser; edited values are highlighted.</p></div>
+      <details class="menu" id="in-menu"><summary class="btn">Save, load or reset ▾</summary><div class="menu-box">
+        <button type="button" data-share>Copy link to these inputs</button>
+        <button type="button" id="btn-save">Save inputs to file</button>
+        <button type="button" id="btn-load">Load inputs from file</button>
+        <button type="button" id="btn-reset">Reset all to defaults</button></div></details>
       <input type="file" id="file-load" accept=".json,.csv,.tsv,.txt,application/json,text/csv,text/plain" hidden>
-      <button class="btn" id="btn-reset">Reset all to defaults</button>
     </div>
     <details class="edits" id="edits"><summary></summary><ul></ul></details>
-    <details class="guide">
-      <summary>How to use PEACE</summary>
-      <ol>
-        <li>Describe your population (steps 1–2): choose a country, or enter your own area name and number of births.</li>
-        <li>Enter how common each risk factor is among pregnant women (steps 3–4) and how common each outcome is in your population (step 5). Leave any value you don’t have at its default.</li>
-        <li>Open <b>Results by risk factor</b> for the attributable cases and those preventable if exposure fell.</li>
-      </ol>
-      <span class="muted">The defaults are an illustrative example (1,000,000 births and published prevalence figures). Replace them with local data where possible.</span>
-    </details>
   </div>
-  <div class="grid2">
-    <div>
+  <div class="grid2 in-main">
       <div class="panel">
-        <h2>Population</h2>
-        <label class="field" for="in-country"><span>Choose a country <span class="muted" style="font-weight:400">(optional)</span></span>
+        <h2>1. Your population</h2>
+        <div class="part-seg"><span id="part-lab" class="sr">Type of population</span>
+          <span class="seg" role="group" aria-labelledby="part-lab"><button type="button" id="part-0" data-part="0">A country</button><button type="button" id="part-1" data-part="1">Part of a country, or other area</button></span></div>
+        <label class="field" for="in-country"><span id="country-lab"></span>
           <select id="in-country" aria-describedby="country-hint"></select>
-          <span class="hint" id="country-hint">For a state, province or city, skip this and start at step 1.</span>
+          <span class="hint" id="country-hint"></span>
         </label>
-        <div id="country-go" style="margin:0 0 4px" hidden><button type="button" class="btn primary" data-goto="results"></button></div>
-        <details class="small" id="country-more" style="margin:0 0 14px"><summary>More about the published estimates</summary>
-          <p class="help" id="country-done"></p>
-          <p class="help">Choosing a country fills in the name, projected births and, where published estimates exist, smoking, obesity, diabetes, stillbirth, infant death and preterm birth. All can be changed, and a name or figure you typed yourself is kept.</p></details>
-        <label class="field">1. Name of your country or area
-          <input type="text" id="in-region" placeholder="e.g. a country, province or city">
-          <span class="hint">Used only to label results and downloads.</span>
+        <label class="field" id="region-field">Name of your area
+          <input type="text" id="in-region" placeholder="e.g. a state, province or city">
         </label>
-        <label class="field">2. Total births in time period
+        <label class="field">Total births in time period
           <input type="text" inputmode="numeric" id="in-births" autocomplete="off" aria-describedby="err-births births-src births-hint">
           <span class="err" id="err-births"></span>
           <span class="hint" id="births-src" aria-live="polite"></span>
           <span class="hint" id="births-hint">Usually one year.</span>
         </label>
         <details class="small"><summary>More about births</summary><p class="help">Enter all births in the period. Case counts scale with this number. Count live births, plus stillbirths if your outcome data include them. Good sources are national vital statistics or birth registries.</p><p class="help" id="births-ref"></p></details>
+        <details class="small" id="country-more"><summary>More about the published estimates</summary>
+          <p class="help" id="country-done"></p>
+          <p class="help">Choosing a country fills in, where published estimates exist, smoking, obesity, diabetes, stillbirth, infant death and preterm birth. For a whole country, it also fills in the projected births. All can be changed, and a rate or percentage you typed yourself is kept.</p></details>
       </div>
       <div class="panel">
-        <h2>Risk factor prevalence</h2>
+        <h2>2. Risk factor prevalence</h2>
         <p class="help">Percentage of pregnant women with each exposure. Defaults are United States values, 2016–2021.</p>
         <table class="rf-table">
-          <thead><tr><th>3. Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values above 1 if exposure is under-reported in surveys.">4. Bias factor</th><th>Adjusted (%)</th></tr></thead>
+          <thead><tr><th>Prevalence (%)</th><th title="Optional. The 95% confidence or plausible range of the reported prevalence, used for the uncertainty intervals.">95% range (%), optional</th><th title="Real / reported prevalence. Use values above 1 if exposure is under-reported in surveys.">Bias factor</th><th>Adjusted (%)</th></tr></thead>
           <tbody id="rf-inputs"></tbody>
         </table>
-        <p class="small muted" style="margin:8px 0 0">The range and bias factor are optional. Leave the bias factor at 1 if unsure.</p>
-        <details class="small"><summary>More about the bias factor and range</summary>
+        <p style="margin:10px 0 0"><button type="button" class="btn tiny" id="rng-btn" aria-expanded="false"></button></p>
+        <details class="small" id="rng-help"><summary>More about the bias factor and range</summary>
+          <p class="help">Both are optional. Leave the bias factor at 1 if unsure.</p>
           <p class="help"><b>Bias factor</b> = true prevalence ÷ reported prevalence. Use it when a survey is thought to under- or over-report an exposure. For example, a value of 1.2 raises a reported 20% to an adjusted 24%. Results use the adjusted prevalence.</p>
           <p class="help"><b>95% range</b> = the confidence interval of the reported prevalence from your survey, or a plausible range if the value is uncertain. When given, the uncertainty intervals also include uncertainty in exposure prevalence. The bias factor also applies to the range. Leave both boxes empty to treat the prevalence as known.</p>
           <p class="help">Good sources of exposure prevalence are national pregnancy or health surveys, birth-certificate data, or published studies from your country.</p>
         </details>
         <details class="small"><summary>Sources for exposure prevalence</summary><ul class="refs" id="exp-refs"></ul></details>
       </div>
-    </div>
-    <div class="panel">
-      <h2>5. Outcome prevalence <span class="muted small">(per 10,000 births)</span></h2>
+  </div>
+  <div class="no-print in-go"><span class="small muted" id="in-go-note"></span><button type="button" class="btn primary" id="in-go" data-goto="results"></button></div>
+  <details class="panel in-more" id="in-more"><summary><b>Add more detail</b> <span class="muted small" id="in-more-n"></span></summary>
+    <div class="in-sec">
+      <h2>3. Outcome prevalence <span class="muted small">(per 10,000 births)</span></h2>
       <p class="help">Cases per 10,000 births (1 in 1,000 = 10). Open a group to see or change its values.</p>
       <details class="small" style="margin:0 0 10px"><summary>More about outcome rates</summary><p class="help">For anomalies, include stillbirths and terminations where possible. Enter 0 to leave an outcome out. Letters show which risk factors use each outcome. If you need only a few conditions, choose “Only those I select” and tick them; the other rates can stay as they are.</p></details>
       <div class="only-bar"><span id="only-lab"><b>Outcomes to include in the results</b></span>
@@ -544,13 +543,13 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
       </table></div>
       <details><summary>Sources for outcome prevalence</summary><ul class="refs" id="out-refs"></ul></details>
     </div>
-  </div>
-  <div class="panel">
-    <h2>6. Notes</h2>
+    <div class="in-sec">
+    <h2>4. Notes</h2>
     <p class="help">Record the sources and reliability of your data. Notes are saved with your inputs and included in the reports and the CSV of results. They are not included in shared links.</p>
     <textarea id="in-notes" rows="5" aria-label="Notes" style="width:100%;font:inherit;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink)" placeholder="Sources of data, evaluation of data quality, etc."></textarea>
   </div>
-  <div class="no-print" style="text-align:right;margin:0 0 16px"><button type="button" class="btn primary" data-goto="results">See the results &rarr;</button></div>
+    <div class="no-print" style="text-align:right;margin:12px 0 0"><button type="button" class="btn primary" data-goto="results">See the results &rarr;</button></div>
+  </details>
   <dialog id="load-dlg" aria-labelledby="load-title">
     <div class="dlg-h"><h2 id="load-title">Load inputs from file</h2><span style="flex:1"></span><button class="btn tiny" data-load-x aria-label="Close">✕</button></div>
     <div class="dlg-b">
@@ -656,7 +655,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <h2>1. Your population</h2>
         <label class="field">Total neural tube defects per 10,000 births
           <input type="text" inputmode="decimal" id="fa-prev" autocomplete="off" aria-describedby="fa-prev-hint">
-          <span class="hint" id="fa-prev-hint">Anencephaly, spina bifida and encephalocele. Taken from step 5 of the inputs tab unless changed here.</span>
+          <span class="hint" id="fa-prev-hint">Anencephaly, spina bifida and encephalocele. Taken from the inputs tab unless changed here.</span>
         </label>
         <div class="caution" style="display:block;margin:0 0 10px"><span class="warn-ic">&#9888;</span> <b>Enter total prevalence</b>, including stillbirths and terminations for fetal anomaly, which account for about half of cases worldwide. Live-birth prevalence alone underestimates the preventable cases.</div>
         <label style="display:flex;gap:8px;align-items:flex-start;font-size:13px;margin-bottom:10px">
@@ -4201,7 +4200,7 @@ function totalsCheck(rfId){
   return out; }
 const totalsText = L => `Check these outcome rates per 10,000 births: ${L.map(x=>esc(x.msg)).join("; ")}.`;
 const outSrcText = row => `${OUTP[row].short} estimate, ${COUNTRY[S.country].name} ${OUTP[row].year}`;
-const placeName = () => S.region.trim() || (hasCountry(S.country) ? COUNTRY[S.country].name : "");
+const placeName = () => S.region.trim() || (hasCountry(S.country) ? S.part ? "your area" : COUNTRY[S.country].name : "");
 // estimates chosen from the "No local figure?" menus, by risk factor; unknown entries are dropped
 const goodPick = p => Object.fromEntries(Object.entries(p&&typeof p==="object"?p:{}).filter(([id,c])=>PRESETS[id] && PRESETS[id].options.some(o=>(o.id||o.code||o.label)===c)));
 // the user's choice of outcomes: results are limited to it when it is on and at least one outcome is ticked
@@ -4209,8 +4208,10 @@ const goodRows = a => [...new Set(a.map(Number))].filter(d=>USES[d] && outName[d
 const selOn = () => !!S.only.on && S.only.rows.length>0;
 const inSel = d => !selOn() || S.only.rows.includes(+d);
 const picked = C => selOn() ? {...C, rows:C.rows.filter(r=>inSel(r.deRow))} : C;
+// a place that is not a whole country: a name was typed that is not the name of the chosen country
+const partDefault = st => !!st.region.trim() && !(hasCountry(st.country) && st.region.trim()===COUNTRY[st.country].name);
 function defaults(){
-  const s = {only:{on:false, rows:[]}, fa:faDefaults(), country:"", pick:{}, region:DATA.region, births:DATA.births, notes:"", outcomes:{}, rf:{}, ors:{}, active:DATA.riskFactors[0].id, metric:"paf", convert:true};
+  const s = {part:false, typed:false, faV:2, only:{on:false, rows:[]}, fa:faDefaults(), country:"", pick:{}, region:DATA.region, births:DATA.births, notes:"", outcomes:{}, rf:{}, ors:{}, active:DATA.riskFactors[0].id, metric:"paf", convert:true};
   DATA.outcomes.forEach(o=>s.outcomes[o.row]=o.prev);
   DATA.riskFactors.forEach(r=>{
     s.rf[r.id]={prev:r.prev*100, prevLo:null, prevHi:null, bias:r.bias, reduction:Math.round(r.reduction*100)};
@@ -4231,6 +4232,7 @@ function merge(j){ // tolerate old / partial files
   if (typeof j.region==="string") d.region=j.region;
   if (isFinite(j.births)) d.births=+j.births;
   if (hasCountry(j.country)) d.country=j.country;
+  d.part = typeof j.part==="boolean" ? j.part : partDefault(d); d.typed = j.typed===true;
   d.pick=goodPick(j.pick);
   if (typeof j.notes==="string") d.notes=j.notes;
   for (const k in (j.outcomes||{})) if (k in d.outcomes && isFinite(j.outcomes[k])) {
@@ -4252,6 +4254,7 @@ function merge(j){ // tolerate old / partial files
       if (u) ["or","lo","hi"].forEach(q=>{ if (v[q]!==undefined && [u.from,...u.earlier].some(f=>Math.abs(v[q]-f[q])<1e-9)) delete v[q]; });
       return Object.assign(x,v); }); }
   if (j.fa && typeof j.fa==="object"){ const v=pickNum(j.fa,["prev","floor","cov0","cov1"]); Object.assign(d.fa, v);
+    if (j.faV!==2 && d.fa.cov0===0 && d.fa.cov1===100) d.fa.cov0=d.fa.cov1=null;   // saved before coverage started blank: 0 and 100 were the defaults
     if (j.fa.prev===null) d.fa.prev=null; if (typeof j.fa.total==="boolean") d.fa.total=j.fa.total; }
   if (d.rf[j.active]) d.active=j.active;
   if (j.metric==="att"||j.metric==="paf") d.metric=j.metric;
@@ -4406,8 +4409,8 @@ const FA_REFS = [
   ["Kancherla V, Botto LD et al. Preventing birth defects, saving lives, and promoting health equity: an urgent call to action for universal mandatory food fortification with folic acid. Lancet Glob Health. 2022;10(7):e1053&ndash;7.","https://doi.org/10.1016/S2214-109X(22)00213-3"]];
 
 const faN = (x,d=2) => isFinite(x) ? x.toLocaleString(undefined,{maximumFractionDigits:d}) : "–";
-function faDefaults(){ return {prev:null, floor:5, cov0:0, cov1:100, total:false}; }
-// null prevalence means "follow step 5 on the inputs tab"
+function faDefaults(){ return {prev:null, floor:5, cov0:null, cov1:null, total:false}; }
+// null prevalence means "follow the outcome rate on the inputs tab"
 const faPrev = () => { const v = S.fa && S.fa.prev; return isFinite(v) && v!==null ? +v : S.outcomes[FA_NTD_ROW]; };
 
 const faOwn = () => S.fa.prev!==null && isFinite(S.fa.prev);
@@ -4417,15 +4420,16 @@ const faPartsOver = () => { const a=S.outcomes[26]+S.outcomes[27]; return faPrev
 const faPartsText = () => `The total (${faN(faPrev())} per 10,000) is lower than anencephaly and spina bifida together (${faN(faPartsOver())}) on the inputs tab.`;
 function faCompute(floor){
   const prev = faPrev(), f = isFinite(floor) ? +floor : S.fa.floor;
-  const cov0 = Math.min(100, Math.max(0, +S.fa.cov0||0)), cov1 = Math.min(100, Math.max(0, +S.fa.cov1||0));
+  const covOk = S.fa.cov0!=null && S.fa.cov1!=null, cov0 = Math.min(100, Math.max(0, +S.fa.cov0||0)), cov1 = Math.min(100, Math.max(0, +S.fa.cov1||0));
   const cases = prev*S.births/10000;
   const preventable = Math.max(0, prev-f)*S.births/10000;
   const frac = prev>0 ? Math.max(0, (prev-f)/prev) : 0;
   // the prevalence you entered already reflects today's coverage, so a program closes
   // this share of what is left: (after - now) / (100 - now)
-  const gap = cov1>cov0 && cov0<100 ? (cov1-cov0)/(100-cov0) : 0;
+  const gap = covOk && cov1>cov0 && cov0<100 ? (cov1-cov0)/(100-cov0) : 0;
   const prevented = preventable*gap;
-  return {prev, floor:f, cases, preventable, frac, gap, prevented, newPrev: prev - (prev-Math.min(prev,f))*gap};
+  // cases: numbers are given only with a local prevalence and births; covOk: both coverage figures were entered
+  return {ok:!faIsDefault() && !birthsMissing(), covOk, prev, floor:f, cases, preventable, frac, gap, prevented, newPrev: prev - (prev-Math.min(prev,f))*gap};
 }
 
 // neural tube defects attributable to the risk factors PEACE already carries
@@ -4443,33 +4447,34 @@ function renderFolate(){
   put("#fa-prev", S.fa.prev===null ? "" : S.fa.prev);
   $("#fa-prev").placeholder = faN(S.outcomes[FA_NTD_ROW]) + (outDefault(FA_NTD_ROW) ? " (PEACE default)" : " (from the inputs tab)");
   put("#fa-floor", FA_FLOORS.includes(S.fa.floor) ? "" : S.fa.floor);
-  put("#fa-cov0", S.fa.cov0); put("#fa-cov1", S.fa.cov1);
+  put("#fa-cov0", S.fa.cov0==null?"":S.fa.cov0); put("#fa-cov1", S.fa.cov1==null?"":S.fa.cov1);
   $("#fa-total").checked = !!S.fa.total;
   $$("#fa-floor-btns button").forEach(b=>b.setAttribute("aria-pressed", +b.dataset.floor===S.fa.floor));
 
   $("#fa-kpis").innerHTML = `
-    <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${fC(C.cases)} <small>cases, ${faN(C.prev)} per 10,000</small></div>${faIsDefault()?`<div class="k" style="color:var(--warn)">PEACE default rate${placeName()?", not local":""}</div>`:""}</div>
-    <div class="kpi"><div class="k">Folate-preventable</div><div class="v">${fP(C.frac)} <small>${fC(C.preventable)} cases</small></div></div>
-    <div class="kpi"><div class="k">Prevented in this scenario</div><div class="v" style="color:var(--accent2)">${fC(C.prevented)} <small>cases</small></div><div class="k">coverage ${faN(+S.fa.cov0,1)}% → ${faN(+S.fa.cov1,1)}%${+S.fa.cov1===100?", a theoretical maximum":""}</div></div>
-    <div class="kpi"><div class="k">Prevalence after</div><div class="v">${faN(C.newPrev,1)} <small>per 10,000</small></div></div>
-    ${faIsDefault()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> ${faN(C.prev)} per 10,000 is a PEACE default${placeName()?`, not a figure for ${esc(placeName())}`:""}. Prevalence differs several-fold between countries, and so does the number of preventable cases. Enter a local figure in step 1.</span></div>`:""}
+    <div class="kpi"><div class="k">${S.region.trim()?esc(S.region)+" &middot; neural tube defects":"Neural tube defects"}</div><div class="v">${C.ok?`${fC(C.cases)} <small>cases, ${faN(C.prev)} per 10,000</small>`:`${faN(C.prev)} <small>per 10,000</small>`}</div>${faIsDefault()?`<div class="k" style="color:var(--warn)">PEACE default rate${placeName()?", not local":""}</div>`:""}</div>
+    <div class="kpi"><div class="k">Folate-preventable</div><div class="v">${fP(C.frac)} <small>${C.ok?`${fC(C.preventable)} cases`:"of cases"}</small></div>${faIsDefault()?`<div class="k" style="color:var(--warn)">illustrative, at the default rate</div>`:""}</div>
+    <div class="kpi"><div class="k">Prevented in this scenario</div>${C.covOk?`<div class="v" style="color:var(--accent2)">${C.ok?`${fC(C.prevented)} <small>cases</small>`:`${fP(C.frac*C.gap)} <small>of cases</small>`}</div><div class="k">coverage ${faN(+S.fa.cov0,1)}% → ${faN(+S.fa.cov1,1)}%${+S.fa.cov1===100?", a theoretical maximum":""}</div>`:`<div class="k" style="margin-top:6px">Enter coverage now and after the program (step 3).</div>`}</div>
+    ${C.covOk?`<div class="kpi"><div class="k">Prevalence after</div><div class="v">${faN(C.newPrev,1)} <small>per 10,000</small></div></div>`:""}
+    ${faIsDefault()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> ${faN(C.prev)} per 10,000 is a PEACE default${placeName()?`, not a figure for ${esc(thePlace())}`:""}. Prevalence differs several-fold between countries, so no number of cases is given. Enter a local figure in step 1.</span></div>`:""}
+    ${birthsMissing()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> The births have not been entered, so no number of cases is given. <button type="button" class="btn tiny" data-jump="in-births">Enter births</button></span></div>`:""}
     ${faPartsOver()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> ${faPartsText()}</span></div>`:""}
-    ${warn?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm in step 1 that the prevalence includes stillbirths and terminations. If not, these estimates are too low.</span></div>`:""}
-    ${C.cases<SMALL_K?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}${smallMore}</span></div>`:""}
-    ${C.gap===0?`<div class="kpi-foot small muted">No cases are prevented, because the scenario does not increase coverage (step 3).</div>`:""}`;
+    ${warn&&!faIsDefault()?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> Confirm in step 1 that the prevalence includes stillbirths and terminations. If not, these estimates are too low.</span></div>`:""}
+    ${C.ok&&C.cases<SMALL_K?`<div class="kpi-foot"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}${smallMore}</span></div>`:""}
+    ${C.covOk&&C.gap===0?`<div class="kpi-foot small muted">No cases are prevented, because the scenario does not increase coverage (step 3).</div>`:""}`;
 
   const floors = FA_FLOORS.concat(FA_FLOORS.includes(S.fa.floor)?[]:[S.fa.floor]).sort((a,b)=>a-b);
-  $("#fa-sens").innerHTML = `<thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented in this scenario</th></tr></thead><tbody>${
+  $("#fa-sens").innerHTML = `<thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th>${C.ok?"<th>Preventable cases</th>":""}${C.covOk?"<th>Prevented in this scenario</th>":""}</tr></thead><tbody>${
     floors.map(f=>{ const c=faCompute(f);
-      return `<tr${f===S.fa.floor?' style="font-weight:600;background:var(--accent-soft)"':""}><td>${faN(f)} per 10,000${f===S.fa.floor?' <span class="muted" style="font-weight:400">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td>${fC(c.prevented)}</td></tr>`;
+      return `<tr${f===S.fa.floor?' style="font-weight:600;background:var(--accent-soft)"':""}><td>${faN(f)} per 10,000${f===S.fa.floor?' <span class="muted" style="font-weight:400">(chosen)</span>':""}</td><td>${fP(c.frac)}</td>${C.ok?`<td>${fC(c.preventable)}</td>`:""}${C.covOk?`<td>${C.ok?fC(c.prevented):fP(c.frac*c.gap)}</td>`:""}</tr>`;
     }).join("")}</tbody>`;
 
   const ov = faOverlap(), sum = ov.reduce((a,x)=>a+x.paf,0), tot = C.frac+sum;
   $("#fa-overlap").innerHTML = ov.length ? `
-    <div class="scroll" style="max-height:none"><table><thead><tr><th>Explanation</th><th>Share of neural tube defects</th><th>Cases</th></tr></thead><tbody>
-      <tr><td>Folate-preventable <span class="muted">(this page)</span></td><td>${fP(C.frac)}</td><td>${fC(C.preventable)}</td></tr>
-      ${ov.map(x=>`<tr><td>${esc(x.name)} <span class="muted">(results tab)</span></td><td>${fP(x.paf)}</td><td>${fC(x.att)}</td></tr>`).join("")}
-      <tr style="border-top:2px solid var(--line)"><td><b>Added together</b></td><td><b style="${tot>1?"color:var(--accent2)":""}">${fP(tot)}</b></td><td class="muted">&mdash;</td></tr>
+    <div class="scroll" style="max-height:none"><table><thead><tr><th>Explanation</th><th>Share of neural tube defects</th>${C.ok?"<th>Cases</th>":""}</tr></thead><tbody>
+      <tr><td>Folate-preventable <span class="muted">(this page)</span></td><td>${fP(C.frac)}</td>${C.ok?`<td>${fC(C.preventable)}</td>`:""}</tr>
+      ${ov.map(x=>`<tr><td>${esc(x.name)} <span class="muted">(results tab)</span></td><td>${fP(x.paf)}</td>${C.ok?`<td>${fC(x.att)}</td>`:""}</tr>`).join("")}
+      <tr style="border-top:2px solid var(--line)"><td><b>Added together</b></td><td><b style="${tot>1?"color:var(--accent2)":""}">${fP(tot)}</b></td>${C.ok?`<td class="muted">&mdash;</td>`:""}</tr>
     </tbody></table></div>
     <p class="small" style="margin:10px 0 0"><span class="caution" style="display:block"><span class="warn-ic">&#9888;</span> <b>Do not add these together.</b> A case can have more than one contributing cause, and each row is estimated separately from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows.${tot>1?` Here the sum is ${fP(tot)}, which exceeds the total number of cases.`:``}</span></p>
     <ul class="small muted" style="margin:10px 0 0;padding-left:18px;line-height:1.6">
@@ -4489,7 +4494,7 @@ function faBind(){
   $("#fa-floor").addEventListener("input", e=>{ const v=read(e.target,10000); if(v!==null) upd("floor", v); });
   ["prev","floor","cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("blur", renderFolate)); // show the value actually used
   $$("#fa-floor-btns button").forEach(b=>b.onclick=()=>upd("floor", +b.dataset.floor));
-  ["cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("input", e=>{ const v=read(e.target,100); if(v!==null) upd(k, v); }));
+  ["cov0","cov1"].forEach(k=>$("#fa-"+k).addEventListener("input", e=>{ const v=read(e.target,100); if(v!==null) upd(k, v); else if(e.target.value.trim()==="") upd(k, null); }));
   $("#fa-total").onchange = e=>upd("total", e.target.checked);
 }
 
@@ -4530,8 +4535,9 @@ $("#tabs").addEventListener("keydown",e=>{
 $$("[data-goto]").forEach(b=>b.onclick=e=>{ e.preventDefault(); $(`#tabs button[data-tab="${b.dataset.goto}"]`).click(); scrollTo(0,0); $("#tab-"+b.dataset.goto).focus({preventScroll:true}); });
 
 // results menu: closes after a choice, a click elsewhere or Escape
-document.addEventListener("click",e=>{ const m=$("#out-menu"); if(m.open && !e.target.closest("#out-menu summary")) m.open=false; });
-$("#out-menu").addEventListener("keydown",e=>{ if(e.key==="Escape" && e.currentTarget.open){ e.currentTarget.open=false; e.currentTarget.querySelector("summary").focus(); } });
+$$("details.menu").forEach(m=>{
+  document.addEventListener("click",e=>{ if(m.open && !(e.target.closest("summary") && m.contains(e.target))) m.open=false; });
+  m.addEventListener("keydown",e=>{ if(e.key==="Escape" && m.open){ m.open=false; m.querySelector("summary").focus(); } }); });
 
 // ---------- limitations tab ----------
 function renderLimits(){
@@ -4661,8 +4667,8 @@ const presetRow = r => !PRESETS[r.id] ? "" : `<tr class="preset-row"><td colspan
      ${infoBtn(PRESETS[r.id].about||`regional ${rfShort(r).toLowerCase()} estimates`, PRESETS[r.id].note)}<div class="help" id="preset-note-${r.id}" aria-live="polite"></div></div></td></tr>`;
 function buildInputs(){
   INVALID.clear();
-  $("#in-country").innerHTML = `<option value="">Other area, or enter my own</option>`+BIRTHS.countries.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join("");
-  $("#home-country").innerHTML=$("#in-country").innerHTML.replace("Other area, or enter my own","Choose a country…");
+  $("#in-country").innerHTML = `<option value="">Choose a country…</option>`+BIRTHS.countries.map(([c,n])=>`<option value="${c}">${esc(n)}</option>`).join("");
+  $("#home-country").innerHTML=$("#in-country").innerHTML;
   $("#in-country").value=S.country; $("#births-ref").innerHTML=`<b>Births by country:</b> ${linkify(BIRTHS.note)}`;
   $("#in-region").value=S.region; $("#in-notes").value=S.notes;
   $("#rf-inputs").innerHTML = DATA.riskFactors.map(r=>{ const nm=esc(rfShort(r)), help=r.help||RF_HELP[r.id]||"";
@@ -4670,9 +4676,10 @@ function buildInputs(){
     return `<tr class="rf-head"><td colspan="4"><span class="rf-name">${nm}</span>${help?` <span class="help">${esc(help)}</span>`:""}</td></tr>
      <tr class="rf-vals">
      <td class="num-in">${f("prev","0.1",'min="0" max="100"',"prevalence (%)")}</td>
-     <td class="num-in range-in">${f("prevLo","0.1",'min="0" max="100" placeholder="low"',"prevalence, lower limit of 95% range")} – ${f("prevHi","0.1",'min="0" max="100" placeholder="high"',"prevalence, upper limit of 95% range")}</td>
-     <td class="num-in">${f("bias","0.05",'min="0"',"bias factor")}</td>
-     <td id="adj-${r.id}"></td></tr>
+     <td class="rng-sum" id="rsum-${r.id}" colspan="3"></td>
+     <td class="num-in range-in rng-x">${f("prevLo","0.1",'min="0" max="100" placeholder="low"',"prevalence, lower limit of 95% range")} – ${f("prevHi","0.1",'min="0" max="100" placeholder="high"',"prevalence, upper limit of 95% range")}</td>
+     <td class="num-in rng-x">${f("bias","0.05",'min="0"',"bias factor")}</td>
+     <td class="rng-x" id="adj-${r.id}"></td></tr>
      <tr class="err-row"><td colspan="4" style="padding:0 8px;border:0"><div class="err" id="err-${r.id}"></div><div class="err" id="rng-${r.id}"></div><div class="help caution" id="chk-${r.id}" aria-live="polite"></div></td></tr>${presetRow(r)}`; }).join("");
   // exposure source tips next to each risk factor name
   DATA.riskFactors.forEach(r=>{ const td=$(`#rf-${r.id}-prev`).closest("tr").previousElementSibling.querySelector(".rf-name"); td.insertAdjacentHTML("afterend", infoBtn(`default ${rfShort(r)} prevalence`, r.exposureRef)); });
@@ -4692,8 +4699,13 @@ function buildInputs(){
   $("#in-births").value = nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births")); birthsSrc();
   syncInputs(); applyOutFilter();
 }
+// 95% range and bias factor: hidden until asked for; a value in use is always stated next to the prevalence
+let RNG_ON=false;
+function rangeCols(){ const t=$(".rf-table"), b=$("#rng-btn"); t.classList.toggle("rng-on", RNG_ON); b.setAttribute("aria-expanded", RNG_ON);
+  b.textContent = RNG_ON ? "Hide the 95% range and bias factor" : "Add a 95% range or bias factor (optional)"; $("#rng-help").hidden=!RNG_ON; }
+$("#rng-btn").onclick=()=>{ RNG_ON=!RNG_ON; rangeCols(); };
 function syncInputs(){
-  countryStatus();
+  countryStatus(); rangeCols();
   $$("#rf-inputs input").forEach(i=>{ const v=S.rf[i.dataset.rf][i.dataset.k], d=DEF.rf[i.dataset.rf][i.dataset.k];
      if (document.activeElement!==i && !INVALID.has(i.id)) i.value = v==null ? "" : +v.toFixed(6);
      i.classList.toggle("changed", v==null||d==null ? v!==d : Math.abs(v-d)>1e-9); });
@@ -4703,6 +4715,7 @@ function syncInputs(){
      $("#chk-"+r.id).textContent = !presetUsed(r.id) && !isDefaultPrev(r.id) && st.prev>0 && st.prev<1 ? `${fDef(st.prev)}% means about ${fDef(st.prev*100)} in 10,000 women. For ${fDef(st.prev*100)}%, enter ${fDef(st.prev*100)}.` : "";
      const rk=["prevLo","prevHi"].map(k=>INVALID.get(`rf-${r.id}-${k}`)).filter(Boolean)[0];
      $("#rng-"+r.id).textContent = rk ? "95% range: "+rk : prevRangeStatus(st).msg ? "95% range: "+prevRangeStatus(st).msg+" It is not used until fixed." : "";
+     $("#rsum-"+r.id).innerHTML = "% &nbsp;" + [isUSData(r.id)?"(US birth certificates)":isDefaultPrev(r.id)?`<span class="d">(US default${placeName()?", not a local figure":""})</span>`:"", st.prevLo!=null&&st.prevHi!=null?`95% range ${fDef(st.prevLo)}–${fDef(st.prevHi)}%`:"", same(st.bias,1)?"":`bias factor ${fDef(st.bias)}, adjusted ${adj.toFixed(1)}%${adj>100?" (capped at 100%)":""}`].filter(Boolean).join("; ");
      $("#adj-"+r.id).innerHTML = adj.toFixed(1)+"%" + (adj>100?` <span class="warn" title="Adjusted prevalence is above 100%; calculations use 100%.">capped at 100%</span>`:""); });
   $$("#rf-inputs select").forEach(s=>{ const id=s.dataset.preset, P=PRESETS[id], k=presetIndex(id);
      s.value = k<0 ? "" : String(k);
@@ -4781,6 +4794,8 @@ let EDITS=[];
 function renderEdits(){
   EDITS=editList(); const d=$("#edits"), n=EDITS.length, sm=d.querySelector("summary");
   byGroup(DATA.outcomes).forEach(({g,rows})=>{ const s=$(`#out-inputs tr[data-g="${g.id}"] .grp-btn span`), k=rows.filter(o=>!same(S.outcomes[o.row],DEF.outcomes[o.row])).length; if(s) s.textContent=`(${rows.length} outcomes${k?`, ${k} changed`:""}${S.only.on?`, ${rows.filter(o=>S.only.rows.includes(o.row)).length} ticked`:""})`; });
+  { const nO=DATA.outcomes.filter(o=>!same(S.outcomes[o.row],DEF.outcomes[o.row])).length;
+    $("#in-more-n").textContent = `(optional): outcome rates${nO?`, ${nO} entered or national`:""}; choice of outcomes; notes`; }
   sm.className = n ? "" : "none"; if(!n) d.open=false;
   sm.textContent = n ? `${n} value${n===1?"":"s"} changed from the defaults` : "All values are at their defaults.";
   sm.tabIndex = n ? 0 : -1;
@@ -4795,7 +4810,8 @@ function jumpTo(t){
   if (t.id==="out-filter") GROUPS.forEach(g=>OUT_OPEN.add(g.id));   // otherwise no rate field would be visible
   if (t.tab==="inputs"){ $("#out-filter").value=""; $("#out-show").value="all"; applyOutFilter(); }
   const el=document.getElementById(t.id); if(!el) return;
-  const box=el.closest("details"); if(box) box.open=true;
+  for (let b=el.closest("details"); b; b=b.parentElement.closest("details")) b.open=true;
+  if (/^rf-\w+-(prevLo|prevHi|bias)$/.test(t.id)){ RNG_ON=true; rangeCols(); }
   el.scrollIntoView({block:"center", behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}); el.focus({preventScroll:true});
   el.classList.remove("flash"); void el.offsetWidth; el.classList.add("flash");
 }
@@ -4825,46 +4841,64 @@ function fillOutcomes(code, old){
     if (!same(v,DEF.outcomes[row]) && !(was && same(v,was.v))) return;
     S.outcomes[row] = now ? now.v : DEF.outcomes[row]; setInvalid($("#out-"+row), "", $("#err-out-"+row)); }); }
 let homeCode="";   // country chosen during this visit
+// whole country, or part of one: a part keeps its own name and births, and takes national figures only for exposures and outcome rates
+const natName = () => S.part && hasCountry(S.country) ? withThe(COUNTRY[S.country].name) : "";
+const birthsMissing = () => S.part && !S.typed && same(S.births,DEF.births);
+let AREA={};       // name and births of the other type, restored if the user switches back during this visit
+function setPart(on){ if(S.part===on) return; const c=COUNTRY[S.country], m=AREA[on];
+  AREA[S.part]={region:S.region, births:S.births, typed:S.typed, country:S.country}; S.part=on; S.typed = !!(m && m.typed && (on||!c&&!m.country));
+  if (on){ S.region = m ? m.region : c && S.region===c.name ? "" : S.region; S.births = m ? m.births : c ? DEF.births : S.births; }
+  else { S.region = c ? c.name : ""; S.births = c ? c.births : m && !m.country ? m.births : DEF.births; }
+  save(); showPlace(); }
+function showPlace(){ $("#in-region").value=S.region; $("#in-births").value=nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births")); birthsSrc(); syncInputs(); updateFoot(); }
+document.addEventListener("click",e=>{ const b=e.target.closest("[data-part]"); if(b) setPart(b.dataset.part==="1"); });
+$("#home-own").addEventListener("click",()=>{ setPart(true); $("#in-country").focus({preventScroll:true}); });
 function countryStatus(){
-  const c=COUNTRY[S.country], el=$("#country-done"), go=$("#country-go");
+  const c=COUNTRY[S.country], el=$("#country-done"), pl=thePlace();
+  $$("[data-part]").forEach(b=>b.setAttribute("aria-pressed", (b.dataset.part==="1")===S.part)); $("#region-field").hidden=!S.part;
+  $("#country-lab").textContent = S.part ? "Which country is your area in?" : "Country"; $("#in-country").options[0].text = S.part ? "Not listed, or skip" : "Choose a country…";
+  $("#country-hint").textContent = !S.part ? (c?"":"Fills in projected births and published estimates.") : c ? `Published figures for all of ${withThe(c.name)} are used where you enter none of your own.` : "PEACE then uses the published national figures where you have none of your own.";
+  $("#in-go").textContent = `See the results${pl?` for ${pl}`:""} →`;
+  $("#in-go-note").textContent = birthsMissing() ? "Births are still an example value." : "";
   // the Start page opens with no country chosen; inputs saved from an earlier visit are offered on their own line
-  const hc = homeCode && homeCode===S.country, hd=$("#home-done"), ex0=isExample(); $("#home-country").value = hc ? S.country : ""; go.hidden=!c; $("#home-go").hidden=!hc; hd.innerHTML="";
+  const hc = homeCode && homeCode===S.country && !S.part, hd=$("#home-done"), ex0=isExample(); $("#home-country").value = hc&&!S.part ? S.country : ""; $("#country-more").hidden=!c; $("#home-go").hidden=!hc; hd.innerHTML="";
   $("#home-saved").hidden = hc||ex0; $("#home-saved b").textContent = placeName()||"your inputs"; $("#home-ex").hidden = !ex0;
   if(!c){ el.textContent=""; return; }
   $("#home-go").textContent=`See the results for ${thePlace()} →`;
-  go.firstElementChild.textContent=`See the results for ${thePlace()} →`;
+
   if(hc){ const ex=DATA.riskFactors.filter(r=>(presetUsed(r.id)||{}).code===c.code||isUSData(r.id)).map(r=>rfShort(r).toLowerCase()), no=OUTP_ROWS.filter(outPick).map(r=>OUTP[r].name.toLowerCase()), L=[usesUN()?"births":"",...ex,...no].filter(Boolean);
-    hd.innerHTML=`${L.length?`Figures filled in for ${esc(withThe(c.name))}: ${esc(L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1])}. `:""}Other figures are your own or defaults.${placeName()!==c.name?` Your area is still named “${esc(placeName())}”.`:""} <a href="#" data-check>Check them</a>`; }
+    hd.innerHTML=`${L.length?`Figures filled in for ${esc(withThe(c.name))}: ${esc(L.length<2?L.join(""):L.slice(0,-1).join(", ")+" and "+L[L.length-1])}. `:""}Other figures are your own or defaults. <a href="#" data-check>Check them</a>`; }
   const nm=id=>rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase(), val=id=>`${nm(id)} ${fDef(S.rf[id].prev)}%`, list=a=>a.length<2?a.join(""):a.slice(0,-1).join(", ")+" and "+a[a.length-1];
   const ids=DATA.riskFactors.map(r=>r.id), hit=ids.filter(id=>(presetUsed(id)||{}).code===c.code), us=ids.filter(isUSData), dflt=ids.filter(id=>isDefaultPrev(id)&&!us.includes(id)&&!hit.includes(id)), own=ids.filter(id=>!presetUsed(id)&&!isDefaultPrev(id));
   const oUsed=OUTP_ROWS.filter(outPick), oLeft=OUTP_ROWS.filter(r=>outEst(r)&&!outPick(r)), oVal=r=>`${OUTP[r].name.toLowerCase()} ${fDef(outEst(r).v)}`;
   el.textContent = [hit.length?`Published estimates used for ${c.name}: ${list(hit.map(id=>val(id)+(o=>o.year?` (${o.source}, ${o.year})`:id==="obesity"?" (WHO, all women 18+)":id==="smoking"?" (studies published 1985–2016)":"")(presetUsed(id))))}.`:"", us.length?`US birth-certificate figures used: ${list(us.map(val))}.`:"",
-    (k=>k.length?`Kept as you entered: ${list(k)}.`:"")([S.region.trim()&&S.region.trim()!==c.name?`the name “${S.region.trim()}”`:"", usesUN()?"":`${nfInt.format(S.births)} births`, ...own.map(val)].filter(Boolean)), dflt.length?`Still at the US default: ${list(dflt.map(val))}.`:"", oUsed.length?`Outcome estimates used, per 10,000 births: ${list(oUsed.map(oVal))}.`:"", (oUsed.length?"All other outcomes":"Outcomes")+" are at PEACE defaults unless you change them in step 5. Please check these figures and replace them with local data where you can.",
+    (k=>k.length?`Kept as you entered: ${list(k)}.`:"")([usesUN()||birthsMissing()?"":`${nfInt.format(S.births)} births`, ...own.map(val)].filter(Boolean)), dflt.length?`Still at the US default: ${list(dflt.map(val))}.`:"", oUsed.length?`Outcome estimates used, per 10,000 births: ${list(oUsed.map(oVal))}.`:"", (oUsed.length?"All other outcomes":"Outcomes")+" are at PEACE defaults unless you change them in step 3. Please check these figures and replace them with local data where you can.",
     oLeft.length?`Available but not used: ${list(oLeft.map(oVal))}.`:""].filter(Boolean).join(" ");
   if (oLeft.length) $("#country-more").open=true;
   if (oLeft.length) el.insertAdjacentHTML("beforeend", ` <button type="button" class="btn tiny" data-useest="${oLeft.join(",")}">Use ${oLeft.length===1?"it":"them"}</button>`); }
 document.addEventListener("click",e=>{ if(e.target.closest("[data-check]")){ e.preventDefault(); jumpTo({tab:"inputs", id:"in-country"}); } });
-$("#home-country").onchange=e=>{ const s=$("#in-country"); s.value=e.target.value; s.onchange({target:s}); };
+$("#home-country").onchange=e=>{ const s=$("#in-country"), v=e.target.value; setPart(false); s.value=v; s.onchange({target:s}); };
 const usesUN = () => hasCountry(S.country) && S.births===COUNTRY[S.country].births;
 function birthsSrc(){
   const c=COUNTRY[S.country], el=$("#births-src"), own=S.region.trim();
-  el.textContent = !c ? "" : !usesUN() ? `Your own figure. UN projection for all of ${c.name}, ${BIRTHS.year}: ${nfInt.format(c.births)} live births.`
+  if (birthsMissing()){ el.innerHTML=`<span class="caution"><span class="warn-ic">⚠</span> Example value. Enter the births in ${own?esc(own):"your area"}.</span>`; return; }
+  el.textContent = !c ? "" : !usesUN() ? `Your own figure. UN projection for all of ${withThe(c.name)}, ${BIRTHS.year}: ${nfInt.format(c.births)} live births.`
     : own && own!==c.name ? `This is the UN projection for all of ${c.name}, ${BIRTHS.year}. If “${own}” is only part of it, enter its own births.`
     : `UN projection of live births in ${c.name}, ${BIRTHS.year}. Replace it if you have a national count.`;
-  if (c && !usesUN()) el.insertAdjacentHTML("beforeend", ` <button type="button" class="btn tiny" data-useun>Use the projection</button>`); }
+  if (c && !usesUN() && !S.part) el.insertAdjacentHTML("beforeend", ` <button type="button" class="btn tiny" data-useun>Use the projection</button>`); }
 document.addEventListener("click",e=>{ if(!e.target.closest("[data-useun]")) return; const c=COUNTRY[S.country]; if(!c) return;
   S.births=c.births; setInvalid($("#in-births"), "", $("#err-births")); $("#in-births").value=nfInt.format(S.births); save(); birthsSrc(); syncInputs(); });
 $("#in-country").onchange=e=>{ homeCode=e.target.value; const old=COUNTRY[S.country], c=COUNTRY[e.target.value];
-  // a name or number of births typed by the user stays; one filled in from the list, or a default, is replaced
-  const nm=S.region.trim(), ownName=nm && !Object.values(COUNTRY).some(x=>x.name===nm), ownBirths=!same(S.births,DEF.births) && !(old && S.births===old.births);
-  if (c){ if(!ownName) S.region=c.name; if(!ownBirths) S.births=c.births; }
+  // whole country: births typed by the user stay; those filled in from the list, or a default, are replaced. Part of a country: name and births are the user's
+  const ownBirths=!same(S.births,DEF.births) && !(old && S.births===old.births);
+  if (S.part){ if (old && S.births===old.births) S.births=DEF.births; }
+  else if (c){ S.region=c.name; if(!ownBirths) S.births=c.births; }
   else if (old){ if (S.region===old.name) S.region=""; if (S.births===old.births) S.births=DEF.births; }
   fillPrevalence(c ? c.code : ""); fillOutcomes(c ? c.code : "", S.country); S.country = c ? c.code : ""; save();
-  $("#in-region").value=S.region; $("#in-births").value=nfInt.format(S.births); setInvalid($("#in-births"), "", $("#err-births"));
-  birthsSrc(); $$("#rf-inputs select").forEach(s=>s.innerHTML=presetOptions(s.dataset.preset)); syncInputs(); updateFoot(); if(!c) $("#in-region").focus(); };
-$("#in-region").oninput=e=>{S.region=e.target.value; save(); birthsSrc(); countryStatus(); updateFoot();};
+  $$("#rf-inputs select").forEach(s=>s.innerHTML=presetOptions(s.dataset.preset)); showPlace(); };
+$("#in-region").oninput=e=>{S.region=e.target.value; S.part=true; save(); birthsSrc(); countryStatus(); updateFoot();};
 $("#in-births").oninput=e=>{ const r=parseBirths(e.target.value);
-  setInvalid(e.target, r.err||"", $("#err-births")); if(!r.err){ S.births=r.v; save(); birthsSrc(); countryStatus(); outNotes(); renderEdits(); } };
+  setInvalid(e.target, r.err||"", $("#err-births")); if(!r.err){ S.births=r.v; S.typed=true; save(); birthsSrc(); countryStatus(); outNotes(); renderEdits(); } };
 $("#in-births").onblur=e=>{ if(!INVALID.has("in-births")) e.target.value=nfInt.format(S.births); };
 $("#in-notes").oninput=e=>{S.notes=e.target.value; save();};
 $("#rf-inputs").addEventListener("input",e=>{ const i=e.target, k=i.dataset.k; if(!i.dataset.rf) return;
@@ -4886,7 +4920,7 @@ $("#out-inputs").addEventListener("click",e=>{ const b=e.target.closest("[data-r
 $("#out-filter").oninput=applyOutFilter;
 $("#out-show").onchange=applyOutFilter;
 $("#btn-reset").onclick=()=>{ if(!confirm("Reset all inputs and odds ratios to the PEACE defaults? Your edits in this browser will be lost.")) return;
-  S=defaults(); ORINV.clear(); save(); buildInputs(); renderAll(); };
+  S=defaults(); AREA={}; RNG_ON=false; ORINV.clear(); save(); buildInputs(); renderAll(); };
 $("#btn-save").onclick=()=>{
   const out={app:"PEACE", version:1, saved:new Date().toISOString(), ...S};
   download(`peace_inputs_${slug(S.region)}.json`, JSON.stringify(out,null,2), "application/json"); };
@@ -5006,18 +5040,24 @@ const sameAsDefault = id => ["prev","prevLo","prevHi","bias"].every(k=>same(S.rf
 const isExample = () => !placeName() && S.births===DEF.births && DATA.riskFactors.every(r=>sameAsDefault(r.id)) && DATA.outcomes.every(o=>same(S.outcomes[o.row],DEF.outcomes[o.row]));
 function exNotes(){ const ex=isExample();
   $$(".ex-note").forEach(el=>{ const fa=el.dataset.ex==="folate"; el.hidden = !ex || (fa && faOwn());
-    if(!el.hidden) el.innerHTML=`<span><b>These are example results, not for your population.</b> They use ${nfInt.format(DEF.births)} births and ${fa?`a default prevalence of ${faN(S.outcomes[FA_NTD_ROW])} neural tube defects per 10,000`:"US exposure figures"}.</span><button type="button" class="btn primary no-print" data-jump="in-country">Choose your country or area</button>`; }); }
+    if(!el.hidden) el.innerHTML=`<span><b>These are example results, not for your population.</b> They use ${nfInt.format(DEF.births)} births and ${fa?`a default prevalence of ${faN(S.outcomes[FA_NTD_ROW])} neural tube defects per 10,000`:"US exposure figures"}.</span><button type="button" class="btn primary no-print" data-jump="part-0">Choose your country or area</button>`; }); }
 function popLine(el, ids){ exNotes();
-  const place=S.region.trim(), items=[], bDef=S.births===DEF.births;
+  const place=S.region.trim()||(placeName()==="your area"?"Your area":""), items=[], bDef=S.births===DEF.births&&!S.typed;
   items.push({t:`Births ${nfInt.format(S.births)}: ${usesUN()?`UN projection, ${COUNTRY[S.country].name} ${BIRTHS.year}`:bDef?"example value":"your figure"}`, d:bDef, id:"in-births"});
   ids.forEach(id=>{ const st=S.rf[id], pu=presetUsed(id), R=DATA.riskFactors.find(r=>r.id===id);
     items.push({t:`${rfShort(R)} ${fDef(st.prev)}%: ${isUSData(id)?"US birth certificates":sameAsDefault(id)?"US default":pu?(pu.year?`${pu.source}, ${pu.year}`:`${PRESETS[id].source.split(",")[0]}, ${pu.label}${PRESETS[id].checkShort&&!PRESETS[id].checkShort.startsWith("all women")?` (${PRESETS[id].checkShort})`:""}`):"your figure"}${same(st.bias,1)?"":`, bias factor ${fDef(st.bias)}`}`, d:sameAsDefault(id)&&!isUSData(id), w:!!presetCheck(id), id:`rf-${id}-prev`}); });
   const used=DATA.outcomes.filter(o=>inSel(o.row) && (USES[o.row]||[]).some(u=>ids.includes(u))), nE=used.filter(o=>outPick(o.row)).length, nD=used.filter(o=>outDefault(o.row)).length, nY=used.length-nE-nD;
   if (selOn()) items.push({t:`Outcomes: ${S.only.rows.length} selected`, d:false, id:"only-1"});
-  if (used.length) items.push({t:`Outcome prevalence: ${nD===used.length?"all defaults":nY===used.length?"your figures":[nE?`${nE} country estimate${nE===1?"":"s"}`:"", nY?`${nY} your figure${nY===1?"":"s"}`:"", nD?`${nD} default${nD===1?"":"s"}`:""].filter(Boolean).join(", ")}`, d:nD>0, id:"out-filter"});
+  if (used.length) items.push({t:`Outcome prevalence: ${nD===used.length?"all defaults":nY===used.length?"your figures":[nE?`${nE} ${natName()?"national figure":"country estimate"}${nE===1?"":"s"}`:"", nY?`${nY} your figure${nY===1?"":"s"}`:"", nD?`${nD} default${nD===1?"":"s"}`:""].filter(Boolean).join(", ")}`, d:nD>0, id:"out-filter"});
   const anyDef=items.some(i=>i.d), all=items.every(i=>i.d), anyW=items.some(i=>i.w);
   el.innerHTML=`<span class="who">${place?esc(place):bDef?"Example population":"Unnamed area"}</span>`+items.map(i=>`<button type="button" class="${i.d||i.w?"dflt":""}" data-jump="${i.id}" title="Go to this input">${esc(i.t)}</button>`).join("")
-    +(anyDef||anyW?`<span class="pop-note">${anyW?`Check the values marked in amber: they are ${anyDef?"PEACE defaults, or ":""}published estimates that may not describe pregnant women ${place?`in ${esc(thePlace())} `:""}today.`:place?`Values marked in amber are PEACE defaults, not figures for ${esc(thePlace())}.`:all?(isExample()?"":"These are example results. Select an item to enter your own figures."):"Values marked in amber are PEACE defaults, not local figures."}</span>`:""); }
+    +(anyDef||anyW?`<span class="pop-note">${anyW?`Check the values marked in amber: they are ${anyDef?"PEACE defaults, or ":""}published estimates that may not describe pregnant women ${place?`in ${esc(thePlace())} `:""}today.`:place?`Values marked in amber are PEACE defaults, not figures for ${esc(thePlace())}.`:all?(isExample()?"":"These are example results. Select an item to enter your own figures."):"Values marked in amber are PEACE defaults, not local figures."}${(t=>t?" "+esc(t):"")(natNote(ids, used))}</span>`:""); }
+// part of a country: which figures are national
+function natNote(ids, used){ const n=natName(); if(!n) return "";
+  return ids.some(isNat) || used.some(o=>outPick(o.row)) ? `National figures are for all of ${n}.` : ""; }
+const isNat = id => !!natName() && (isUSData(id) || (presetUsed(id)||{}).code===S.country);
+function natUse(id, row){ const L=[isNat(id)?`${rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase()} prevalence`:"", natName()&&outPick(row)?`rate of ${lowerFirst(outName[row].trim())}`:""].filter(Boolean);
+  return L.length ? `Uses ${L.length>1?"national figures":"a national figure"} for ${natName()} (${L.join(" and ")}), not ${L.length>1?"figures":"a figure"} for ${placeName()}.` : ""; }
 document.addEventListener("click",e=>{ const b=e.target.closest("[data-jump]"); if(b) jumpTo({tab:"inputs", id:b.dataset.jump}); });
 // the main result in words. With a place chosen, numbers of cases are quoted only for outcomes with a country estimate or an entered rate
 const lowerFirst = s => s.charAt(0).toLowerCase()+s.slice(1);
@@ -5073,8 +5113,8 @@ $("#ev-x").onclick=()=>$("#ev-dlg").close(); $("#ev-dlg").onclick=e=>{ if(e.targ
 // ---------- one rule for borrowed figures ----------
 // With a place named, a number of cases is "borrowed" when the outcome rate or the exposure prevalence is only a PEACE default.
 // Summaries (headline, scenario, report page 1) then give the share of cases; tables and charts mark the figure with †.
-const borrowed = (id,row) => !!placeName() && (outDefault(row) || expBorrowed(id));
-const expText = id => `The ${rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase()} prevalence used here, ${fDef(S.rf[id].prev)}%, is a US default, not a figure for ${thePlace()}.`;
+const borrowed = (id,row) => !!placeName() && (outDefault(row) || expBorrowed(id) || birthsMissing());
+const expText = id => `The ${rfShort(DATA.riskFactors.find(r=>r.id===id)).toLowerCase()} prevalence used here, ${fDef(S.rf[id].prev)}%, is a US default, not a figure for ${thePlace()}.`;   // for part of a country too: the national figure is then missing
 const DAG = () => `† Based on a PEACE default, not a figure for ${thePlace()}: the number of cases may be too high or too low.`;
 const mostBy = (L,k) => [...L].sort((a,b)=>b[k]-a[k])[0];
 // the outcome quoted for a group: r has a number of cases that can be quoted; s is quoted as a share if there is none
@@ -5090,14 +5130,15 @@ function headline(C, rows, rfl, print){
   const chk=presetCheck(S.active), tc=totalsCheck(S.active), line=x=>`<span class="caution" style="display:block;font-size:13px;margin-top:6px"><span class="warn-ic">⚠</span> ${x}</span>`;
   const warn=print?"":(chk?line(`${esc(chk)} <button type="button" class="btn tiny" data-jump="rf-${S.active}-prev">Enter a local figure</button>`):"")+(tc.length?line(`${totalsText(tc)} <button type="button" class="btn tiny" data-jump="out-${tc[0].row}">Show</button>`):"")+(sm=>sm?line(sm+smallMore):"")(smallText(groups.map(x=>lead(id,x.rows).r).filter(Boolean)));   // for the other outcomes, the note is under the table
   // one finding for each outcome group
+  const natHtml=(id,row)=>(t=>t?`<div class="hl-note">${esc(t)}</div>`:"")(natUse(id,row));
   const part=({g,rows:R})=>{ const {r,s}=lead(id,R), noun=g.id==="ca"?"congenital anomalies":"these outcomes", only=R.length===1;
     if(!s) return `<p>The number of cases cannot be shown at these values. The table below gives the attributable fraction.</p>`;
     const pc=v=>fP(v,dp(s)), nm=`<b>${esc(lowerFirst(s.name.trim()))}</b>`, ui=`95% uncertainty interval ${pc(s.pafLo)}–${pc(s.pafHi)}`;
-    if(!r) return `<p>An estimated <b>${pc(s.paf)}</b> of cases of ${nm} are attributable to ${rfl}, if the association is causal.</p><div class="hl-note">${ui}.${only?"":` Largest share among ${selOn()?"the selected ":""}${noun}.`}</div>${exB?"":`<div class="hl-note">No number of cases is given, because ${only?"this outcome rate is a PEACE default":"these outcome rates are PEACE defaults"}, not ${only?"a figure":"figures"} for ${esc(thePlace())}.${print?"":` <button type="button" class="btn tiny" data-jump="out-filter">Enter local rates</button>`}</div>`}${evLine(id,s,print)}`;
-    return `<p>${r.att<1?"<b>Fewer than 1</b>":`An estimated <b>${fC(r.att)}</b>`} of about ${fC(r.K)} expected cases of ${nm} ${r.att<1?"is":"are"} attributable to ${rfl}, if the association is causal: <b>${pc(r.paf)}</b>.</p><div class="hl-note">${ui}.${only?"":` Most attributable cases among ${selOn()?"the selected ":""}${noun}${place?" with a country estimate or a rate you entered":""}.`}</div>`+evLine(id,r,print); };
+    if(!r) return `<p>An estimated <b>${pc(s.paf)}</b> of cases of ${nm} are attributable to ${rfl}, if the association is causal.</p><div class="hl-note">${ui}.${only?"":` Largest share among ${selOn()?"the selected ":""}${noun}.`}</div>${exB||birthsMissing()?"":`<div class="hl-note">No number of cases is given, because ${only?"this outcome rate is a PEACE default":"these outcome rates are PEACE defaults"}, not ${only?"a figure":"figures"} for ${esc(thePlace())}.${print?"":` <button type="button" class="btn tiny" data-jump="out-filter">Enter local rates</button>${S.part&&!S.country&&R.some(r=>OUTP[r.deRow])?` <button type="button" class="btn tiny" data-jump="in-country">Use national figures</button>`:""}`}</div>`}${natHtml(id,-1)}${evLine(id,s,print)}`;
+    return `<p>${r.att<1?"<b>Fewer than 1</b>":`An estimated <b>${fC(r.att)}</b>`} of about ${fC(r.K)} expected cases of ${nm} ${r.att<1?"is":"are"} attributable to ${rfl}, if the association is causal: <b>${pc(r.paf)}</b>.</p><div class="hl-note">${ui}.${only?"":` Most attributable cases among ${selOn()?"the selected ":""}${noun}${place?natName()?" with a national or local rate":" with a country estimate or a rate you entered":""}.`}</div>`+natHtml(id,r.deRow)+evLine(id,r,print); };
   if(!groups.length) return `The number of cases cannot be shown at these values. The table below gives the attributable fraction.${missT}${warn}`;
   return (print ? `<div class="hl-pop">${place?`In ${esc(thePlace())}`:isExample()?"In this example":"In this population"}, with ${nfInt.format(S.births)} births:</div>`
-    : `<div class="hl-head"><h2 class="hl-title">Topline summary</h2><span class="hl-pop">${place?esc(place):isExample()?"Example":"This population"}, ${nfInt.format(S.births)} births</span></div>`)+`${exB?`<div class="caution" style="font-size:13.5px;margin:4px 0 8px"><span class="warn-ic">⚠</span> ${esc(expText(id))} The shares are illustrative, and no number of cases is given.${print?"":` <button type="button" class="btn tiny" data-jump="rf-${id}-prev">Enter a local figure</button>`}</div>`:""}<div class="hl-parts">${groups.map(x=>`<div class="hl-part"><h3>${esc(x.g.label)}</h3>${part(x)}</div>`).join("")}</div>`+missT+warn; }
+    : `<div class="hl-head"><h2 class="hl-title">Topline summary</h2><span class="hl-pop">${place?esc(place==="your area"?"Your area":place):isExample()?"Example":"This population"}, ${birthsMissing()?"births not entered":`${nfInt.format(S.births)} births`}</span></div>`)+`${birthsMissing()&&place?`<div class="caution" style="font-size:13.5px;margin:4px 0 8px"><span class="warn-ic">⚠</span> The births in ${esc(place)} have not been entered, so no number of cases is given.${print?"":` <button type="button" class="btn tiny" data-jump="in-births">Enter births</button>`}</div>`:""}${exB?`<div class="caution" style="font-size:13.5px;margin:4px 0 8px"><span class="warn-ic">⚠</span> ${esc(expText(id))} The shares are illustrative, and no number of cases is given.${print?"":` <button type="button" class="btn tiny" data-jump="rf-${id}-prev">Enter a local figure</button>${S.part&&!S.country?` <button type="button" class="btn tiny" data-jump="in-country">Use national figures</button>`:""}`}</div>`:""}<div class="hl-parts">${groups.map(x=>`<div class="hl-part"><h3>${esc(x.g.label)}</h3>${part(x)}</div>`).join("")}</div>`+missT+warn; }
 
 // ---------- results ----------
 function renderResults(){
@@ -5231,7 +5272,7 @@ const SHARE_BASE = "https://ldbotto.github.io/peace-tool/";
   $("#video-x").onclick=()=>d.close(); d.onclick=e=>{ if(e.target===d) d.close(); };
   d.addEventListener("close",()=>v.pause());
   // topics: start in seconds, from video/peace_intro.srt. Update them when the video changes.
-  const CH=[[0,"About PEACE"],[34,"Start with a country"],[78,"Results"],[117,"The evidence"],[148,"The chart"],[163,"Prevention scenario"],[200,"Your own data"],[243,"Folic acid"],[272,"Compare risk factors"],[291,"Interpreting the estimates"],[303,"Odds ratios and sources"],[314,"Learning center"],[324,"Share and report"]];
+  const CH=[[0,"About PEACE"],[34,"Start with a country"],[78,"Results"],[117,"The evidence"],[148,"The chart"],[163,"Prevention scenario"],[200,"Your own data"],[245,"Folic acid"],[274,"Compare risk factors"],[293,"Interpreting the estimates"],[305,"Odds ratios and sources"],[316,"Learning center"],[326,"Share and report"]];
   const box=$("#vid-chap"); box.innerHTML=CH.map(([t,n])=>`<button type="button" data-t="${t}"><b>${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</b>${esc(n)}</button>`).join("");
   const mark=()=>{ const k=CH.filter(([t])=>t<=v.currentTime+0.05).length-1; [...box.children].forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")); };
   box.onclick=e=>{ const b=e.target.closest("[data-t]"); if(!b) return; v.currentTime=+b.dataset.t; const p=v.play(); if(p) p.catch(()=>{}); mark(); v.scrollIntoView({block:"nearest"}); };
@@ -5241,11 +5282,12 @@ const b64u = {
   dec: t=>{ t=t.replace(/-/g,"+").replace(/_/g,"/"); while(t.length%4) t+="="; const bin=atob(t); return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0))); }};
 const same=(a,b)=> a==null||b==null ? a===b : Math.abs(a-b)<=1e-9;
 function shareDiff(st){
-  const D={v:1};
+  const D={v:2};
   if (st.region.trim()) D.r=st.region.trim();
   if (hasCountry(st.country)) D.n=st.country;
+  if (st.part!==partDefault(st)) D.q=st.part?1:0;
   const pk=Object.fromEntries(Object.keys(st.pick).filter(presetUsed).map(id=>[id,st.pick[id]])); if (Object.keys(pk).length) D.p=pk;
-  if (!same(st.births,DEF.births)) D.b=st.births;
+  if (!same(st.births,DEF.births) || st.part&&st.typed) D.b=st.births;
   const rf={}; DATA.riskFactors.forEach(R=>{ const x={}; ["prev","prevLo","prevHi","bias","reduction"].forEach(k=>{ if(!same(st.rf[R.id][k],DEF.rf[R.id][k])) x[k]=st.rf[R.id][k]; }); if(Object.keys(x).length) rf[R.id]=x; });
   if (Object.keys(rf).length) D.f=rf;
   const o={}; DATA.outcomes.forEach(x=>{ if(!same(st.outcomes[x.row],DEF.outcomes[x.row])) o[x.row]=st.outcomes[x.row]; });
@@ -5268,8 +5310,9 @@ function stateFromLink(code){
   const j=defaults(); const ok=(c,ok)=>{ if(!ok) skipped++; return ok; };
   if (typeof D.r==="string") j.region=D.r.slice(0,200);
   if (D.n!=null && ok(1, hasCountry(D.n))) j.country=D.n;
+  j.part = D.q===1 ? true : D.q===0 ? false : partDefault(j);
   if (D.p) j.pick=goodPick(D.p);
-  if (D.b!=null && ok(1, isFinite(D.b) && D.b>0)) j.births=+D.b;
+  if (D.b!=null && ok(1, isFinite(D.b) && D.b>0)){ j.births=+D.b; j.typed=true; }
   for (const id in (D.f||{})) { if(!j.rf[id]) { skipped++; continue; } for (const k in D.f[id]) { const v=D.f[id][k];
     if (!["prev","prevLo","prevHi","bias","reduction"].includes(k)) { skipped++; continue; }
     const good = k==="reduction" ? isFinite(v)&&v>=0&&v<=100 : (k==="prevLo"||k==="prevHi") && v==null ? true : !checkRf(k,+v,String(v));
@@ -5278,6 +5321,8 @@ function stateFromLink(code){
   for (const id in (D.x||{})) { const R=DATA.riskFactors.find(r=>r.id===id); if(!R){ skipped++; continue; }
     for (const row in D.x[id]) { const i=R.rows.findIndex(x=>String(x.deRow)===row), v=D.x[id][row];
       if (ok(1, i>=0 && Array.isArray(v) && v.length===3 && v.every(n=>isFinite(n)&&n>0))) j.ors[id][i]={or:+v[0],lo:+v[1],hi:+v[2]}; } }
+  // links made before coverage started blank leave out 0 (now) and 100 (after), which were the defaults
+  if (D.v===1 && D.fa && ("cov0" in D.fa || "cov1" in D.fa)) D.fa={cov0:0, cov1:100, ...D.fa};
   if (D.fa && typeof D.fa==="object") for (const k in D.fa) { const v=D.fa[k];
     if (k==="total") { if (ok(1, typeof v==="boolean")) j.fa.total=v; continue; }
     if (k==="prev" && v===null) { j.fa.prev=null; continue; }
@@ -5292,7 +5337,7 @@ function stateFromLink(code){
   return {st:fillZeroRange(j), skipped};
 }
 function shareBar(html){ const b=$("#share-bar"); b.innerHTML=html; b.classList.toggle("on", !!html); }
-function applyShared(st){ S=st; INVALID.clear(); ORINV.clear(); save(); buildInputs(); renderAll(); }
+function applyShared(st){ S=st; AREA={}; INVALID.clear(); ORINV.clear(); save(); buildInputs(); renderAll(); }
 function openFromHash(){
   const m=location.hash.match(/^#peace=([A-Za-z0-9_-]+)$/); if(!m) return;
   history.replaceState(null,"",location.pathname+location.search); // the link is used once; later edits are not tied to it
@@ -5329,7 +5374,7 @@ function resetNotice(){
 }
 
 // ---------- report: page 1 summary, page 2 all outcomes and methods ----------
-// the user's notes (step 6), shortened when they are too long for a one-page report
+// the user's notes, shortened when they are too long for a one-page report
 const rpNotes = () => { const n=S.notes.trim().replace(/\s*\n\s*/g," · "); return !n ? "" : `<p><b>Notes from the user.</b> ${esc(n.length>700 ? n.slice(0,700).replace(/\s+\S*$/,"")+"… (shortened)" : n)}</p>`; };
 function buildReport(){
   const all=compute(S.active), C=picked(all), st=S.rf[S.active], R=C.R, rfn=rfShort(R), rfl=rfn.toLowerCase(), red=st.reduction;
@@ -5460,28 +5505,29 @@ function buildFaReport(){
      <div><div class="k">Births in period</div><div class="v">${nf0.format(S.births)}</div>${usesUN()?`<div class="ci">live births, ${esc(COUNTRY[S.country].name)}, ${BIRTHS.year}: ${esc(BIRTHS.short)}</div>`:""}</div>
      <div><div class="k">Neural tube defects</div><div class="v">${faN(C.prev)} per 10,000 births</div><div class="ci">${isDef?"PEACE default, not a local figure":"entered by the user"}</div></div>
      <div><div class="k">Lowest achievable level</div><div class="v">${faN(C.floor)} per 10,000 births</div><div class="ci">prevalence expected when folate status is optimal</div></div>
-     <div><div class="k">Prevention scenario</div><div class="v">coverage ${faN(+F.cov0,1)}% → ${faN(+F.cov1,1)}%</div><div class="ci">women with a protective intake before conception${+F.cov1===100?"; 100% is a theoretical maximum":""}</div></div>
+     <div><div class="k">Prevention scenario</div><div class="v">${C.covOk?`coverage ${faN(+F.cov0,1)}% → ${faN(+F.cov1,1)}%`:"not entered"}</div><div class="ci">women with a protective intake before conception${C.covOk&&+F.cov1===100?"; 100% is a theoretical maximum":""}</div></div>
    </div>
    ${nInvalid?warn(`${nInvalid} input ${nInvalid===1?"entry is":"entries are"} not valid; these results use the last valid values.`):""}
-   ${isDef?warn(`<b>The prevalence is a PEACE default${placeName()?`, not a figure for ${esc(placeName())}`:""}.</b> Prevalence differs several-fold between countries, and so does the number of preventable cases.`):""}
+   ${isDef?warn(`<b>The prevalence is a PEACE default${placeName()?`, not a figure for ${esc(placeName())}`:""}.</b> Prevalence differs several-fold between countries, so no number of cases is given, and the shares are illustrative.`):""}
+   ${birthsMissing()?warn("The births have not been entered, so no number of cases is given."):""}
    ${faPartsOver()?warn(faPartsText()):""}
-   ${F.total?"":warn("<b>Not confirmed that the prevalence includes stillbirths and terminations for fetal anomaly.</b> If it does not, these estimates are too low.")}
-   ${C.cases<SMALL_K?warn(`<b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}`):""}
-   ${C.prev<=C.floor?warn("The prevalence is at or below the lowest achievable level, so no cases are counted as preventable."):C.gap===0?warn("No cases are prevented, because the scenario does not increase coverage."):""}
+   ${F.total||isDef?"":warn("<b>Not confirmed that the prevalence includes stillbirths and terminations for fetal anomaly.</b> If it does not, these estimates are too low.")}
+   ${C.ok&&C.cases<SMALL_K?warn(`<b>Small numbers.</b> Fewer than ${SMALL_K} cases are expected. ${SMALL_WHY}`):""}
+   ${C.prev<=C.floor?warn("The prevalence is at or below the lowest achievable level, so no cases are counted as preventable."):C.covOk&&C.gap===0?warn("No cases are prevented, because the scenario does not increase coverage."):""}
    <div class="rp-main">
-     <div><b>${fC(C.cases)}</b>neural tube defects expected</div>
-     <div><b>${fC(C.preventable)}</b>folate-preventable (${fP(C.frac)})</div>
-     <div><b class="prev">${fC(C.prevented)}</b>prevented in this scenario</div>
-     <div><b>${faN(C.newPrev,1)}</b>per 10,000 births afterwards</div>
+     ${C.ok?`<div><b>${fC(C.cases)}</b>neural tube defects expected</div>`:""}
+     <div>${C.ok?`<b>${fC(C.preventable)}</b>folate-preventable (${fP(C.frac)})`:`<b>${fP(C.frac)}</b>of cases folate-preventable`}</div>
+     ${C.covOk?`<div>${C.ok?`<b class="prev">${fC(C.prevented)}</b>prevented`:`<b class="prev">${fP(C.frac*C.gap)}</b>of cases prevented`} in this scenario</div>
+     <div><b>${faN(C.newPrev,1)}</b>per 10,000 births afterwards</div>`:""}
    </div>
    <h2>Estimates by lowest achievable level</h2>
-   <table><thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th><th>Preventable cases</th><th>Prevented in this scenario</th><th style="text-align:left">${key("#c26a2b","prevented")} &nbsp;${key("#1f6f8b","preventable, remaining")} &nbsp;${key("#d5dadf","not preventable")}</th></tr></thead><tbody>${
-     rows.map(c=>`<tr${c.floor===F.floor?' class="on"':""}><td>${faN(c.floor)} per 10,000${c.floor===F.floor?' <span class="ci">(chosen)</span>':""}</td><td>${fP(c.frac)}</td><td>${fC(c.preventable)}</td><td class="prev">${fC(c.prevented)}</td><td class="fbar">${bar(c)}</td></tr>`).join("")}</tbody></table>
+   <table><thead><tr><th>Lowest achievable level</th><th>Folate-preventable</th>${C.ok?"<th>Preventable cases</th>":""}${C.covOk?"<th>Prevented in this scenario</th>":""}<th style="text-align:left">${C.covOk?`${key("#c26a2b","prevented")} &nbsp;`:""}${key("#1f6f8b",C.covOk?"preventable, remaining":"preventable")} &nbsp;${key("#d5dadf","not preventable")}</th></tr></thead><tbody>${
+     rows.map(c=>`<tr${c.floor===F.floor?' class="on"':""}><td>${faN(c.floor)} per 10,000${c.floor===F.floor?' <span class="ci">(chosen)</span>':""}</td><td>${fP(c.frac)}</td>${C.ok?`<td>${fC(c.preventable)}</td>`:""}${C.covOk?`<td class="prev">${C.ok?fC(c.prevented):fP(c.frac*c.gap)}</td>`:""}<td class="fbar">${bar(c)}</td></tr>`).join("")}</tbody></table>
    <p>5 per 10,000 is the published model; 6 is based on red cell folate concentrations; 8 is a cautious value chosen by PEACE. No uncertainty interval is calculated; the range across these levels conveys part of the uncertainty and should be reported.</p>
    ${ov.length?`<h2>Overlap with obesity and diabetes: do not add these together</h2>
-   <table><thead><tr><th>Explanation</th><th>Share of neural tube defects</th><th>Cases</th></tr></thead><tbody>
-     <tr><td>Folate-preventable</td><td>${fP(C.frac)}</td><td>${fC(C.preventable)}</td></tr>
-     ${ov.map(x=>`<tr><td>Attributable to ${esc(x.name.toLowerCase())}${expo(x.name)}</td><td>${fP(x.paf)}</td><td>${fC(x.att)}</td></tr>`).join("")}</tbody></table>
+   <table><thead><tr><th>Explanation</th><th>Share of neural tube defects</th>${C.ok?"<th>Cases</th>":""}</tr></thead><tbody>
+     <tr><td>Folate-preventable</td><td>${fP(C.frac)}</td>${C.ok?`<td>${fC(C.preventable)}</td>`:""}</tr>
+     ${ov.map(x=>`<tr><td>Attributable to ${esc(x.name.toLowerCase())}${expo(x.name)}</td><td>${fP(x.paf)}</td>${C.ok?`<td>${fC(x.att)}</td>`:""}</tr>`).join("")}</tbody></table>
    <p>A case can have more than one contributing cause, and each row is estimated separately from all cases. For example, a case in a woman with obesity and low folate status can be counted in both rows.${tot>1?` Here the sum would be ${fP(tot)}, which exceeds the total number of cases.`:""} The methods also differ (a threshold model for folic acid, odds ratios for the others), so the figures are not directly comparable.</p>`:""}
    <div class="rp-notes">
      <p><b>Method.</b> Threshold model adapted from Kancherla and colleagues (source 1). Preventable cases = (prevalence − lowest achievable level) × births / 10,000. Cases prevented = preventable cases × (coverage after − current coverage) / (100 − current coverage). The prevalence entered already reflects current coverage.</p>
