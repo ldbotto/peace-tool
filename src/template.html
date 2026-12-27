@@ -133,8 +133,8 @@ td .help{margin:2px 0 0}
 .hl-part+.hl-part{border-left:1px solid var(--line);padding-left:24px}
 @media (max-width:760px){.hl-parts{grid-template-columns:1fr;gap:12px}.hl-part+.hl-part{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:10px}}
 .headline{font-size:17px;line-height:1.5;margin:0 0 14px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:var(--radius)}
-.start-box~.hero-list{margin-top:16px} .start-box{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:0 0 10px} .start-own,.start-ctry{border-radius:10px;padding:14px 16px} .start-own{background:var(--accent-soft);border:2px solid var(--accent)} .start-ctry{border:1px solid var(--line)} @media (max-width:760px){.start-box{grid-template-columns:1fr}}
-.start-own h3{margin:0 0 4px;font-size:18px;color:var(--accent)} .start-own p{margin:0 0 12px;font-size:14.5px} .start-own .btn{padding:11px 18px;font-size:16px;font-weight:600} .start-ctry label{display:block;font-weight:600;margin-bottom:8px;font-size:14.5px} .start-ctry select{width:100%;padding:8px;font-size:15px} #home-done:not(:empty){margin-top:8px} #home-go{margin-top:10px} .start-box~p{margin:0 0 10px}
+.start-box~.hero-list{margin-top:16px} .start-box{display:grid;grid-template-columns:1.15fr 1fr;gap:12px;margin:0 0 10px} .start-own,.start-ctry{border-radius:10px;padding:14px 16px} .start-own{background:var(--accent-soft);border:2px solid var(--accent)} .start-ctry{border:2px solid color-mix(in srgb,var(--accent) 50%,var(--line));background:color-mix(in srgb,var(--accent-soft) 45%,var(--panel))} @media (max-width:760px){.start-box{grid-template-columns:1fr}}
+.start-own h3{margin:0 0 4px;font-size:18px;color:var(--accent)} .start-own p{margin:0 0 12px;font-size:14.5px} .start-own .btn{padding:11px 18px;font-size:16px;font-weight:600} .start-ctry label{display:block;font-weight:700;margin-bottom:4px;font-size:18px;color:var(--accent)} .start-ctry p{margin:0 0 12px;font-size:14.5px} .start-ctry select{width:100%;padding:10px;font-size:16px;font-weight:600;border:1px solid var(--accent)} .start-btns{display:flex;flex-wrap:wrap;gap:8px;align-items:center} #home-done:not(:empty){margin-top:8px} #home-go{margin-top:10px} .start-box~p{margin:0 0 10px}
 .hl-title{margin:0;font-size:17px} .hl-head{display:flex;flex-wrap:wrap;gap:2px 12px;align-items:baseline;margin-bottom:8px} .hl-head .hl-pop{font-size:14px;color:var(--muted)} .hl-note{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.45} .hl-note .btn{margin-left:0} details.hl-ev summary{font-size:13px} details.hl-ev>div{margin-top:4px}
 details.menu{position:relative;margin:0} .menu summary{list-style:none;color:var(--ink);font-weight:400} .menu summary::-webkit-details-marker{display:none}
 .menu-box{position:absolute;right:0;top:calc(100% + 4px);z-index:20;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.18);padding:4px;min-width:260px} .menu-box button{display:block;width:100%;font:inherit;text-align:left;border:0;background:none;color:var(--ink);padding:9px 12px;border-radius:6px;cursor:pointer} .menu-box button:hover,.menu-box button:focus-visible{background:var(--soft)}
@@ -389,13 +389,15 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
         <p>For a state, province, city or other area. Enter the births and any local figures you have; national figures or defaults fill the gaps.</p>
         <button type="button" class="btn primary" id="home-own" data-goto="inputs">Enter your own area or data →</button></div>
       <div class="start-ctry"><label for="home-country">Or use published figures for a country</label>
+        <p>Choose from 237 countries and areas. PEACE fills in the figures available.</p>
         <select id="home-country"></select>
         <div class="small" id="home-done" aria-live="polite"></div>
-        <button type="button" class="btn" id="home-go" data-goto="results" hidden></button></div>
+        <button type="button" class="btn primary" id="home-go" data-goto="results" hidden></button></div>
     </div>
     <p class="small" id="home-saved" hidden>Saved in this browser: <b></b>. <a href="#" data-goto="results">See the results</a> or <a href="#" data-goto="inputs">edit the inputs</a>.</p>
     <p class="small" id="home-ex">Just looking? <a href="#" data-goto="results">See an example</a>.</p>
-    <button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (6:23)</button>
+    <div class="start-btns"><button type="button" class="btn" id="intro-link" aria-haspopup="dialog">▶ Watch the introduction (6:21)</button>
+      <button type="button" class="btn" id="home-reset">Reset to defaults</button> <span class="small muted" id="home-reset-msg" role="status"></span></div>
     <ol class="hero-list">
       <li><b>Describe your population:</b> enter your own area or choose a country, then check the exposure and outcome figures.</li>
       <li><b>See the results:</b> cases attributable to smoking, diabetes and obesity, and neural tube defects preventable with folic acid.</li>
@@ -403,7 +405,7 @@ select{font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:6
     </ol>
     <p class="muted">The estimates assume that the associations are causal. See <a href="#" data-goto="limits">Interpreting the estimates</a> for this and other limitations.</p>
     </div>
-    <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 6 minutes 23 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">6:23</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
+    <button type="button" class="vid-card" id="intro-card" aria-haspopup="dialog" aria-label="Watch the introduction video, 6 minutes 21 seconds"><span class="vid-pic"><img id="intro-thumb" src="media/peace_intro_poster.jpg" alt="" loading="lazy"><span class="vid-play" aria-hidden="true">▶</span><span class="vid-time">6:21</span></span><span class="vid-cap">Watch the introduction<small>Narrated, with captions and transcript</small></span></button>
     </div>
   </div>
 
@@ -1740,7 +1742,7 @@ function countryStatus(){
   $("#in-go-note").textContent = birthsMissing() ? "Births are still an example value." : "";
   // the Start page opens with no country chosen; inputs saved from an earlier visit are offered on their own line
   const hc = homeCode && homeCode===S.country && !S.part, hd=$("#home-done"), ex0=isExample(); $("#home-country").value = hc&&!S.part ? S.country : ""; $("#country-more").hidden=!c; $("#home-go").hidden=!hc; hd.innerHTML="";
-  $("#home-saved").hidden = hc||ex0; $("#home-saved b").textContent = placeName()||"your inputs"; $("#home-ex").hidden = !ex0;
+  $("#home-reset-msg").textContent=""; $("#home-saved").hidden = hc||ex0; $("#home-saved b").textContent = placeName()||"your inputs"; $("#home-ex").hidden = !ex0;
   if(!c){ el.textContent=""; return; }
   $("#home-go").textContent=`See the results for ${thePlace()} →`;
 
@@ -1797,8 +1799,12 @@ $("#out-inputs").addEventListener("click",e=>{ const b=e.target.closest("[data-r
   const r=b.dataset.reset; S.outcomes[r]=DEF.outcomes[r]; save(); setInvalid($("#out-"+r), "", $("#err-out-"+r)); $("#out-"+r).value=S.outcomes[r]; syncInputs(); });
 $("#out-filter").oninput=applyOutFilter;
 $("#out-show").onchange=applyOutFilter;
-$("#btn-reset").onclick=()=>{ if(!confirm("Reset all inputs and odds ratios to the PEACE defaults? Your edits in this browser will be lost.")) return;
-  S=defaults(); AREA={}; RNG_ON=false; ORINV.clear(); save(); buildInputs(); renderAll(); };
+// the same reset from the Start page and from the inputs page; returns false if the user cancels
+function resetAll(){ if(!confirm("Reset all inputs and odds ratios to the PEACE defaults? Your edits in this browser will be lost.")) return false;
+  homeCode=""; S=defaults(); AREA={}; RNG_ON=false; ORINV.clear(); save(); buildInputs(); renderAll(); return true; }
+$("#btn-reset").onclick=resetAll;
+$("#home-reset").onclick=()=>{ const none=JSON.stringify(S)===JSON.stringify(defaults()) && !INVALID.size && !ORINV.size;
+  if (none || resetAll()) $("#home-reset-msg").textContent = none ? "Everything is already at its default." : "Everything is back to the defaults."; };
 $("#btn-save").onclick=()=>{
   const out={app:"PEACE", version:1, saved:new Date().toISOString(), ...S};
   download(`peace_inputs_${slug(S.region)}.json`, JSON.stringify(out,null,2), "application/json"); };
@@ -2150,7 +2156,7 @@ const SHARE_BASE = "https://ldbotto.github.io/peace-tool/";
   $("#video-x").onclick=()=>d.close(); d.onclick=e=>{ if(e.target===d) d.close(); };
   d.addEventListener("close",()=>v.pause());
   // topics: start in seconds, from video/peace_intro.srt. Update them when the video changes.
-  const CH=[[0,"About PEACE"],[34,"Start with a country"],[78,"Results"],[117,"The evidence"],[148,"The chart"],[163,"Prevention scenario"],[200,"Your own data"],[245,"Folic acid"],[274,"Compare risk factors"],[293,"Interpreting the estimates"],[305,"Odds ratios and sources"],[316,"Learning center"],[326,"Share and report"]];
+  const CH=[[0,"About PEACE"],[34,"Start with a country"],[78,"Results"],[117,"The evidence"],[148,"The chart"],[163,"Prevention scenario"],[200,"Your own data"],[243,"Folic acid"],[272,"Compare risk factors"],[291,"Interpreting the estimates"],[303,"Odds ratios and sources"],[314,"Learning center"],[324,"Share and report"]];
   const box=$("#vid-chap"); box.innerHTML=CH.map(([t,n])=>`<button type="button" data-t="${t}"><b>${Math.floor(t/60)}:${String(t%60).padStart(2,"0")}</b>${esc(n)}</button>`).join("");
   const mark=()=>{ const k=CH.filter(([t])=>t<=v.currentTime+0.05).length-1; [...box.children].forEach((b,i)=>i===k?b.setAttribute("aria-current","true"):b.removeAttribute("aria-current")); };
   box.onclick=e=>{ const b=e.target.closest("[data-t]"); if(!b) return; v.currentTime=+b.dataset.t; const p=v.play(); if(p) p.catch(()=>{}); mark(); v.scrollIntoView({block:"nearest"}); };

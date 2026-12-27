@@ -91,7 +91,7 @@
   ov.card('<div class="q" style="margin:0">Your own data</div>'); await wait(900); $('#btn-reset').click(); $('#red-btns [data-red="0"]').click(); $('#metric-seg button[data-m=paf]').click(); $('#tabbtn-welcome').click(); scrollTo(0, 0); await wait(300); ov.card(''); await wait(700);
   await say('own', 300); ov.hl('.start-own', 6); await wait(2300); ov.hl(''); await click('#home-own'); scrollTo(0, 0); await wait(200); await scrollY_('#in-country', 230); await pick('#in-country', 'ITA'); await type('#in-region', 'Example province'); await type('#in-births', '40,000'); await done(300);
   await scrollY_('.rf-table', 190); await say('survey', 300); await click('#rng-btn'); await scrollY_('.rf-table', 190); ov.hl('#rf-inputs tr.rf-vals', 6); await type('#rf-smoking-prev', '12'); await type('#rf-smoking-prevLo', '10'); await type('#rf-smoking-prevHi', '14'); await done(); ov.hl('');
-  await centre('#in-more > summary'); await click('#in-more > summary'); await scrollY_('.out-tools', 330); await say('registry', 300);
+  await centre('#in-more'); park(); await say('registry', 200); ov.hl('#in-more', 6); await wait(1500); ov.hl(''); await click('#in-more > summary'); await scrollY_('.out-tools', 330);
   { const g = $('#out-inputs button').getBoundingClientRect(); ov.cur(g.left + 40, g.top + 14); await wait(780); ov.click(); $('#out-inputs button').click(); await wait(500); }
   const sb = '#' + [...document.querySelectorAll('#out-inputs input')].find(e => /^Spina bifida/.test(e.getAttribute('aria-label'))).id;
   await type(sb, '6'); ov.hl(sb, 8); await done(); ov.hl('');
